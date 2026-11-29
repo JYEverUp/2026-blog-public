@@ -188,6 +188,7 @@ const FloatingImage = ({
 	}, [originalSize])
 
 	const [isZoomed, setIsZoomed] = useState(false)
+	const [showActualSize, setShowActualSize] = useState(false)
 	const dragStartOffsetRef = useRef({ x: 0, y: 0 })
 
 	if (!position || !show) return null
@@ -297,7 +298,7 @@ const FloatingImage = ({
 						setOriginalSize({ width: img.naturalWidth, height: img.naturalHeight })
 					}}
 					draggable={false}
-					className={cn('h-full w-full object-cover select-none')}
+					className={cn('h-full w-full select-none', isZoomed ? 'object-contain' : 'object-cover')}
 				/>
 				{isEditMode && !isZoomed && (
 					<motion.button
@@ -318,6 +319,34 @@ const FloatingImage = ({
 					</motion.button>
 				)}
 			</motion.div>
+
+			{isZoomed && originalSize && (
+				<>
+					{showActualSize && (
+						<div
+							role='region'
+							aria-label='原尺寸照片'
+							tabIndex={0}
+							className='bg-card fixed inset-0 overflow-auto'
+							style={{ zIndex: TOP_Z_INDEX + 2 }}>
+							<img
+								src={url}
+								alt='相册照片'
+								width={originalSize.width}
+								height={originalSize.height}
+								className='mx-auto block max-w-none'
+							/>
+						</div>
+					)}
+					<button
+						type='button'
+						onClick={() => setShowActualSize(current => !current)}
+						style={{ zIndex: TOP_Z_INDEX + 3 }}
+						className='bg-card hover:bg-card/80 fixed top-4 right-4 rounded-xl border px-4 py-2 text-sm shadow-sm'>
+						{showActualSize ? '适应窗口' : '查看原尺寸'}
+					</button>
+				</>
+			)}
 
 			{isZoomed && description && (
 				<motion.div
