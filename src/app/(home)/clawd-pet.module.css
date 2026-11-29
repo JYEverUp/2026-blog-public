@@ -1,0 +1,356 @@
+.pet {
+	position: fixed;
+	z-index: 20;
+	right: max(1.5rem, env(safe-area-inset-right));
+	bottom: max(1rem, env(safe-area-inset-bottom));
+	display: grid;
+	justify-items: end;
+	gap: 0.25rem;
+	pointer-events: none;
+}
+
+.content {
+	position: relative;
+}
+
+.toggleButton,
+.chat {
+	border: 1px solid var(--color-border);
+	background: var(--color-article);
+	color: var(--color-primary);
+	box-shadow: 0 4px 14px rgb(36 48 55 / 8%);
+	backdrop-filter: blur(8px);
+}
+
+.greetButton,
+.toggleButton,
+.chat {
+	pointer-events: auto;
+}
+
+.greetButton {
+	display: block;
+	padding: 0.25rem;
+	border-radius: 0.75rem;
+}
+
+.greetButton:hover {
+	background: color-mix(in srgb, var(--color-card), transparent 45%);
+}
+
+.toggleButton {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	min-height: 2rem;
+	padding: 0.25rem 0.625rem;
+	border-radius: 0.625rem;
+	font-size: 0.75rem;
+}
+
+.toggleButton:hover {
+	background: var(--color-border);
+}
+
+.chat {
+	position: absolute;
+	right: 0;
+	bottom: calc(100% + 0.5rem);
+	display: flex;
+	flex-direction: column;
+	width: min(22rem, calc(100vw - 3rem));
+	max-height: min(26rem, calc(100dvh - 9.75rem));
+	overflow: hidden;
+	border-radius: 1rem;
+	background: color-mix(in srgb, var(--color-article) 88%, var(--color-bg));
+	font-size: 0.875rem;
+	line-height: 1.5;
+}
+
+.chat[hidden] {
+	display: none;
+}
+
+.chatHeader {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.375rem 0.5rem 0.375rem 0.875rem;
+	border-bottom: 1px solid var(--color-border);
+	font-weight: 600;
+}
+
+.closeChat {
+	display: grid;
+	width: 2rem;
+	height: 2rem;
+	place-items: center;
+	border-radius: 0.5rem;
+}
+
+.closeChat:hover {
+	background: var(--color-card);
+}
+
+.chatLog {
+	display: grid;
+	gap: 0.625rem;
+	min-height: 0;
+	padding: 0.75rem;
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+
+.turn {
+	display: grid;
+	gap: 0.5rem;
+}
+
+.assistantMessage,
+.userMessage {
+	max-width: 95%;
+	padding: 0.5rem 0.625rem;
+	border-radius: 0.75rem;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+.assistantMessage {
+	justify-self: start;
+	background: var(--color-card);
+}
+
+.userMessage {
+	justify-self: end;
+	background: color-mix(in srgb, var(--color-brand) 20%, var(--color-article));
+}
+
+.articleLinks {
+	display: grid;
+	gap: 0.25rem;
+	margin-top: 0.5rem;
+	padding-left: 1.125rem;
+	list-style: disc;
+}
+
+.articleLinks a {
+	display: block;
+	text-decoration: underline;
+	text-underline-offset: 0.14em;
+}
+
+.chatForm {
+	display: flex;
+	gap: 0.5rem;
+	padding: 0.625rem 0.75rem;
+	border-top: 1px solid var(--color-border);
+}
+
+.chatForm input {
+	flex: 1;
+	min-width: 0;
+	padding: 0.375rem 0.625rem;
+	border: 1px solid var(--color-border);
+	border-radius: 0.625rem;
+	background: var(--color-card);
+}
+
+.chatForm input:focus {
+	outline: 2px solid var(--color-brand);
+	outline-offset: -2px;
+}
+
+.chatForm button {
+	padding: 0.375rem 0.625rem;
+	border-radius: 0.625rem;
+	background: color-mix(in srgb, var(--color-brand) 40%, var(--color-article));
+}
+
+.chatForm button:disabled {
+	cursor: default;
+	opacity: 0.5;
+}
+
+.chatError {
+	padding: 0.375rem 0.75rem;
+	color: #a52c21;
+}
+
+.sprite {
+	--clawd-orange: #da7757;
+	--sprite-width: 6rem;
+	--step-size: 0.375rem;
+	position: relative;
+	display: block;
+	width: var(--sprite-width);
+	aspect-ratio: 128 / 104;
+}
+
+.toggleButton .sprite {
+	--sprite-width: 1.75rem;
+}
+
+.body {
+	position: absolute;
+	inset: 0;
+	background: var(--clawd-orange);
+	/* The point pairs trace the body and its four square feet. */
+	clip-path: polygon(
+		8.59375% 5.77%,
+		91.40625% 5.77%,
+		91.40625% 94.23%,
+		81.25% 94.23%,
+		81.25% 72.12%,
+		72.65625% 72.12%,
+		72.65625% 94.23%,
+		63.28125% 94.23%,
+		63.28125% 72.12%,
+		36.71875% 72.12%,
+		36.71875% 94.23%,
+		27.34375% 94.23%,
+		27.34375% 72.12%,
+		17.96875% 72.12%,
+		17.96875% 94.23%,
+		8.59375% 94.23%
+	);
+}
+
+.sprite::before,
+.sprite::after {
+	position: absolute;
+	top: 26.92%;
+	width: 8.59375%;
+	height: 23.08%;
+	background: var(--clawd-orange);
+	content: '';
+}
+
+.sprite::before {
+	left: 0;
+}
+
+.sprite::after {
+	right: 0;
+}
+
+.eyes {
+	position: absolute;
+	top: 29.81%;
+	left: 21.09%;
+	width: 8.59375%;
+	height: 9.615%;
+	background: #160e0b;
+	box-shadow: calc(var(--sprite-width) / 2) 0 #160e0b;
+}
+
+.greetButton .eyes {
+	animation: blink 4.3s step-end infinite;
+}
+
+.sprite[data-waving]::after {
+	animation: wave 0.3s steps(1, end) 3;
+}
+
+.sprite[data-thinking] {
+	animation: think 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.greetButton[aria-expanded='false'] .sprite:not([data-thinking]) {
+		animation: stroll 12s steps(1, end) infinite;
+	}
+
+	.greetButton:focus-visible .sprite:not([data-thinking]) {
+		animation-play-state: paused;
+	}
+}
+
+@media (hover: hover) {
+	.greetButton:hover .sprite:not([data-thinking]) {
+		animation-play-state: paused;
+	}
+}
+
+@keyframes blink {
+	94% {
+		transform: scaleY(0.2);
+	}
+}
+
+@keyframes wave {
+	0% {
+		transform: translateY(-33.333%);
+	}
+	50% {
+		transform: translateY(0);
+	}
+}
+
+@keyframes think {
+	50% {
+		transform: translateY(-3px);
+	}
+}
+
+@keyframes stroll {
+	0%,
+	25%,
+	40%,
+	100% {
+		transform: none;
+	}
+	27%,
+	38% {
+		transform: translate(calc(-1 * var(--step-size)), -2px);
+	}
+	29%,
+	36% {
+		transform: translateX(calc(-2 * var(--step-size)));
+	}
+	31%,
+	34% {
+		transform: translate(calc(-3 * var(--step-size)), -2px);
+	}
+	32% {
+		transform: translateX(calc(-4 * var(--step-size)));
+	}
+}
+
+@media (width < 40rem) {
+	.pet {
+		/* The mobile scroll-to-top button occupies the corner below Clawd. */
+		bottom: calc(5.875rem + env(safe-area-inset-bottom));
+	}
+
+	.greetButton .sprite {
+		--sprite-width: 3.75rem;
+		--step-size: 0.25rem;
+	}
+
+	.chat {
+		max-height: min(26rem, calc(100dvh - 13.75rem));
+	}
+
+	.chatForm input {
+		font-size: 1rem;
+	}
+}
+
+@media (pointer: coarse) {
+	.toggleButton {
+		min-height: 2.75rem;
+	}
+
+	.closeChat {
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.greetButton .eyes,
+	.sprite[data-waving]::after,
+	.sprite[data-thinking] {
+		animation: none;
+	}
+}
