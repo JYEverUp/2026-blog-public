@@ -98,7 +98,8 @@ export async function POST(request: Request) {
 			method: 'POST',
 			headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
 			cache: 'no-store',
-			redirect: 'error',
+			// Workers support manual redirects. The status check below rejects 3xx responses.
+			redirect: 'manual',
 			signal: AbortSignal.timeout(30_000),
 			body: JSON.stringify({
 				model,
