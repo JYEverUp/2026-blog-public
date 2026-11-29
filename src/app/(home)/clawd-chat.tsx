@@ -1,7 +1,15 @@
 import Link from 'next/link'
 import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
-import { CLAWD_CONTEXT_TURNS, CLAWD_MAX_QUESTION_LENGTH, type ClawdMessage, type ClawdReply } from '@/lib/clawd-chat'
+import {
+	CLAWD_CONTEXT_TURNS,
+	CLAWD_MAX_QUESTION_LENGTH,
+	CLAWD_STREAM_TYPE,
+	readClawdLines,
+	type ClawdMessage,
+	type ClawdReply,
+	type ClawdStreamEvent
+} from '@/lib/clawd-chat'
 import styles from './clawd-pet.module.css'
 
 type ChatTurn = ClawdReply & { question: string }
@@ -13,10 +21,34 @@ type ClawdChatProps = {
 	onThinkingChange: (thinking: boolean) => void
 }
 
+async function readChatResponse(response: Response, onText: (text: string) => void): Promise<ClawdReply> {
+	if (response.ok && response.body && response.headers.get('content-type')?.includes(CLAWD_STREAM_TYPE)) {
+		let reply = ''
+		for await (const line of readClawdLines(response.body)) {
+			if (!line) continue
+			const event = JSON.parse(line) as ClawdStreamEvent
+			if (event.type === 'delta') {
+				reply += event.text
+				onText(reply)
+			} else if (event.type === 'done' && reply.trim() && Array.isArray(event.articles)) {
+				return { reply: reply.trim(), articles: event.articles }
+			} else if (event.type === 'error') {
+				throw new Error(event.message)
+			}
+		}
+		throw new Error('Clawd 的回复中断了，可以再问一次。')
+	}
+
+	const result = (await response.json().catch(() => null)) as (ClawdReply & { message?: string }) | null
+	if (response.ok && typeof result?.reply === 'string' && Array.isArray(result.articles)) return result
+	throw new Error(result?.message || 'Clawd 暂时没能回答，请再试一次。')
+}
+
 export default function ClawdChat({ id, open, onClose, onThinkingChange }: ClawdChatProps) {
 	const [draft, setDraft] = useState('')
 	const [turns, setTurns] = useState<ChatTurn[]>([])
 	const [pendingQuestion, setPendingQuestion] = useState('')
+	const [pendingReply, setPendingReply] = useState('')
 	const [error, setError] = useState('')
 	const logRef = useRef<HTMLDivElement>(null)
 	const requestRef = useRef<AbortController | null>(null)
@@ -26,7 +58,7 @@ export default function ClawdChat({ id, open, onClose, onThinkingChange }: Clawd
 	useEffect(() => {
 		const log = logRef.current
 		if (open && log) log.scrollTop = log.scrollHeight
-	}, [open, turns, pendingQuestion])
+	}, [open, turns, pendingQuestion, pendingReply])
 
 	async function sendQuestion(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault()
@@ -38,6 +70,7 @@ export default function ClawdChat({ id, open, onClose, onThinkingChange }: Clawd
 		setDraft('')
 		setError('')
 		setPendingQuestion(question)
+		setPendingReply('')
 		onThinkingChange(true)
 
 		const messages = turns.slice(-CLAWD_CONTEXT_TURNS).flatMap<ClawdMessage>(turn => [
@@ -49,14 +82,11 @@ export default function ClawdChat({ id, open, onClose, onThinkingChange }: Clawd
 		try {
 			const response = await fetch('/api/clawd-chat', {
 				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
+				headers: { 'Content-Type': 'application/json', Accept: CLAWD_STREAM_TYPE },
 				body: JSON.stringify({ messages }),
 				signal: controller.signal
 			})
-			const result = (await response.json().catch(() => null)) as (ClawdReply & { message?: string }) | null
-			if (!response.ok || typeof result?.reply !== 'string' || !Array.isArray(result.articles)) {
-				throw new Error(result?.message || 'Clawd 暂时没能回答，请再试一次。')
-			}
+			const result = await readChatResponse(response, setPendingReply)
 			setTurns(current => [...current, { question, reply: result.reply, articles: result.articles }])
 		} catch (cause) {
 			if (!controller.signal.aborted) {
@@ -67,6 +97,7 @@ export default function ClawdChat({ id, open, onClose, onThinkingChange }: Clawd
 			requestRef.current = null
 			if (!controller.signal.aborted) {
 				setPendingQuestion('')
+				setPendingReply('')
 				onThinkingChange(false)
 			}
 		}
@@ -109,7 +140,9 @@ export default function ClawdChat({ id, open, onClose, onThinkingChange }: Clawd
 				{pendingQuestion && (
 					<div className={styles.turn}>
 						<p className={styles.userMessage}>{pendingQuestion}</p>
-						<p className={styles.assistantMessage}>Clawd 正在想…</p>
+						<p className={styles.assistantMessage} aria-live='off'>
+							{pendingReply || 'Clawd 正在想…'}
+						</p>
 					</div>
 				)}
 			</div>
