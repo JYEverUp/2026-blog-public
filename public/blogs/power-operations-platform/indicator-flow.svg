@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="372" viewBox="0 0 840 372" role="img" aria-labelledby="title description">
+  <title id="title">从数据接入到经营看板</title>
+  <desc id="description">人工填报、测点采集和异源库同步进入统一指标口径。数据变更触发异步复算，结果供场站日报和跨场站汇总查询。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="m1 1 7 4-7 4" fill="none" stroke="#54747b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="370" rx="25" fill="#f2f7f6" stroke="#d5e4e0" stroke-width="2" />
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="38" y="59" fill="#15343e" font-size="32" font-weight="700">从数据接入到经营看板</text>
+    <text x="39" y="92" fill="#49666c" font-size="18">以一次日发电量修正为例</text>
+    <g stroke="#54747b" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M201 182h29" />
+      <path d="M401 182h29" />
+      <path d="M601 182h29" />
+    </g>
+    <g fill="#fff" stroke="#cbdfda" stroke-width="1.5">
+      <rect x="38" y="121" width="160" height="124" rx="14" />
+      <rect x="238" y="121" width="160" height="124" rx="14" />
+      <rect x="438" y="121" width="160" height="124" rx="14" />
+      <rect x="638" y="121" width="164" height="124" rx="14" />
+    </g>
+    <g fill="#164f50" font-size="22" font-weight="700">
+      <text x="56" y="156">数据接入</text>
+      <text x="256" y="156">统一口径</text>
+      <text x="456" y="156">异步复算</text>
+      <text x="656" y="156">业务查询</text>
+    </g>
+    <g fill="#3d5962" font-size="17">
+      <text x="56" y="187">填报、测点采集<tspan x="56" dy="27">异源库同步</tspan></text>
+      <text x="256" y="187">指标、场站<tspan x="256" dy="27">业务日期、周期</tspan></text>
+      <text x="456" y="187">数据变更入队<tspan x="456" dy="27">计算并写入结果</tspan></text>
+      <text x="656" y="187">场站日报<tspan x="656" dy="27">跨场站汇总</tspan></text>
+    </g>
+    <rect x="38" y="272" width="764" height="65" rx="13" fill="#174b4b" />
+    <text x="58" y="312" fill="#e5f7f0" font-size="19" font-weight="600">A 场站更新日发电量</text>
+    <path d="M268 305h39m-8-5 8 5-8 5" fill="none" stroke="#91c2af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="326" y="312" fill="#e5f7f0" font-size="19" font-weight="600">汇总任务复算</text>
+    <path d="M484 305h39m-8-5 8 5-8 5" fill="none" stroke="#91c2af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="542" y="312" fill="#e5f7f0" font-size="19" font-weight="600">看板读取更新后的结果</text>
+  </g>
+</svg>

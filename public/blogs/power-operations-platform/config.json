@@ -1,0 +1,14 @@
+{
+  "title": "电力生产经营一体化平台：从指标配置到跨场站看板",
+  "tags": [
+    "Java",
+    "Spring Boot",
+    "经营指标",
+    "RocketMQ"
+  ],
+  "date": "2026-11-30",
+  "summary": "一次 Java 后端项目复盘。用日发电量修正的示例，串起可配置指标、异步复算和跨场站看板，说明系统如何兼顾口径统一与查询性能。",
+  "cover": "/blogs/power-operations-platform/demo-dashboard.svg",
+  "hidden": false,
+  "category": "项目实践"
+}
