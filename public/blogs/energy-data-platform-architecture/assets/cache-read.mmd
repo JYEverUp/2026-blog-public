@@ -1,0 +1,9 @@
+flowchart TB
+    Q["看板查询"] --> Local{"Caffeine 命中？"}
+    Local -->|命中| Return["返回指标结果"]
+    Local -->|未命中| Shared{"Redis 命中？"}
+    Shared -->|命中| FillLocal["回填 Caffeine"]
+    Shared -->|未命中| Db["按分片查询 MySQL"]
+    Db --> FillShared["回填 Redis"]
+    FillShared --> FillLocal
+    FillLocal --> Return

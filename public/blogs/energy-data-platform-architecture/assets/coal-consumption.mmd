@@ -1,0 +1,11 @@
+flowchart TB
+    Request["全厂煤耗计算请求"] --> Fork["按机组拆分 CompletableFuture 任务"]
+    Fork --> A["1 号机组 SIS 取数"]
+    Fork --> B["2 号机组 SIS 取数"]
+    Fork --> C["其他机组 SIS 取数"]
+    A --> Cpu["计算线程池 · 对齐周期和计量单位"]
+    B --> Cpu
+    C --> Cpu
+    Cpu --> Merge{"allOf 汇总后校验数据完整性"}
+    Merge -->|数据齐全且总供电量大于零| Result["各机组总标煤耗量 ÷ 总供电量"]
+    Merge -->|缺数、超时或分母为零| Status["返回相应数据状态"]

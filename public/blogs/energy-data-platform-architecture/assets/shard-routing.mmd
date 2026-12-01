@@ -1,0 +1,12 @@
+flowchart TB
+    Input["查询指标与日期区间"] --> RouteDb{"能否确定库分片？"}
+    RouteDb -->|有分片键或适用的 Hint| Target["只访问对应库分片"]
+    RouteDb -->|没有有效路由条件| Scatter["可能广播到多个库分片"]
+    Target --> RouteTable{"日期区间覆盖几个月？"}
+    Scatter --> RouteTable
+    RouteTable -->|只查 5 月| One["每个目标库访问 1 张表"]
+    RouteTable -->|跨 12 月到次年 1 月| Two["每个目标库访问 2 张表"]
+    RouteTable -->|查全年| Twelve["每个目标库访问 12 张表"]
+    One --> Filter["按指标和完整日期条件过滤 · 汇总各分片结果"]
+    Two --> Filter
+    Twelve --> Filter

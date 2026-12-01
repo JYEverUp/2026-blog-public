@@ -1,0 +1,28 @@
+sequenceDiagram
+    participant W as 指标写入服务
+    participant D as MySQL 主库
+    participant M as RocketMQ
+    participant C as 复算消费者
+    participant L as Redis 锁
+    W->>D: 提交基础指标变更
+    W->>M: 投递可消费的变更事件
+    Note over W,M: 提交与投递之间需设计可靠衔接
+    M->>C: 批量投递变更
+    C->>L: 按指标和统计周期尝试加锁
+    alt 已获得锁
+        alt 确认事件已完成或已被更新版本覆盖
+            C-->>M: ACK 确认消费
+        else 事件需要处理
+            C->>D: 计算并按批次保存派生指标
+            alt 结果已提交
+                D-->>C: 写入成功
+                C-->>M: ACK 确认消费
+            else 写入失败
+                D-->>C: 批次回滚
+                C-->>M: 消费失败，按策略重试
+            end
+        end
+        C->>L: 按锁持有者标识释放
+    else 暂未获得锁
+        C-->>M: 延后重试
+    end

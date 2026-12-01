@@ -1,0 +1,28 @@
+flowchart TB
+    Source["厂站 SIS · 人工填报 · Excel 导入"] --> Write["指标写入服务"]
+    Dashboard["经营看板 · 趋势图 · 报表"] --> Query["指标查询服务"]
+
+    subgraph Compute["指标变更与复算"]
+        MQ["RocketMQ"] --> Worker["批量复算消费者"]
+        Rules["指标定义与公式"] --> Engine["SpEL · 指标依赖"]
+        Engine --> Worker
+    end
+
+    subgraph Store["分片存储"]
+        Route["ShardingSphere"] -->|写入和写后核对| Primary["MySQL 主库组"]
+        Route -->|普通查询| Replica["MySQL 从库组"]
+        Primary -->|复制| Replica
+    end
+
+    subgraph Cache["看板缓存"]
+        L1["Caffeine 本地缓存"] -->|未命中| L2["Redis 共享缓存"]
+    end
+
+    Write -->|写基础指标| Route
+    Write -->|发布变更| MQ
+    Worker -->|写派生指标| Route
+    Query --> L1
+    L2 -->|未命中| Route
+    Primary -->|Binlog| Canal["Canal · 缓存失效服务"]
+    Canal -.->|删除共享缓存| L2
+    Canal -.->|通知各实例清理| L1

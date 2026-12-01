@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant P as MySQL 主库
+    participant C as Canal
+    participant I as 缓存失效服务
+    participant R as Redis
+    participant A as 应用实例 A 和 B
+    P-->>C: 复算结果提交后产生 Binlog 事件
+    C->>I: 投递指标变更
+    Note over I: 找到单指标键和受影响的聚合键
+    I->>R: 删除共享缓存
+    I-->>A: 广播本地缓存失效
+    Note over A: 各实例按键清理 Caffeine

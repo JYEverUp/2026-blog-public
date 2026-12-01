@@ -1,0 +1,8 @@
+flowchart TB
+    Entry["指标服务"] -->|导入| Group["按目标分片组织批次"]
+    Group --> Tx["开启批次事务 · 关闭自动提交"]
+    Tx --> Insert["参数化 SQL 批量插入主库"]
+    Insert -->|成功| Commit["提交本批"]
+    Insert -->|失败| Rollback["回滚本批"]
+    Entry -->|保存后核对 · 绕过缓存| Primary["读主库"]
+    Entry -->|看板查询 · 缓存未命中| Replica["读从库"]

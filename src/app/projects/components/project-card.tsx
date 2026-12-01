@@ -61,6 +61,7 @@ export function ProjectCard({ project, isEditMode = false, onUpdate, onDelete }:
 	}
 
 	const canEdit = isEditMode && isEditing
+	const isBlogArticle = localProject.url.startsWith('/blog/')
 
 	return (
 		<motion.div
@@ -92,11 +93,11 @@ export function ProjectCard({ project, isEditMode = false, onUpdate, onDelete }:
 			)}
 
 			<div className='flex items-start gap-4'>
-				<div className='group relative'>
+				<div className='group relative shrink-0'>
 					<img
 						src={localProject.image}
 						alt={localProject.name}
-						className={cn('h-16 w-16 shrink-0 rounded-xl object-cover', canEdit && 'cursor-pointer')}
+						className={cn('h-16 w-16 rounded-xl object-cover', isBlogArticle && 'w-24 object-top sm:w-32', canEdit && 'cursor-pointer')}
 						onClick={() => canEdit && setShowImageDialog(true)}
 					/>
 					{canEdit && (
@@ -182,10 +183,10 @@ export function ProjectCard({ project, isEditMode = false, onUpdate, onDelete }:
 					<>
 						<Link
 							href={localProject.url}
-							target='_blank'
-							rel='noopener noreferrer'
+							target={isBlogArticle ? undefined : '_blank'}
+							rel={isBlogArticle ? undefined : 'noopener noreferrer'}
 							className='bg-card hover:bg-bg rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors'>
-							Website
+							{isBlogArticle ? '阅读文章' : 'Website'}
 						</Link>
 						{localProject.github && (
 							<Link
