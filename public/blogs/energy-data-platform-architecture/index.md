@@ -24,6 +24,10 @@
 
 *指标数据表管理页面（脱敏处理），一行对应某个统计日期的指标记录。*
 
+![脱敏后的利润指标依赖树，展示利润总额与营业收入、成本和各项费用之间的依赖关系](/blogs/energy-data-platform-architecture/assets/profit-dependency-redacted.png)
+
+*利润指标依赖树（脱敏处理）。从左边的利润指标往右展开，可以看到它直接或间接引用的收入、成本和费用指标。*
+
 ![补录耗煤量后受影响的煤耗及同环比指标](/blogs/energy-data-platform-architecture/assets/indicator-dependencies.svg)
 
 [Mermaid 源文件](/blogs/energy-data-platform-architecture/assets/indicator-dependencies.mmd)
