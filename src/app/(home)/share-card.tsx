@@ -24,7 +24,6 @@ export default function ShareCard() {
 	const [randomItem, setRandomItem] = useState<ShareItem | null>(null)
 	const styles = cardStyles.shareCard
 	const hiCardStyles = cardStyles.hiCard
-	const socialButtonsStyles = cardStyles.socialButtons
 
 	useEffect(() => {
 		const randomIndex = Math.floor(Math.random() * shareList.length)
@@ -35,12 +34,13 @@ export default function ShareCard() {
 		return null
 	}
 
-	const x = styles.offsetX !== null ? center.x + styles.offsetX : center.x + hiCardStyles.width / 2 - socialButtonsStyles.width
-	const y = styles.offsetY !== null ? center.y + styles.offsetY : center.y + hiCardStyles.height / 2 + CARD_SPACING + socialButtonsStyles.height + CARD_SPACING
+	const x = styles.offsetX !== null ? center.x + styles.offsetX : center.x - styles.width / 2
+	const y = styles.offsetY !== null ? center.y + styles.offsetY : center.y + hiCardStyles.height / 2 + CARD_SPACING
+	const primaryTag = randomItem.tags?.[0]
 
 	return (
 		<HomeDraggableLayer cardKey='shareCard' x={x} y={y} width={styles.width} height={styles.height}>
-			<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y}>
+			<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='flex flex-col p-5'>
 				{siteContent.enableChristmas && (
 					<>
 						<img
@@ -52,17 +52,20 @@ export default function ShareCard() {
 					</>
 				)}
 
-				<h2 className='text-secondary text-sm'>随机推荐</h2>
+				<div className='flex items-center justify-between'>
+					<h2 className='text-secondary text-xs font-medium tracking-wide'>随机推荐</h2>
+					{primaryTag && <span className='bg-brand/10 text-brand rounded-full px-2 py-0.5 text-[11px] font-medium'>{primaryTag}</span>}
+				</div>
 
-				<Link href='/share' className='mt-2 block space-y-2'>
-					<div className='flex items-center'>
-						<div className='relative mr-3 h-12 w-12 shrink-0 overflow-hidden rounded-xl'>
+				<Link href='/share' className='group mt-2.5 flex flex-1 flex-col justify-between transition-opacity hover:opacity-85'>
+					<div className='flex items-center gap-3'>
+						<div className='relative h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-white/80 bg-white/85 p-1.5 shadow-xs'>
 							<img src={randomItem.logo} alt={randomItem.name} className='h-full w-full object-contain' />
 						</div>
-						<h3 className='text-sm font-medium'>{randomItem.name}</h3>
+						<h3 className='group-hover:text-brand line-clamp-1 text-sm font-medium transition-colors'>{randomItem.name}</h3>
 					</div>
 
-					<p className='text-secondary line-clamp-3 text-xs'>{randomItem.description}</p>
+					<p className='text-secondary mt-2 line-clamp-2 text-xs leading-relaxed'>{randomItem.description}</p>
 				</Link>
 			</Card>
 		</HomeDraggableLayer>

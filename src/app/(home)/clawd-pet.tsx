@@ -25,10 +25,12 @@ export default function ClawdPet() {
 	const petButtonRef = useRef<HTMLButtonElement>(null)
 
 	useEffect(() => {
+		const defaultCollapsed = window.innerWidth < 640
 		try {
-			setCollapsed(window.localStorage.getItem(COLLAPSED_KEY) === 'true')
+			const saved = window.localStorage.getItem(COLLAPSED_KEY)
+			setCollapsed(saved !== null ? saved === 'true' : defaultCollapsed)
 		} catch {
-			setCollapsed(false)
+			setCollapsed(defaultCollapsed)
 		}
 	}, [])
 

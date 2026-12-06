@@ -20,14 +20,13 @@ export default function CalendarCard() {
 	const currentWeekday = (now.day() + 6) % 7
 	const styles = cardStyles.calendarCard
 	const hiCardStyles = cardStyles.hiCard
-	const clockCardStyles = cardStyles.clockCard
 
 	const x = styles.offsetX !== null ? center.x + styles.offsetX : center.x + CARD_SPACING + hiCardStyles.width / 2
-	const y = styles.offsetY !== null ? center.y + styles.offsetY : center.y - clockCardStyles.offset + CARD_SPACING
+	const y = styles.offsetY !== null ? center.y + styles.offsetY : center.y - hiCardStyles.height / 2
 
 	return (
 		<HomeDraggableLayer cardKey='calendarCard' x={x} y={y} width={styles.width} height={styles.height}>
-			<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='flex flex-col'>
+			<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='flex flex-col p-5'>
 				{siteContent.enableChristmas && (
 					<>
 						<img
@@ -39,10 +38,10 @@ export default function CalendarCard() {
 					</>
 				)}
 
-				<h3 className='text-secondary text-sm'>
+				<h3 className='text-secondary text-sm font-medium'>
 					{now.format('YYYY/M/D')} {now.format('ddd')}
 				</h3>
-				<ul className={cn('text-secondary mt-3 grid h-[206px] flex-1 grid-cols-7 gap-2 text-sm', (styles.height < 240 || styles.width < 240) && 'text-xs')}>
+				<ul className={cn('text-secondary mt-2.5 grid flex-1 grid-cols-7 gap-1.5 text-sm', (styles.height < 240 || styles.width < 240) && 'text-xs')}>
 					{new Array(7).fill(0).map((_, index) => {
 						const isCurrentWeekday = index === currentWeekday
 						return (
@@ -60,7 +59,12 @@ export default function CalendarCard() {
 						const day = index + 1
 						const isToday = day === currentDate
 						return (
-							<li key={day} className={cn('flex items-center justify-center rounded-lg', isToday && 'bg-linear border font-medium')}>
+							<li
+								key={day}
+								className={cn(
+									'flex items-center justify-center rounded-lg transition-colors',
+									isToday ? 'bg-linear border border-white/80 font-medium text-white shadow-sm' : 'hover:bg-white/60'
+								)}>
 								{day}
 							</li>
 						)

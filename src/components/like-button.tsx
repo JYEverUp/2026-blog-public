@@ -111,8 +111,8 @@ export default function LikeButton({ slug = 'yysuni', delay, className }: LikeBu
 						initial={{ scale: 0.4 }}
 						animate={{ scale: 1 }}
 						className={cn(
-							'absolute -top-2 left-9 min-w-6 rounded-full px-1.5 py-1 text-center text-xs text-white tabular-nums',
-							liked ? 'bg-rose-400' : 'bg-gray-300'
+							'absolute -top-2 left-9 min-w-6 rounded-full border border-white/80 px-1.5 py-0.5 text-center text-xs text-white shadow-xs tabular-nums',
+							liked ? 'bg-rose-400' : 'bg-secondary/80'
 						)}>
 						{count}
 					</motion.span>

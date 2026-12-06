@@ -48,7 +48,7 @@
 	.range-track::-webkit-slider-runnable-track {
 		height: 6px;
 		border-radius: 9999px;
-		background: linear-gradient(90deg, 0%, color-mix(in srgb, var(--color-brand) 50%, transparent) 100%);
+		background: linear-gradient(90deg, var(--color-brand) 0%, color-mix(in srgb, var(--color-brand) 50%, transparent) 100%);
 	}
 
 	.range-track::-moz-range-track {
@@ -94,9 +94,22 @@
 @utility card {
 	@apply bg-card absolute rounded-[40px] border p-6;
 	box-shadow:
-		0 40px 50px -32px rgba(0, 0, 0, 0.05),
-		inset 0 0 20 rgba(255, 255, 255, 0.25);
-	backdrop-filter: blur(4px);
+		0 20px 42px -26px rgba(91, 66, 63, 0.16),
+		0 4px 12px -4px rgba(91, 66, 63, 0.05),
+		inset 0 1px 1px rgba(255, 255, 255, 0.72),
+		inset 0 0 20px rgba(255, 255, 255, 0.28);
+	backdrop-filter: blur(16px) saturate(140%);
+	transition:
+		box-shadow 0.25s ease,
+		border-color 0.25s ease;
+
+	&:hover {
+		box-shadow:
+			0 24px 48px -24px rgba(91, 66, 63, 0.2),
+			0 6px 16px -4px rgba(91, 66, 63, 0.07),
+			inset 0 1px 1px rgba(255, 255, 255, 0.85),
+			inset 0 0 22px rgba(255, 255, 255, 0.34);
+	}
 
 	&.squircle {
 		@supports (corner-shape: squircle) {
@@ -115,7 +128,12 @@
 }
 
 @utility text-linear {
-	background: linear-gradient(to right bottom, #0003 0%, #aaa1), linear-gradient(to right bottom, var(--color-brand) 40%, var(--color-brand-secondary));
+	background: linear-gradient(
+		110deg,
+		color-mix(in srgb, var(--color-brand) 88%, var(--color-primary)) 0%,
+		var(--color-brand) 48%,
+		color-mix(in srgb, var(--color-brand-secondary) 86%, var(--color-primary)) 100%
+	);
 	-webkit-background-clip: text;
 	-webkit-text-fill-color: transparent;
 	background-clip: text;

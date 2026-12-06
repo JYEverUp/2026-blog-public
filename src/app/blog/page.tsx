@@ -18,12 +18,22 @@ import { useConfigStore } from '@/app/(home)/stores/config-store'
 import { readFileAsText } from '@/lib/file-utils'
 import { cn } from '@/lib/utils'
 import { saveBlogEdits } from './services/save-blog-edits'
-import { Check } from 'lucide-react'
+import { ArrowUpRight, Check, Search, Sparkles, X } from 'lucide-react'
 import { BlogCoverHoverPreview, useBlogCoverHover } from './components/blog-cover-hover'
 import { CategoryModal } from './components/category-modal'
 import { ArchiveChapters, isArchiveChapter } from './components/archive-chapters'
 
-type DisplayMode = 'day' | 'week' | 'month' | 'year' | 'category'
+type DisplayMode = 'year' | 'category'
+
+const FEATURED_SLUGS = ['orca-parallel-agents-worktree', 'power-agent-tool-approval', 'ai-gateway-01-architecture']
+
+const TOPIC_FILTERS: Array<{ id: string; label: string; keywords: string[] }> = [
+	{ id: 'all', label: '全部', keywords: [] },
+	{ id: 'agent', label: 'AI Agent', keywords: ['agent', 'deepagents', 'langgraph', 'langchain', 'mcp', 'acp', 'orca', 'openclaw'] },
+	{ id: 'arch', label: '架构设计', keywords: ['架构设计', '数据中台', 'shardingsphere', 'rocketmq', '并发', '网关', '设计模式'] },
+	{ id: 'dify', label: 'Dify 实践', keywords: ['dify'] },
+	{ id: 'backend', label: '全栈 / 分布式', keywords: ['java', 'spring', 'mysql', 'redis', 'docker', 'websocket', '微服务', '消息队列', '分布式', 'react', 'next', 'typescript'] }
+]
 
 export default function BlogPage() {
 	const { items, loading } = useBlogIndex()
@@ -40,6 +50,8 @@ export default function BlogPage() {
 	const [selectedSlugs, setSelectedSlugs] = useState<Set<string>>(new Set())
 	const [saving, setSaving] = useState(false)
 	const [displayMode, setDisplayMode] = useState<DisplayMode>('year')
+	const [searchQuery, setSearchQuery] = useState('')
+	const [selectedTopic, setSelectedTopic] = useState('all')
 	const [categoryModalOpen, setCategoryModalOpen] = useState(false)
 	const [categoryList, setCategoryList] = useState<string[]>([])
 	const [newCategory, setNewCategory] = useState('')
@@ -56,7 +68,25 @@ export default function BlogPage() {
 		setCategoryList(categoriesFromServer || [])
 	}, [categoriesFromServer])
 
-	const displayItems = editMode ? editableItems : items
+	const featuredItems = useMemo(() => {
+		const bySlug = new Map(items.map(item => [item.slug, item]))
+		return FEATURED_SLUGS.map(slug => bySlug.get(slug)).filter((item): item is BlogIndexItem => Boolean(item))
+	}, [items])
+
+	const displayItems = useMemo(() => {
+		const base = editMode ? editableItems : items
+		if (editMode) return base
+
+		const q = searchQuery.trim().toLowerCase()
+		const topic = TOPIC_FILTERS.find(t => t.id === selectedTopic)
+
+		return base.filter(item => {
+			const haystack = [item.title || '', item.summary || '', item.category || '', ...(item.tags || [])].join(' ').toLowerCase()
+			const matchesSearch = !q || haystack.includes(q)
+			const matchesTopic = !topic || topic.keywords.length === 0 || topic.keywords.some(kw => haystack.includes(kw))
+			return matchesSearch && matchesTopic
+		})
+	}, [editMode, editableItems, items, searchQuery, selectedTopic])
 
 	const { groupedItems, groupKeys, getGroupLabel } = useMemo(() => {
 		const sorted = [...displayItems].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
@@ -71,19 +101,6 @@ export default function BlogPage() {
 					case 'category':
 						key = item.category || '未分类'
 						label = key
-						break
-					case 'day':
-						key = date.format('YYYY-MM-DD')
-						label = date.format('YYYY年MM月DD日')
-						break
-					case 'week':
-						const week = date.week()
-						key = `${date.format('YYYY')}-W${week.toString().padStart(2, '0')}`
-						label = `${date.format('YYYY')}年第${week}周`
-						break
-					case 'month':
-						key = date.format('YYYY-MM')
-						label = date.format('YYYY年MM月')
 						break
 					case 'year':
 					default:
@@ -108,14 +125,6 @@ export default function BlogPage() {
 				const bOrder = categoryOrder.has(b) ? categoryOrder.get(b)! : Number.MAX_SAFE_INTEGER
 				if (aOrder !== bOrder) return aOrder - bOrder
 				return a.localeCompare(b)
-			}
-			// 按时间倒序排序
-			if (displayMode === 'week') {
-				// 周格式：YYYY-WW
-				const [yearA, weekA] = a.split('-W').map(Number)
-				const [yearB, weekB] = b.split('-W').map(Number)
-				if (yearA !== yearB) return yearB - yearA
-				return weekB - weekA
 			}
 			return b.localeCompare(a)
 		})
@@ -327,54 +336,140 @@ export default function BlogPage() {
 				}}
 			/>
 
-			<div className='flex flex-col items-center justify-center gap-6 px-6 pt-24 max-sm:pt-24'>
+			<div className='mx-auto flex w-full max-w-[920px] flex-col items-center gap-6 px-6 pt-28 pb-16 max-sm:px-4 max-sm:pt-24'>
+				<header className='w-full text-center'>
+					<span className='bg-brand/10 text-brand inline-block rounded-full px-3 py-1 text-xs font-medium tracking-wider uppercase'>
+						Engineering Notes
+					</span>
+					<h1 className='text-primary mt-3 text-3xl font-bold tracking-tight sm:text-4xl'>技术文章</h1>
+					<p className='text-secondary mt-2.5 text-sm'>
+						记录全栈与分布式架构及 AI Agent 工程落地 · 共 {items.length} 篇
+					</p>
+				</header>
+
+				{/* Featured Picks for quick interviewer scanning */}
+				{!editMode && !searchQuery.trim() && selectedTopic === 'all' && featuredItems.length > 0 && (
+					<section aria-label='精选代表作' className='w-full'>
+						<div className='text-secondary mb-3 flex items-center gap-1.5 px-1 text-xs font-semibold tracking-wider uppercase'>
+							<Sparkles className='text-brand h-3.5 w-3.5' />
+							<span>精选代表作</span>
+						</div>
+						<div className='grid grid-cols-1 gap-4 md:grid-cols-3'>
+							{featuredItems.map(item => (
+								<Link
+									key={item.slug}
+									href={`/blog/${item.slug}`}
+									className='card group relative flex flex-col rounded-2xl! p-4 transition-all hover:-translate-y-0.5'>
+									<div className='flex items-center justify-between gap-2 text-[11px]'>
+										<span className='bg-brand/10 text-brand rounded-full px-2 py-0.5 font-medium'>
+											{item.tags?.[0] || item.category || '精选'}
+										</span>
+										<span className='text-secondary/80 tabular-nums'>{dayjs(item.date).format('YYYY/MM/DD')}</span>
+									</div>
+									<h2 className='text-primary group-hover:text-brand mt-2.5 line-clamp-2 text-sm leading-snug font-semibold transition-colors'>
+										{item.title}
+									</h2>
+									{item.summary && (
+										<p className='text-secondary mt-2 line-clamp-2 text-xs leading-relaxed'>{item.summary}</p>
+									)}
+									<div className='text-brand mt-auto inline-flex items-center gap-1 pt-3 text-xs font-medium opacity-80 transition-opacity group-hover:opacity-100'>
+										<span>阅读全文</span>
+										<ArrowUpRight className='h-3.5 w-3.5' />
+									</div>
+								</Link>
+							))}
+						</div>
+					</section>
+				)}
+
+				{/* Search + Topic Filter + Grouping Bar */}
 				{items.length > 0 && (
-					<motion.div
-						initial={{ opacity: 0, scale: 0.6 }}
-						animate={{ opacity: 1, scale: 1 }}
-						className='card btn-rounded relative mx-auto flex items-center gap-1 p-1'>
-						{[
-							{ value: 'day', label: '日' },
-							{ value: 'week', label: '周' },
-							{ value: 'month', label: '月' },
-							{ value: 'year', label: '年' },
-							...(enableCategories ? ([{ value: 'category', label: '分类' }] as const) : [])
-						].map(option => (
-							<motion.button
-								key={option.value}
-								whileHover={{ scale: 1.05 }}
-								whileTap={{ scale: 0.95 }}
-								aria-pressed={displayMode === option.value}
-								onClick={() => setDisplayMode(option.value as DisplayMode)}
-								className={cn(
-									'btn-rounded px-3 py-1.5 text-xs font-medium transition-all',
-									displayMode === option.value ? 'bg-brand text-white shadow-sm' : 'text-secondary hover:text-brand hover:bg-white/60'
-								)}>
-								{option.label}
-							</motion.button>
-						))}
-					</motion.div>
+					<div className='w-full space-y-3'>
+						<div className='flex flex-wrap items-center justify-between gap-3'>
+							<div className='relative min-w-[220px] flex-1'>
+								<Search className='text-secondary pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2' />
+								<input
+									type='text'
+									value={searchQuery}
+									onChange={e => setSearchQuery(e.target.value)}
+									placeholder='搜索文章标题、标签或关键字...'
+									className='bg-card focus:border-brand/60 text-primary placeholder:text-secondary/70 w-full rounded-full border border-white/90 py-2 pr-9 pl-10 text-sm shadow-xs backdrop-blur-md transition-colors focus:bg-white/95'
+								/>
+								{searchQuery && (
+									<button
+										type='button'
+										aria-label='清空搜索'
+										onClick={() => setSearchQuery('')}
+										className='text-secondary hover:text-primary absolute top-1/2 right-3 -translate-y-1/2'>
+										<X className='h-3.5 w-3.5' />
+									</button>
+								)}
+							</div>
+
+							<div className='bg-card flex shrink-0 items-center gap-1 rounded-full border border-white/90 p-1 shadow-xs backdrop-blur-md'>
+								{[
+									{ value: 'year', label: '按年份' },
+									...(enableCategories ? ([{ value: 'category', label: '按分类' }] as const) : [])
+								].map(option => (
+									<button
+										key={option.value}
+										type='button'
+										aria-pressed={displayMode === option.value}
+										onClick={() => setDisplayMode(option.value as DisplayMode)}
+										className={cn(
+											'rounded-full px-3 py-1 text-xs font-medium transition-all',
+											displayMode === option.value ? 'bg-primary text-white shadow-xs' : 'text-secondary hover:text-primary'
+										)}>
+										{option.label}
+									</button>
+								))}
+							</div>
+						</div>
+
+						{!editMode && (
+							<div className='flex flex-wrap items-center gap-2'>
+								{TOPIC_FILTERS.map(topic => {
+									const active = selectedTopic === topic.id
+									return (
+										<button
+											key={topic.id}
+											type='button'
+											onClick={() => setSelectedTopic(topic.id)}
+											className={cn(
+												'rounded-full border px-3.5 py-1 text-xs font-medium transition-all',
+												active
+													? 'border-brand bg-brand text-white shadow-xs'
+													: 'text-secondary hover:text-primary border-white/90 bg-white/70 hover:bg-white/95'
+											)}>
+											{topic.label}
+										</button>
+									)
+								})}
+							</div>
+						)}
+					</div>
 				)}
 
 				{groupKeys.map(groupKey => {
 					const group = groupedItems[groupKey]
 					if (!group) return null
-					const chapters = displayMode === 'year' && !editMode ? group.items.filter(isArchiveChapter) : []
+					const isFiltered = Boolean(searchQuery.trim()) || selectedTopic !== 'all'
+					const chapters = displayMode === 'year' && !editMode && !isFiltered ? group.items.filter(isArchiveChapter) : []
 					const timelineItems = chapters.length ? group.items.filter(item => !isArchiveChapter(item)) : group.items
 
 					return (
 						<motion.div
 							onMouseLeave={cancelCoverPreview}
 							key={groupKey}
-							initial={{ opacity: 0, scale: 0.95 }}
-							whileInView={{ opacity: 1, scale: 1 }}
-							transition={{ delay: INIT_DELAY / 2 }}
-							className='card relative w-full max-w-[840px] space-y-6'>
-							<div className='mb-3 flex items-center justify-between gap-3 text-base'>
+							initial={{ opacity: 0, y: 12 }}
+							whileInView={{ opacity: 1, y: 0 }}
+							viewport={{ once: true, amount: 0.05 }}
+							transition={{ delay: INIT_DELAY / 3 }}
+							className='card relative w-full space-y-5 rounded-3xl! p-6 sm:p-7'>
+							<div className='border-primary/8 flex items-center justify-between gap-3 border-b pb-3 text-base'>
 								<div className='flex items-center gap-3'>
-									<div className='font-medium'>{getGroupLabel(groupKey)}</div>
-									<div className='h-2 w-2 rounded-full bg-[#D9D9D9]'></div>
-									<div className='text-secondary text-sm'>{group.items.length} 篇文章</div>
+									<div className='text-primary font-semibold'>{getGroupLabel(groupKey)}</div>
+									<span className='bg-brand/10 text-brand rounded-full px-2.5 py-0.5 text-xs font-medium'>{group.items.length} 篇</span>
 								</div>
 								{editMode &&
 									(() => {
@@ -396,10 +491,11 @@ export default function BlogPage() {
 									})()}
 							</div>
 							{chapters.length > 0 && <ArchiveChapters items={chapters} isRead={isRead} />}
-							<div>
+							<div className='divide-primary/5 divide-y'>
 								{timelineItems.map(it => {
 									const hasRead = isRead(it.slug)
 									const isSelected = selectedSlugs.has(it.slug)
+									const visibleTags = (it.tags || []).slice(0, 2)
 									return (
 										<Link
 											onMouseEnter={() => onCoverLinkMouseEnter(it.cover)}
@@ -408,13 +504,13 @@ export default function BlogPage() {
 											key={it.slug}
 											onClick={event => handleItemClick(event, it.slug)}
 											className={cn(
-												'group flex min-h-10 items-center gap-3 py-3 transition-all',
+												'group flex min-h-11 items-center gap-3 py-3 transition-all',
 												editMode
 													? cn(
 															'rounded-lg border px-3',
 															isSelected ? 'border-brand/60 bg-brand/5' : 'hover:border-brand/40 border-transparent hover:bg-white/60'
 														)
-													: 'cursor-pointer'
+													: 'cursor-pointer rounded-xl px-2 -mx-2 hover:bg-white/55'
 											)}>
 											{editMode && (
 												<span
@@ -425,27 +521,33 @@ export default function BlogPage() {
 													<Check />
 												</span>
 											)}
-											<span className='text-secondary w-[44px] shrink-0 text-sm font-medium'>{dayjs(it.date).format('MM-DD')}</span>
+											<span className='text-secondary/80 w-[44px] shrink-0 text-xs font-medium tabular-nums'>
+												{dayjs(it.date).format('MM-DD')}
+											</span>
 
-											<div className='relative flex h-2 w-2 items-center justify-center'>
-												<div className='bg-secondary group-hover:bg-brand h-[5px] w-[5px] rounded-full transition-all group-hover:h-4'></div>
-												<ShortLineSVG className='absolute bottom-4' />
+											<div className='relative flex h-2 w-2 shrink-0 items-center justify-center'>
+												<div className='bg-secondary/60 group-hover:bg-brand h-[5px] w-[5px] rounded-full transition-all group-hover:h-3.5'></div>
+												<ShortLineSVG className='absolute bottom-4 opacity-50' />
 											</div>
 											<div
 												className={cn(
-													'flex-1 truncate text-sm font-medium transition-all',
-													editMode ? null : 'group-hover:text-brand group-hover:translate-x-2'
+													'text-primary min-w-0 flex-1 text-sm leading-snug font-medium transition-all',
+													editMode ? null : 'group-hover:text-brand group-hover:translate-x-1'
 												)}>
-												{it.title || it.slug}
-												{hasRead && <span className='text-secondary ml-2 text-xs'>[已阅读]</span>}
+												<span className='break-words'>{it.title || it.slug}</span>
+												{hasRead && <span className='text-secondary/70 ml-2 text-xs font-normal'>已读</span>}
 											</div>
-											<div className='flex flex-wrap items-center gap-2 max-sm:hidden'>
-												{(it.tags || []).map(t => (
-													<span key={t} className='text-secondary text-sm'>
-														#{t}
-													</span>
-												))}
-											</div>
+											{visibleTags.length > 0 && (
+												<div className='flex shrink-0 items-center gap-1.5 max-sm:hidden'>
+													{visibleTags.map(t => (
+														<span
+															key={t}
+															className='text-secondary rounded-full border border-white/80 bg-white/70 px-2 py-0.5 text-[11px]'>
+															{t}
+														</span>
+													))}
+												</div>
+											)}
 										</Link>
 									)
 								})}
@@ -453,6 +555,21 @@ export default function BlogPage() {
 						</motion.div>
 					)
 				})}
+
+				{!loading && items.length > 0 && groupKeys.length === 0 && (
+					<div className='card relative w-full rounded-3xl! py-12 text-center'>
+						<p className='text-secondary text-sm'>没有找到匹配的文章，试试更换关键词或切换主题。</p>
+						<button
+							type='button'
+							onClick={() => {
+								setSearchQuery('')
+								setSelectedTopic('all')
+							}}
+							className='text-brand mt-3 text-xs font-medium hover:underline'>
+							重置筛选
+						</button>
+					</div>
+				)}
 			</div>
 
 			<div className='pt-12'>

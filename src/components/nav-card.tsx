@@ -15,8 +15,6 @@ import AboutFilledSVG from '@/svgs/about-filled.svg'
 import AboutOutlineSVG from '@/svgs/about-outline.svg'
 import ShareFilledSVG from '@/svgs/share-filled.svg'
 import ShareOutlineSVG from '@/svgs/share-outline.svg'
-import WebsiteFilledSVG from '@/svgs/website-filled.svg'
-import WebsiteOutlineSVG from '@/svgs/website-outline.svg'
 import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
 import { cn } from '@/lib/utils'
@@ -29,50 +27,48 @@ const list = [
 		icon: ScrollOutlineSVG,
 		iconActive: ScrollFilledSVG,
 		label: '近期文章',
+		shortLabel: '文章',
 		href: '/blog'
 	},
 	{
 		icon: ProjectsOutlineSVG,
 		iconActive: ProjectsFilledSVG,
 		label: '我的项目',
+		shortLabel: '项目',
 		href: '/projects'
-	},
-	{
-		icon: AboutOutlineSVG,
-		iconActive: AboutFilledSVG,
-		label: '关于网站',
-		href: '/about'
 	},
 	{
 		icon: ShareOutlineSVG,
 		iconActive: ShareFilledSVG,
-		label: '推荐分享',
+		label: '工程图谱',
+		shortLabel: '图谱',
 		href: '/share'
 	},
 	{
-		icon: WebsiteOutlineSVG,
-		iconActive: WebsiteFilledSVG,
-		label: '优秀博客',
-		href: '/bloggers'
+		icon: AboutOutlineSVG,
+		iconActive: AboutFilledSVG,
+		label: '关于我',
+		shortLabel: '关于',
+		href: '/about'
 	}
 ]
-
-const extraSize = 8
 
 export default function NavCard() {
 	const pathname = usePathname()
 	const center = useCenterStore()
 	const [show, setShow] = useState(false)
 	const { maxSM } = useSize()
-	const [hoveredIndex, setHoveredIndex] = useState<number>(0)
+	const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
 	const { siteContent, cardStyles } = useConfigStore()
 	const styles = cardStyles.navCard
 	const hiCardStyles = cardStyles.hiCard
 
 	const activeIndex = useMemo(() => {
-		const index = list.findIndex(item => pathname === item.href)
-		return index >= 0 ? index : undefined
+		const index = list.findIndex(item => pathname === item.href || (item.href !== '/' && pathname.startsWith(`${item.href}/`)))
+		return index >= 0 ? index : null
 	}, [pathname])
+
+	const displayIndex = hoveredIndex ?? activeIndex
 
 	useEffect(() => {
 		setShow(true)
@@ -85,6 +81,7 @@ export default function NavCard() {
 	}, [pathname])
 	if (maxSM) form = 'icons'
 
+	const isCompactDesktop = form === 'icons' && !maxSM
 	const itemHeight = form === 'full' ? 52 : 28
 
 	let position = useMemo(() => {
@@ -102,18 +99,14 @@ export default function NavCard() {
 
 	const size = useMemo(() => {
 		if (form === 'mini') return { width: 64, height: 64 }
-		else if (form === 'icons') return { width: 340, height: 64 }
+		else if (isCompactDesktop) return { width: 428, height: 56 }
+		else if (form === 'icons') return { width: 296, height: 56 }
 		else return { width: styles.width, height: styles.height }
-	}, [form, styles])
+	}, [form, isCompactDesktop, styles])
 
 	useEffect(() => {
-		if (form === 'icons' && activeIndex !== undefined && hoveredIndex !== activeIndex) {
-			const timer = setTimeout(() => {
-				setHoveredIndex(activeIndex)
-			}, 1500)
-			return () => clearTimeout(timer)
-		}
-	}, [hoveredIndex, activeIndex, form])
+		setHoveredIndex(null)
+	}, [pathname])
 
 	if (maxSM) position = { x: center.x - size.width / 2, y: 16 }
 
@@ -126,7 +119,12 @@ export default function NavCard() {
 					height={size.height}
 					x={position.x}
 					y={position.y}
-					className={clsx(form != 'full' && 'overflow-hidden', form === 'mini' && 'p-3', form === 'icons' && 'flex items-center gap-6 p-3')}>
+					className={clsx(
+						form === 'full' && 'flex flex-col',
+						form !== 'full' && 'fixed z-30 overflow-hidden rounded-full!',
+						form === 'mini' && 'p-2.5',
+						form === 'icons' && (isCompactDesktop ? 'flex items-center gap-3 px-2.5 py-2' : 'flex items-center justify-between px-3 py-2')
+					)}>
 					{form === 'full' && siteContent.enableChristmas && (
 						<>
 							<img
@@ -138,53 +136,89 @@ export default function NavCard() {
 						</>
 					)}
 
-					<Link className='flex items-center gap-3' href='/'>
-						<Image src='/images/avatar.png' alt='avatar' width={40} height={40} style={{ boxShadow: ' 0 12px 20px -5px #E2D9CE' }} className='rounded-full' />
-						{form === 'full' && <span className='font-averia mt-1 text-2xl leading-none font-medium'>{siteContent.meta.title}</span>}
-						{form === 'full' && <span className='text-brand mt-2 text-xs font-medium'>(开发中)</span>}
+					<Link className='flex shrink-0 items-center gap-3' href='/' aria-label='返回首页' title='返回首页'>
+						<Image
+							src='/images/avatar.png'
+							alt='avatar'
+							width={form === 'full' ? 40 : 36}
+							height={form === 'full' ? 40 : 36}
+							style={{ boxShadow: '0 10px 18px -6px rgba(91, 66, 63, 0.22)' }}
+							className='rounded-full ring-2 ring-white/80'
+						/>
+						{form === 'full' && <span className='font-averia mt-0.5 text-2xl leading-none font-medium'>{siteContent.meta.title}</span>}
 					</Link>
 
-					{(form === 'full' || form === 'icons') && (
+					{form === 'full' && (
 						<>
-							{form !== 'icons' && <div className='text-secondary mt-6 text-sm uppercase'>General</div>}
+							<div className='text-secondary mt-6 text-xs font-medium tracking-wider uppercase'>General</div>
 
-							<div className={cn('relative mt-2 space-y-2', form === 'icons' && 'mt-0 flex items-center gap-6 space-y-0')}>
-								<motion.div
-									className='absolute max-w-[230px] rounded-full border'
-									layoutId='nav-hover'
-									initial={false}
-									animate={
-										form === 'icons'
-											? {
-													left: hoveredIndex * (itemHeight + 24) - extraSize,
-													top: -extraSize,
-													width: itemHeight + extraSize * 2,
-													height: itemHeight + extraSize * 2
-												}
-											: { top: hoveredIndex * (itemHeight + 8), left: 0, width: '100%', height: itemHeight }
-									}
-									transition={{
-										type: 'spring',
-										stiffness: 400,
-										damping: 30
-									}}
-									style={{ backgroundImage: 'linear-gradient(to right bottom, var(--color-border) 60%, var(--color-card) 100%)' }}
-								/>
+							<div onMouseLeave={() => setHoveredIndex(null)} className='relative mt-2.5 space-y-2'>
+								{displayIndex !== null && (
+									<motion.div
+										className='pointer-events-none absolute max-w-[230px] rounded-full border shadow-xs'
+										layoutId='nav-hover'
+										initial={{ opacity: 0 }}
+										animate={{ opacity: 1, top: displayIndex * (itemHeight + 8), left: 0, width: '100%', height: itemHeight }}
+										transition={{
+											type: 'spring',
+											stiffness: 400,
+											damping: 30
+										}}
+										style={{ backgroundImage: 'linear-gradient(to right bottom, var(--color-border) 60%, var(--color-card) 100%)' }}
+									/>
+								)}
 
 								{list.map((item, index) => (
 									<Link
 										key={item.href}
 										href={item.href}
-										className={cn('text-secondary text-md relative z-10 flex items-center gap-3 rounded-full px-5 py-3', form === 'icons' && 'p-0')}
+										aria-label={item.label}
+										className='text-secondary text-md relative z-10 flex items-center gap-3 rounded-full px-5 py-3 transition-colors'
 										onMouseEnter={() => setHoveredIndex(index)}>
 										<div className='flex h-7 w-7 items-center justify-center'>
-											{hoveredIndex == index ? <item.iconActive className='text-brand absolute h-7 w-7' /> : <item.icon className='absolute h-7 w-7' />}
+											{displayIndex === index ? <item.iconActive className='text-brand absolute h-7 w-7' /> : <item.icon className='absolute h-7 w-7' />}
 										</div>
-										{form !== 'icons' && <span className={clsx(index == hoveredIndex && 'text-primary font-medium')}>{item.label}</span>}
+										<span className={clsx(index === displayIndex && 'text-primary font-medium')}>{item.label}</span>
 									</Link>
 								))}
 							</div>
+
+							<div className='border-primary/8 text-secondary/85 mt-auto flex items-center gap-2 border-t pt-4 text-xs'>
+								<span className='bg-brand inline-block h-2 w-2 rounded-full shadow-[0_0_8px_var(--color-brand)]' />
+								<span>持续记录全栈与 AI 工程实践</span>
+							</div>
 						</>
+					)}
+
+					{form === 'icons' && (
+						<nav
+							aria-label='主导航'
+							onMouseLeave={() => setHoveredIndex(null)}
+							className={cn('relative flex flex-1 items-center', isCompactDesktop ? 'justify-between gap-1' : 'justify-around')}>
+							{list.map((item, index) => {
+								const isCurrent = displayIndex === index
+								return (
+									<Link
+										key={item.href}
+										href={item.href}
+										aria-label={item.label}
+										title={item.label}
+										onMouseEnter={() => setHoveredIndex(index)}
+										className={cn(
+											'relative z-10 flex items-center justify-center gap-1.5 rounded-full transition-all',
+											isCompactDesktop ? 'px-3.5 py-1.5 text-xs font-medium' : 'h-10 w-10',
+											isCurrent
+												? 'bg-white/95 text-primary border border-white shadow-xs'
+												: 'text-secondary hover:text-primary hover:bg-white/55'
+										)}>
+										<div className='relative flex h-5 w-5 items-center justify-center'>
+											{isCurrent ? <item.iconActive className='text-brand h-5 w-5' /> : <item.icon className='h-5 w-5' />}
+										</div>
+										{isCompactDesktop && <span>{item.shortLabel}</span>}
+									</Link>
+								)
+							})}
+						</nav>
 					)}
 				</Card>
 			</HomeDraggableLayer>

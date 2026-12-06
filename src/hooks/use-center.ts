@@ -22,7 +22,7 @@ const computeCenter = () => {
 	const height = window.innerHeight
 	return {
 		x: Math.floor(width / 2),
-		y: Math.floor(height / 2) - 24,
+		y: Math.max(364, Math.floor(height / 2) + 10),
 		centerX: Math.floor(width / 2),
 		centerY: Math.floor(height / 2),
 		width,

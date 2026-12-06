@@ -10,16 +10,11 @@ export default function LikePosition() {
 	const { cardStyles, siteContent } = useConfigStore()
 	const styles = cardStyles.likePosition
 	const hiCardStyles = cardStyles.hiCard
-	const socialButtonsStyles = cardStyles.socialButtons
-	const musicCardStyles = cardStyles.musicCard
-	const shareCardStyles = cardStyles.shareCard
+	const calendarCardStyles = cardStyles.calendarCard
 
 	const x =
-		styles.offsetX !== null ? center.x + styles.offsetX : center.x + hiCardStyles.width / 2 - socialButtonsStyles.width + shareCardStyles.width + CARD_SPACING
-	const y =
-		styles.offsetY !== null
-			? center.y + styles.offsetY
-			: center.y + hiCardStyles.height / 2 + CARD_SPACING + socialButtonsStyles.height + CARD_SPACING + musicCardStyles.height + CARD_SPACING
+		styles.offsetX !== null ? center.x + styles.offsetX : center.x + hiCardStyles.width / 2 + CARD_SPACING + calendarCardStyles.width - styles.width
+	const y = styles.offsetY !== null ? center.y + styles.offsetY : center.y + hiCardStyles.height / 2 + CARD_SPACING
 
 	return (
 		<HomeDraggableLayer cardKey='likePosition' x={x} y={y} width={styles.width} height={styles.height}>

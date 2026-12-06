@@ -65,8 +65,18 @@ export default function Page() {
 		<>
 			<input ref={keyInputRef} type='file' accept='.pem' className='hidden' onChange={handlePemChange} />
 
-			<div className='flex flex-col items-center justify-center px-6 pt-32 pb-12'>
-				<div className='grid w-full max-w-[1200px] grid-cols-2 gap-6 max-md:grid-cols-1'>
+			<div className='mx-auto flex w-full max-w-[1160px] flex-col items-center px-6 pt-28 pb-16'>
+				<header className='mb-10 max-w-2xl text-center'>
+					<span className='bg-brand/10 text-brand inline-block rounded-full px-3 py-1 text-xs font-medium tracking-wider uppercase'>
+						Selected Projects
+					</span>
+					<h1 className='text-primary mt-3 text-3xl font-bold tracking-tight sm:text-4xl'>精选工程项目</h1>
+					<p className='text-secondary mt-3 text-sm leading-relaxed sm:text-base'>
+						围绕全栈与分布式架构及企业级 AI Agent 工程化落地的核心实践，每项均附完整架构拆解与复盘。
+					</p>
+				</header>
+
+				<div className='grid w-full grid-cols-2 gap-6 max-lg:grid-cols-1'>
 					{projects.map(project => (
 						<ProjectCard key={project.url} project={project} isEditMode={isEditMode} onUpdate={handleUpdate} onDelete={() => handleDelete(project)} />
 					))}

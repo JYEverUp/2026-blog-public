@@ -27,7 +27,6 @@ export function BlogToc({ toc, delay = 0 }: BlogTocProps) {
 
 		const observers = new Map<string, IntersectionObserver>()
 
-		// Create observers for each heading
 		toc.forEach(item => {
 			const element = document.getElementById(item.id)
 			if (!element) return
@@ -61,22 +60,29 @@ export function BlogToc({ toc, delay = 0 }: BlogTocProps) {
 
 	return (
 		<motion.div
-			initial={{ opacity: 0, scale: 0.8 }}
-			animate={{ opacity: 1, scale: 1 }}
+			initial={{ opacity: 0, y: 8 }}
+			animate={{ opacity: 1, y: 0 }}
 			transition={{ delay }}
-			className='bg-card w-full rounded-xl border p-3 text-sm'>
-			<h2 className='text-secondary mb-2 font-medium'>目录</h2>
-			<div className='relative max-h-[300px] space-y-2 overflow-auto'>
-				{toc.length === 0 && <div className='text-secondary'>暂无</div>}
-				{toc.map(item => (
-					<a
-						key={item.id + item.level}
-						href={`#${encodeURIComponent(item.id)}`}
-						className={clsx('hover:text-brand relative block [overflow-wrap:anywhere] transition-colors', item.id === minActiveId && 'text-brand')}
-						style={{ paddingInlineStart: (item.level - baseLevel) * 8 }}>
-						{item.text}
-					</a>
-				))}
+			className='bg-card w-full rounded-2xl border p-4 text-xs backdrop-blur-md'>
+			<h2 className='text-secondary mb-3 text-xs font-semibold tracking-wider uppercase'>目录</h2>
+			<div className='border-primary/10 relative max-h-[calc(100vh-190px)] space-y-2 overflow-y-auto border-l pl-3 pr-1'>
+				{toc.length === 0 && <div className='text-secondary'>暂无目录</div>}
+				{toc.map(item => {
+					const isActive = item.id === minActiveId
+					return (
+						<a
+							key={item.id + item.level}
+							href={`#${encodeURIComponent(item.id)}`}
+							className={clsx(
+								'relative block leading-relaxed [overflow-wrap:anywhere] transition-colors',
+								isActive ? 'text-brand font-medium' : 'text-secondary hover:text-primary'
+							)}
+							style={{ paddingInlineStart: (item.level - baseLevel) * 10 }}>
+							{isActive && <span className='bg-brand absolute top-1.5 -left-[14px] h-3 w-[3px] rounded-full' />}
+							{item.text}
+						</a>
+					)
+				})}
 			</div>
 		</motion.div>
 	)

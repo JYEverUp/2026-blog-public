@@ -33,11 +33,11 @@ export default function ClockCard() {
 	const seconds = time.getSeconds().toString().padStart(2, '0')
 
 	const x = styles.offsetX !== null ? center.x + styles.offsetX : center.x + CARD_SPACING + hiCardStyles.width / 2
-	const y = styles.offsetY !== null ? center.y + styles.offsetY : center.y - styles.offset - styles.height
+	const y = styles.offsetY !== null ? center.y + styles.offsetY : center.y - hiCardStyles.height / 2 - CARD_SPACING - styles.height
 
 	return (
 		<HomeDraggableLayer cardKey='clockCard' x={x} y={y} width={styles.width} height={styles.height}>
-			<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='p-2'>
+			<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='p-2.5'>
 				{siteContent.enableChristmas && (
 					<>
 						<img
@@ -60,17 +60,17 @@ export default function ClockCard() {
 							router.push('/clock')
 						}
 					}}
-					className='bg-secondary/20 card-rounded flex h-full w-full cursor-pointer items-center justify-center gap-1.5 p-2'>
-					<SevenSegmentDigit value={parseInt(hours[0])} />
-					<SevenSegmentDigit value={parseInt(hours[1])} />
-					<Colon />
-					<SevenSegmentDigit value={parseInt(minutes[0])} />
-					<SevenSegmentDigit value={parseInt(minutes[1])} />
+					className={`from-white/75 via-brand/10 to-white/55 card-rounded flex h-full w-full cursor-pointer items-center justify-center bg-gradient-to-br px-4 shadow-[inset_0_2px_10px_rgba(91,66,63,0.06)] transition-colors hover:from-white/85 ${showSeconds ? 'gap-1.5' : 'gap-2'}`}>
+					<SevenSegmentDigit value={parseInt(hours[0])} compact={showSeconds} />
+					<SevenSegmentDigit value={parseInt(hours[1])} compact={showSeconds} />
+					<Colon compact={showSeconds} />
+					<SevenSegmentDigit value={parseInt(minutes[0])} compact={showSeconds} />
+					<SevenSegmentDigit value={parseInt(minutes[1])} compact={showSeconds} />
 					{showSeconds && (
 						<>
-							<Colon />
-							<SevenSegmentDigit value={parseInt(seconds[0])} />
-							<SevenSegmentDigit value={parseInt(seconds[1])} />
+							<Colon compact={showSeconds} />
+							<SevenSegmentDigit value={parseInt(seconds[0])} compact={showSeconds} />
+							<SevenSegmentDigit value={parseInt(seconds[1])} compact={showSeconds} />
 						</>
 					)}
 				</div>
@@ -81,10 +81,11 @@ export default function ClockCard() {
 
 interface SevenSegmentDigitProps {
 	value: number
+	compact?: boolean
 	className?: string
 }
 
-function SevenSegmentDigit({ value, className }: SevenSegmentDigitProps) {
+function SevenSegmentDigit({ value, compact = false, className }: SevenSegmentDigitProps) {
 	const segmentMap = {
 		0: [true, true, true, true, true, true, false],
 		1: [false, true, true, false, false, false, false],
@@ -100,10 +101,12 @@ function SevenSegmentDigit({ value, className }: SevenSegmentDigitProps) {
 
 	const segments = segmentMap[value as keyof typeof segmentMap] || segmentMap[0]
 	const activeColor = 'var(--color-primary)'
-	const inactiveColor = 'rgba(0, 0, 0, 0.05)'
+	const inactiveColor = 'rgba(91, 66, 63, 0.06)'
+	const digitWidth = compact ? 24 : 29
+	const digitHeight = compact ? 43 : 52
 
 	return (
-		<svg width='29' height='52' viewBox='0 0 29 52' fill='none' xmlns='http://www.w3.org/2000/svg' className={className}>
+		<svg width={digitWidth} height={digitHeight} viewBox='0 0 29 52' fill='none' xmlns='http://www.w3.org/2000/svg' className={className}>
 			<path
 				d='M4.20248 3.49482C2.82797 2.27303 3.69218 0 5.53121 0H22.6867C24.5522 0 25.4019 2.32821 23.975 3.52982L23.5791 3.86316C23.2186 4.16681 22.7623 4.33333 22.2909 4.33333H5.90621C5.41638 4.33333 4.94359 4.15358 4.57748 3.82815L4.20248 3.49482Z'
 				fill={segments[0] ? activeColor : inactiveColor}
@@ -136,11 +139,12 @@ function SevenSegmentDigit({ value, className }: SevenSegmentDigitProps) {
 	)
 }
 
-function Colon({ className }: { className?: string }) {
+function Colon({ compact = false, className }: { compact?: boolean; className?: string }) {
+	const dotClass = compact ? 'bg-primary/75 h-1.5 w-1.5 rounded-full' : 'bg-primary/80 h-1.5 w-1.5 rounded-full'
 	return (
-		<div className={`flex flex-col justify-center gap-2 ${className}`}>
-			<div className='bg-primary h-1.5 w-1.5' />
-			<div className='bg-primary h-1.5 w-1.5' />
+		<div className={`flex flex-col justify-center gap-2 ${className ?? ''}`}>
+			<div className={dotClass} />
+			<div className={dotClass} />
 		</div>
 	)
 }

@@ -22,7 +22,13 @@ export default function ArtCard() {
 
 	return (
 		<HomeDraggableLayer cardKey='artCard' x={x} y={y} width={styles.width} height={styles.height}>
-			<Card className='p-2 max-sm:static max-sm:translate-0' order={styles.order} width={styles.width} height={styles.height} x={x} y={y}>
+			<Card
+				className='group p-2 max-sm:static max-sm:h-[192px]! max-sm:w-[min(360px,calc(100vw-32px))]! max-sm:translate-0'
+				order={styles.order}
+				width={styles.width}
+				height={styles.height}
+				x={x}
+				y={y}>
 				{siteContent.enableChristmas && (
 					<>
 						<img
@@ -34,7 +40,14 @@ export default function ArtCard() {
 					</>
 				)}
 
-				<img onClick={() => router.push('/pictures')} src={artUrl} alt='wall art' className='h-full w-full rounded-[32px] object-cover' />
+				<div className='h-full w-full overflow-hidden rounded-[32px]'>
+					<img
+						onClick={() => router.push('/pictures')}
+						src={artUrl}
+						alt='wall art'
+						className='h-full w-full cursor-pointer object-cover transition-transform duration-500 group-hover:scale-[1.03]'
+					/>
+				</div>
 			</Card>
 		</HomeDraggableLayer>
 	)

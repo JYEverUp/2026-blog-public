@@ -104,7 +104,7 @@ export default function SocialButtons() {
 		}
 	}, [openDropdowns])
 
-	const x = styles.offsetX !== null ? center.x + styles.offsetX : center.x + hiCardStyles.width / 2 - styles.width
+	const x = styles.offsetX !== null ? center.x + styles.offsetX : center.x + hiCardStyles.width / 2 + CARD_SPACING
 	const y = styles.offsetY !== null ? center.y + styles.offsetY : center.y + hiCardStyles.height / 2 + CARD_SPACING
 
 	if (!showStates.container) return null
@@ -148,9 +148,9 @@ export default function SocialButtons() {
 					href={button.value}
 					target='_blank'
 					{...commonProps}
-					className={`font-averia flex items-center gap-2 rounded-xl border bg-[#070707] text-xl text-white ${!hasLabel ? 'p-1.5' : 'px-3 py-1.5'}`}
-					style={{ boxShadow: ' inset 0 0 12px rgba(255, 255, 255, 0.4)' }}>
-					<Icon className={'size-8'} />
+					className={`font-averia flex h-[46px] items-center gap-2 rounded-xl border bg-[#16181d] text-lg text-white ${!hasLabel ? 'w-[46px] justify-center p-1.5' : 'px-3.5'}`}
+					style={{ boxShadow: '0 8px 20px -10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25)' }}>
+					<Icon className={'size-6'} />
 					{hasLabel && button.label}
 				</motion.a>
 			)
@@ -220,14 +220,16 @@ export default function SocialButtons() {
 			return (
 				<motion.button
 					key={button.id}
+					type='button'
+					aria-label={button.type === 'email' ? '复制邮箱' : button.type === 'wechat' ? '复制微信号' : '复制 QQ 号'}
 					onClick={() => {
 						navigator.clipboard.writeText(button.value).then(() => {
 							toast.success(messageMap[button.type as 'email' | 'wechat' | 'qq'])
 						})
 					}}
 					{...commonProps}
-					className='card btn relative rounded-xl p-1.5'>
-					<Icon className='size-8' />
+					className='card btn relative flex h-[46px] w-[46px] items-center justify-center rounded-xl p-0'>
+					<Icon className='size-7' />
 				</motion.button>
 			)
 		}
@@ -261,7 +263,9 @@ export default function SocialButtons() {
 	return (
 		<HomeDraggableLayer cardKey='socialButtons' x={x} y={y} width={styles.width} height={styles.height}>
 			<motion.div className='absolute max-sm:static' animate={{ left: x, top: y }} initial={{ left: x, top: y }}>
-				<div className='absolute top-0 left-0 flex flex-row-reverse items-center gap-3 max-sm:static' style={{ width: styles.width }}>
+				<div
+					className='absolute top-0 left-0 flex h-[54px] flex-row items-center gap-3 max-sm:static max-sm:h-auto max-sm:w-auto! max-sm:justify-center'
+					style={{ width: styles.width }}>
 					{sortedButtons.map(button => renderButton(button))}
 				</div>
 			</motion.div>

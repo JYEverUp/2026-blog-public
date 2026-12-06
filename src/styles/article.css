@@ -38,7 +38,9 @@
 	}
 }
 .prose h2 {
-	font-size: 1.25rem;
+	font-size: 1.3rem;
+	padding-bottom: 0.45rem;
+	border-bottom: 1px solid rgba(91, 66, 63, 0.08);
 }
 .prose h3 {
 	font-size: 1rem;
@@ -73,18 +75,23 @@
 
 .prose strong {
 	font-weight: 600;
-	color: var(--color-brand);
+	color: color-mix(in srgb, var(--color-primary) 94%, #000);
 }
 
 /* Links */
 .prose a {
 	text-decoration: underline;
-	text-underline-offset: 2px;
-	color: var(--color-blue-500);
+	text-underline-offset: 3px;
+	text-decoration-color: color-mix(in srgb, var(--color-brand) 45%, transparent);
+	color: color-mix(in srgb, var(--color-brand) 78%, #0f4c5c);
 	font-weight: 500;
+	transition:
+		color 0.15s ease,
+		text-decoration-color 0.15s ease;
 }
 .prose a:hover {
-	opacity: 0.9;
+	color: var(--color-brand);
+	text-decoration-color: var(--color-brand);
 }
 
 /* Lists */
@@ -119,11 +126,11 @@
 
 /* Code */
 .prose code {
-	@apply bg-brand-secondary/8;
-	border: 1px solid rgba(0, 0, 0, 0.06);
-	padding: 0.15em 0.4em;
+	background: rgba(91, 66, 63, 0.06);
+	border: 1px solid rgba(91, 66, 63, 0.08);
+	padding: 0.14em 0.42em;
 	border-radius: 6px;
-	font-size: 0.9em;
+	font-size: 0.875em;
 	font-family: var(--font-mono);
 }
 .prose pre {
@@ -200,6 +207,14 @@
 }
 
 /* Diagrams in technical articles */
+.prose img[src^='/blogs/dify-engineering-practice/images/'] {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+	cursor: zoom-in;
+}
+
 .prose img[src^='/blogs/ai-gateway-'],
 .prose img[src^='/blogs/agent-connectors-from-api-to-runtime/'],
 .prose img[src^='/blogs/deepagents-model-integration/'],
@@ -232,10 +247,10 @@
 /* Blockquote */
 .prose blockquote {
 	border-left: 3px solid var(--color-brand);
-	background: rgba(0, 0, 0, 0.03);
-	margin: 1em 0;
-	padding: 0.75em 1em;
-	border-radius: 8px;
+	background: color-mix(in srgb, var(--color-brand) 6%, rgba(255, 255, 255, 0.65));
+	margin: 1.25em 0;
+	padding: 0.85em 1.15em;
+	border-radius: 0 12px 12px 0;
 }
 
 /* HR */
@@ -260,6 +275,7 @@
 }
 .prose thead th {
 	font-weight: 600;
+	background: rgba(91, 66, 63, 0.04);
 }
 
 /* Anchor offset for in-page headings */

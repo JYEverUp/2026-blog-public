@@ -20,8 +20,7 @@ export default function MusicCard() {
 	const { cardStyles, siteContent } = useConfigStore()
 	const styles = cardStyles.musicCard
 	const hiCardStyles = cardStyles.hiCard
-	const clockCardStyles = cardStyles.clockCard
-	const calendarCardStyles = cardStyles.calendarCard
+	const socialButtonsStyles = cardStyles.socialButtons
 
 	const [isPlaying, setIsPlaying] = useState(false)
 	const [currentIndex, setCurrentIndex] = useState(0)
@@ -42,10 +41,10 @@ export default function MusicCard() {
 
 		// Default position on home page
 		return {
-			x: styles.offsetX !== null ? center.x + styles.offsetX : center.x + CARD_SPACING + hiCardStyles.width / 2 - styles.offset,
-			y: styles.offsetY !== null ? center.y + styles.offsetY : center.y - clockCardStyles.offset + CARD_SPACING + calendarCardStyles.height + CARD_SPACING
+			x: styles.offsetX !== null ? center.x + styles.offsetX : center.x + CARD_SPACING + hiCardStyles.width / 2,
+			y: styles.offsetY !== null ? center.y + styles.offsetY : center.y + hiCardStyles.height / 2 + CARD_SPACING + socialButtonsStyles.height + CARD_SPACING
 		}
-	}, [isPlaying, isHomePage, center, styles, hiCardStyles, clockCardStyles, calendarCardStyles])
+	}, [isPlaying, isHomePage, center, styles, hiCardStyles, socialButtonsStyles])
 
 	const { x, y } = position
 
@@ -137,7 +136,7 @@ export default function MusicCard() {
 
 	return (
 		<HomeDraggableLayer cardKey='musicCard' x={x} y={y} width={styles.width} height={styles.height}>
-			<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className={clsx('flex items-center gap-3', !isHomePage && 'fixed')}>
+			<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className={clsx('flex items-center gap-3 px-5 py-3.5', !isHomePage && 'fixed')}>
 				{siteContent.enableChristmas && (
 					<>
 						<img
@@ -155,17 +154,21 @@ export default function MusicCard() {
 					</>
 				)}
 
-				<MusicSVG className='h-8 w-8' />
+				<MusicSVG className='h-8 w-8 shrink-0' />
 
-				<div className='flex-1'>
-					<div className='text-secondary text-sm'>Close To You</div>
+				<div className='min-w-0 flex-1'>
+					<div className='text-primary truncate text-sm font-medium'>Close To You</div>
 
-					<div className='mt-1 h-2 rounded-full bg-white/60'>
+					<div className='mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/75'>
 						<div className='bg-linear h-full rounded-full transition-all duration-300' style={{ width: `${progress}%` }} />
 					</div>
 				</div>
 
-				<button onClick={togglePlayPause} className='flex h-10 w-10 items-center justify-center rounded-full bg-white transition-opacity hover:opacity-80'>
+				<button
+					type='button'
+					aria-label={isPlaying ? '暂停音乐' : '播放音乐'}
+					onClick={togglePlayPause}
+					className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white shadow-sm transition-transform hover:scale-105 active:scale-95'>
 					{isPlaying ? <Pause className='text-brand h-4 w-4' /> : <PlaySVG className='text-brand ml-1 h-4 w-4' />}
 				</button>
 			</Card>

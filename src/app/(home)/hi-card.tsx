@@ -30,7 +30,13 @@ export default function HiCard() {
 
 	return (
 		<HomeDraggableLayer cardKey='hiCard' x={x} y={y} width={styles.width} height={styles.height}>
-			<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='relative text-center max-sm:static max-sm:translate-0'>
+			<Card
+				order={styles.order}
+				width={styles.width}
+				height={styles.height}
+				x={x}
+				y={y}
+				className='relative flex flex-col items-center justify-center text-center max-sm:static max-sm:h-auto! max-sm:w-[min(360px,calc(100vw-32px))]! max-sm:py-7 max-sm:translate-0'>
 				{siteContent.enableChristmas && (
 					<>
 						<img
@@ -47,12 +53,18 @@ export default function HiCard() {
 						/>
 					</>
 				)}
-				<Link href='/live2d'>
-					<img src='/images/avatar.png' className='mx-auto rounded-full' style={{ width: 120, height: 120, boxShadow: ' 0 16px 32px -5px #E2D9CE' }} />
+				<Link href='/live2d' className='group'>
+					<img
+						src='/images/avatar.png'
+						alt={username}
+						className='mx-auto rounded-full ring-4 ring-white/80 transition-transform duration-300 group-hover:scale-[1.04]'
+						style={{ width: 104, height: 104, boxShadow: '0 14px 28px -8px rgba(91, 66, 63, 0.2)' }}
+					/>
 				</Link>
-				<h1 className='font-averia mt-3 text-2xl'>
-					{greeting} <br /> I'm <span className='text-linear text-[32px]'>{username}</span> , Nice to <br /> meet you!
+				<h1 className='font-averia mt-3 text-2xl leading-snug'>
+					{greeting} <br /> I'm <span className='text-linear text-[32px]'>{username}</span>, Nice to <br /> meet you!
 				</h1>
+				<p className='text-secondary/90 mt-2 text-xs tracking-wide'>全栈与分布式 · AI Agent 实践</p>
 			</Card>
 		</HomeDraggableLayer>
 	)
