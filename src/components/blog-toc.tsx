@@ -44,7 +44,7 @@ export function BlogToc({ toc, delay = 0 }: BlogTocProps) {
 					})
 				},
 				{
-					rootMargin: '-112px 0px -100px 0px',
+					rootMargin: '-48px 0px -100px 0px',
 					threshold: 0
 				}
 			)
@@ -65,7 +65,7 @@ export function BlogToc({ toc, delay = 0 }: BlogTocProps) {
 			transition={{ delay }}
 			className='bg-card w-full rounded-2xl border p-4 text-xs backdrop-blur-md'>
 			<h2 className='text-secondary mb-3 text-xs font-semibold tracking-wider uppercase'>目录</h2>
-			<div className='border-primary/10 relative max-h-[calc(100vh-214px)] space-y-2 overflow-y-auto border-l pl-3 pr-1'>
+			<div className='border-primary/10 relative max-h-[calc(100vh-140px)] space-y-2 overflow-y-auto border-l pl-3 pr-1'>
 				{toc.length === 0 && <div className='text-secondary'>暂无目录</div>}
 				{toc.map(item => {
 					const isActive = item.id === minActiveId

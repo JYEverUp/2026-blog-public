@@ -76,7 +76,7 @@ export function BlogPreview({ markdown, title, tags, date, summary, cover, slug 
 
 			<div className='mx-auto flex max-w-[1364px] justify-center gap-6 px-6 pt-28 pb-16 max-sm:px-3'>
 				{!isMobile && (
-					<aside aria-label='文章目录' className='sticky top-28 w-[216px] shrink-0 self-start max-lg:hidden'>
+					<aside aria-label='文章目录' className='sticky top-6 w-[216px] shrink-0 self-start max-lg:hidden'>
 						<BlogToc toc={toc} delay={INIT_DELAY} />
 					</aside>
 				)}

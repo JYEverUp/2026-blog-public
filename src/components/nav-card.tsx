@@ -82,6 +82,7 @@ export default function NavCard() {
 	if (maxSM) form = 'icons'
 
 	const isCompactDesktop = form === 'icons' && !maxSM
+	const isArticlePage = pathname.startsWith('/blog/')
 	const itemHeight = form === 'full' ? 52 : 28
 
 	let position = useMemo(() => {
@@ -121,7 +122,7 @@ export default function NavCard() {
 					y={position.y}
 					className={clsx(
 						form === 'full' && 'flex flex-col',
-						form !== 'full' && 'fixed z-30 overflow-hidden rounded-full!',
+						form !== 'full' && (isArticlePage ? 'absolute z-30 overflow-hidden rounded-full!' : 'fixed z-30 overflow-hidden rounded-full!'),
 						form === 'mini' && 'p-2.5',
 						form === 'icons' && (isCompactDesktop ? 'flex items-center gap-3 px-2.5 py-2' : 'flex items-center justify-between px-3 py-2')
 					)}>
