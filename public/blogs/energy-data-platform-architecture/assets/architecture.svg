@@ -1,1 +1,259 @@
-<svg id="architecture-diagram" width="674.46484375" height="542.2693481445312" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 674.465px; background-color: white;" viewBox="-12 -12 674.46484375 542.2693481445312" role="graphics-document document" aria-roledescription="flowchart-v2" aria-labelledby="chart-title-architecture-diagram"><title id="chart-title-architecture-diagram">电厂指标的采集、复算与查询</title><style>#architecture-diagram{font-family:Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif;font-size:17px;fill:#1e344c;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#architecture-diagram .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#architecture-diagram .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#architecture-diagram .error-icon{fill:hsl(30, 40%, 100%);}#architecture-diagram .error-text{fill:rgb(0, 0, 0);stroke:rgb(0, 0, 0);}#architecture-diagram .edge-thickness-normal{stroke-width:1px;}#architecture-diagram .edge-thickness-thick{stroke-width:3.5px;}#architecture-diagram .edge-pattern-solid{stroke-dasharray:0;}#architecture-diagram .edge-thickness-invisible{stroke-width:0;fill:none;}#architecture-diagram .edge-pattern-dashed{stroke-dasharray:3;}#architecture-diagram .edge-pattern-dotted{stroke-dasharray:2;}#architecture-diagram .marker{fill:#566e84;stroke:#566e84;}#architecture-diagram .marker.cross{stroke:#566e84;}#architecture-diagram svg{font-family:Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif;font-size:17px;}#architecture-diagram p{margin:0;}#architecture-diagram .label{font-family:Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif;color:#1e344c;}#architecture-diagram .cluster-label text{fill:rgb(0, 0, 0);}#architecture-diagram .cluster-label span{color:rgb(0, 0, 0);}#architecture-diagram .cluster-label span p{background-color:transparent;}#architecture-diagram .label text,#architecture-diagram span{fill:#1e344c;color:#1e344c;}#architecture-diagram .node rect,#architecture-diagram .node circle,#architecture-diagram .node ellipse,#architecture-diagram .node polygon,#architecture-diagram .node path{fill:#f8fafc;stroke:#8ea6bd;stroke-width:1px;}#architecture-diagram .rough-node .label text,#architecture-diagram .node .label text,#architecture-diagram .image-shape .label,#architecture-diagram .icon-shape .label{text-anchor:middle;}#architecture-diagram .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#architecture-diagram .rough-node .label,#architecture-diagram .node .label,#architecture-diagram .image-shape .label,#architecture-diagram .icon-shape .label{text-align:center;}#architecture-diagram .node.clickable{cursor:pointer;}#architecture-diagram .root .anchor path{fill:#566e84!important;stroke-width:0;stroke:#566e84;}#architecture-diagram .arrowheadPath{fill:#0b0b0b;}#architecture-diagram .edgePaths .path{stroke:#566e84;stroke-width:1px;}#architecture-diagram .flowchart-link{stroke:#566e84;fill:none;}#architecture-diagram .edgeLabel{background-color:#ffffff;text-align:center;}#architecture-diagram .edgeLabel p{background-color:#ffffff;}#architecture-diagram .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#architecture-diagram .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#architecture-diagram .cluster rect{fill:hsl(30, 40%, 100%);stroke:hsl(30, 0%, 90%);stroke-width:1px;}#architecture-diagram .cluster text{fill:rgb(0, 0, 0);}#architecture-diagram .cluster span{color:rgb(0, 0, 0);}#architecture-diagram .node .collapsed-indicator{fill:hsl(30, 0%, 90%);stroke:none;opacity:0.6;}#architecture-diagram .node .collapsed-separator{stroke:hsl(30, 0%, 90%);stroke-width:0.75px;}#architecture-diagram div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif;font-size:12px;background:hsl(30, 40%, 100%);border:1px solid hsl(30, 0%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#architecture-diagram .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#1e344c;}#architecture-diagram rect.text{fill:none;stroke-width:0;}#architecture-diagram .icon-shape,#architecture-diagram .image-shape{background-color:#ffffff;text-align:center;}#architecture-diagram .icon-shape p,#architecture-diagram .image-shape p{background-color:#ffffff;padding:2px;}#architecture-diagram .icon-shape .label rect,#architecture-diagram .image-shape .label rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#architecture-diagram .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#architecture-diagram .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#architecture-diagram .node .neo-node{stroke:#8ea6bd;}#architecture-diagram [data-look="neo"].node rect,#architecture-diagram [data-look="neo"].cluster rect,#architecture-diagram [data-look="neo"].node polygon{stroke:url(#architecture-diagram-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#architecture-diagram [data-look="neo"].swimlane.cluster rect{filter:none;}#architecture-diagram [data-look="neo"].node path{stroke:url(#architecture-diagram-gradient);stroke-width:1px;}#architecture-diagram [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#architecture-diagram [data-look="neo"].node .neo-line path{stroke:#8ea6bd;filter:none;}#architecture-diagram [data-look="neo"].node circle{stroke:url(#architecture-diagram-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#architecture-diagram [data-look="neo"].node circle .state-start{fill:#000000;}#architecture-diagram [data-look="neo"].icon-shape .icon{fill:url(#architecture-diagram-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#architecture-diagram [data-look="neo"].icon-shape .icon-neo path{stroke:url(#architecture-diagram-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#architecture-diagram .edgeLabel rect{opacity:1!important;}#architecture-diagram :root{--mermaid-font-family:Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif;}#architecture-diagram .compute rect{fill:rgb(229, 244, 240)!important;stroke:rgb(49, 132, 113)!important;color:rgb(18, 82, 71)!important;}#architecture-diagram .compute polygon{fill:rgb(229, 244, 240)!important;stroke:rgb(49, 132, 113)!important;color:rgb(18, 82, 71)!important;}#architecture-diagram .compute ellipse{fill:rgb(229, 244, 240)!important;stroke:rgb(49, 132, 113)!important;color:rgb(18, 82, 71)!important;}#architecture-diagram .compute circle{fill:rgb(229, 244, 240)!important;stroke:rgb(49, 132, 113)!important;color:rgb(18, 82, 71)!important;}#architecture-diagram .compute path{fill:rgb(229, 244, 240)!important;stroke:rgb(49, 132, 113)!important;color:rgb(18, 82, 71)!important;}#architecture-diagram .compute tspan{fill:rgb(18, 82, 71)!important;}#architecture-diagram .read rect{fill:rgb(236, 243, 255)!important;stroke:rgb(99, 138, 189)!important;color:rgb(32, 74, 120)!important;}#architecture-diagram .read polygon{fill:rgb(236, 243, 255)!important;stroke:rgb(99, 138, 189)!important;color:rgb(32, 74, 120)!important;}#architecture-diagram .read ellipse{fill:rgb(236, 243, 255)!important;stroke:rgb(99, 138, 189)!important;color:rgb(32, 74, 120)!important;}#architecture-diagram .read circle{fill:rgb(236, 243, 255)!important;stroke:rgb(99, 138, 189)!important;color:rgb(32, 74, 120)!important;}#architecture-diagram .read path{fill:rgb(236, 243, 255)!important;stroke:rgb(99, 138, 189)!important;color:rgb(32, 74, 120)!important;}#architecture-diagram .read tspan{fill:rgb(32, 74, 120)!important;}#architecture-diagram .store rect{fill:rgb(255, 244, 223)!important;stroke:rgb(189, 141, 65)!important;color:rgb(103, 69, 21)!important;}#architecture-diagram .store polygon{fill:rgb(255, 244, 223)!important;stroke:rgb(189, 141, 65)!important;color:rgb(103, 69, 21)!important;}#architecture-diagram .store ellipse{fill:rgb(255, 244, 223)!important;stroke:rgb(189, 141, 65)!important;color:rgb(103, 69, 21)!important;}#architecture-diagram .store circle{fill:rgb(255, 244, 223)!important;stroke:rgb(189, 141, 65)!important;color:rgb(103, 69, 21)!important;}#architecture-diagram .store path{fill:rgb(255, 244, 223)!important;stroke:rgb(189, 141, 65)!important;color:rgb(103, 69, 21)!important;}#architecture-diagram .store tspan{fill:rgb(103, 69, 21)!important;}</style><g><marker id="architecture-diagram_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="architecture-diagram_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="architecture-diagram_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="architecture-diagram_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="architecture-diagram_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="architecture-diagram_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="architecture-diagram_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="architecture-diagram_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="architecture-diagram_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="architecture-diagram_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="architecture-diagram_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="architecture-diagram_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M287.949,75.031C317.947,81.687,347.945,88.344,347.945,95C347.945,102.583,347.945,110.167,347.945,117.75" id="architecture-diagram-L_Write_MQ_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Write_MQ_0" data-points="W3sieCI6Mjg3Ljk0OTIxODc1LCJ5Ijo3NS4wMzA2NTA2MDExNjg4N30seyJ4IjozNDcuOTQ1MzEyNSwieSI6OTV9LHsieCI6MzQ3Ljk0NTMxMjUsInkiOjEyMS43NX1d" data-look="classic" marker-end="url(#architecture-diagram_flowchart-v2-pointEnd)"/><path d="M147.656,182C147.656,191,147.656,200,147.656,209C147.656,217.397,172.512,225.795,197.367,234.192" id="architecture-diagram-L_Rule_Calc_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Rule_Calc_0" data-points="W3sieCI6MTQ3LjY1NjI1LCJ5IjoxODJ9LHsieCI6MTQ3LjY1NjI1LCJ5IjoyMDl9LHsieCI6MjAwLjkzNTExMzkxNjI1NjE3LCJ5IjoyMzZ9XQ==" data-look="classic" marker-end="url(#architecture-diagram_flowchart-v2-pointEnd)"/><path d="M347.945,169.25C347.945,182.5,347.945,195.75,347.945,209C347.945,217.397,323.09,225.795,298.234,234.192" id="architecture-diagram-L_MQ_Calc_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_MQ_Calc_0" data-points="W3sieCI6MzQ3Ljk0NTMxMjUsInkiOjE2OS4yNX0seyJ4IjozNDcuOTQ1MzEyNSwieSI6MjA5fSx7IngiOjI5NC42NjY0NDg1ODM3NDM4MywieSI6MjM2fV0=" data-look="classic" marker-end="url(#architecture-diagram_flowchart-v2-pointEnd)"/><path d="M104.496,75.031C74.498,81.687,44.5,88.344,44.5,95C44.5,111.833,44.5,128.667,44.5,145.5C44.5,166.667,44.5,187.833,44.5,209C44.5,225.917,44.5,242.833,44.5,259.75C44.5,276.667,44.5,293.583,44.5,310.5C44.5,319.177,96.64,327.854,148.779,336.531" id="architecture-diagram-L_Write_Route_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Write_Route_0" data-points="W3sieCI6MTA0LjQ5NjA5Mzc1LCJ5Ijo3NS4wMzA2NTA2MDExNjg4N30seyJ4Ijo0NC41LCJ5Ijo5NX0seyJ4Ijo0NC41LCJ5IjoxNDUuNX0seyJ4Ijo0NC41LCJ5IjoyMDl9LHsieCI6NDQuNSwieSI6MjU5Ljc1fSx7IngiOjQ0LjUsInkiOjMxMC41fSx7IngiOjE1Mi42NjAwMjE1NTE3MjQxMywieSI6MzM3LjV9XQ==" data-look="classic" marker-end="url(#architecture-diagram_flowchart-v2-pointEnd)"/><path d="M247.801,283.5C247.801,292.5,247.801,301.5,247.801,310.5C247.801,318.167,247.801,325.833,247.801,333.5" id="architecture-diagram-L_Calc_Route_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Calc_Route_0" data-points="W3sieCI6MjQ3LjgwMDc4MTI1LCJ5IjoyODMuNX0seyJ4IjoyNDcuODAwNzgxMjUsInkiOjMxMC41fSx7IngiOjI0Ny44MDA3ODEyNSwieSI6MzM3LjV9XQ==" data-look="classic" marker-end="url(#architecture-diagram_flowchart-v2-pointEnd)"/><path d="M556.387,81C556.387,85.667,556.387,90.333,556.387,95C556.387,102.583,556.387,110.167,556.387,117.75" id="architecture-diagram-L_View_L1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_View_L1_0" data-points="W3sieCI6NTU2LjM4NjcxODc1LCJ5Ijo4MX0seyJ4Ijo1NTYuMzg2NzE4NzUsInkiOjk1fSx7IngiOjU1Ni4zODY3MTg3NSwieSI6MTIxLjc1fV0=" data-look="classic" marker-end="url(#architecture-diagram_flowchart-v2-pointEnd)"/><path d="M556.387,169.25C556.387,182.5,556.387,195.75,556.387,209C556.387,216.667,556.387,224.333,556.387,232" id="architecture-diagram-L_L1_L2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_L1_L2_0" data-points="W3sieCI6NTU2LjM4NjcxODc1LCJ5IjoxNjkuMjV9LHsieCI6NTU2LjM4NjcxODc1LCJ5IjoyMDl9LHsieCI6NTU2LjM4NjcxODc1LCJ5IjoyMzZ9XQ==" data-look="classic" marker-end="url(#architecture-diagram_flowchart-v2-pointEnd)"/><path d="M556.387,283.5C556.387,292.5,556.387,301.5,556.387,310.5C556.387,321.982,451.665,333.463,346.943,344.945" id="architecture-diagram-L_L2_Route_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_L2_Route_0" data-points="W3sieCI6NTU2LjM4NjcxODc1LCJ5IjoyODMuNX0seyJ4Ijo1NTYuMzg2NzE4NzUsInkiOjMxMC41fSx7IngiOjM0Mi45OTYwOTM3NSwieSI6MzQ1LjU5NDE5MjI1ODAzMTg1fV0=" data-look="classic" marker-end="url(#architecture-diagram_flowchart-v2-pointEnd)"/><path d="M214.567,385C195.676,394,176.785,403,176.785,412C176.785,419.667,176.785,427.333,176.785,435" id="architecture-diagram-L_Route_Primary_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Route_Primary_0" data-points="W3sieCI6MjE0LjU2Njg2ODA3MjY2MDEsInkiOjM4NX0seyJ4IjoxNzYuNzg1MTU2MjUsInkiOjQxMn0seyJ4IjoxNzYuNzg1MTU2MjUsInkiOjQzOX1d" data-look="classic" marker-end="url(#architecture-diagram_flowchart-v2-pointEnd)"/><path d="M281.035,385C299.926,394,318.816,403,318.816,412C318.816,419.667,318.816,427.333,318.816,435" id="architecture-diagram-L_Route_Replica_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Route_Replica_0" data-points="W3sieCI6MjgxLjAzNDY5NDQyNzMzOTksInkiOjM4NX0seyJ4IjozMTguODE2NDA2MjUsInkiOjQxMn0seyJ4IjozMTguODE2NDA2MjUsInkiOjQzOX1d" data-look="classic" marker-end="url(#architecture-diagram_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_Write_MQ_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_Rule_Calc_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_MQ_Calc_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel" transform="translate(44.5, 209)"><g class="label" data-id="L_Write_Route_0" transform="translate(-0.5, -10)"><g><rect class="background" style="" x="-36" y="-3" width="73" height="26"/><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">写基础值</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(247.80078125, 310.5)"><g class="label" data-id="L_Calc_Route_0" transform="translate(-0.5, -10)"><g><rect class="background" style="" x="-36" y="-3" width="73" height="26"/><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">写派生值</tspan></tspan></text></g></g></g><g class="edgeLabel"><g class="label" data-id="L_View_L1_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel" transform="translate(556.38671875, 209)"><g class="label" data-id="L_L1_L2_0" transform="translate(0.5, -10)"><g><rect class="background" style="" x="-28.5" y="-3" width="56" height="26"/><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">未命中</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(556.38671875, 310.5)"><g class="label" data-id="L_L2_Route_0" transform="translate(0.5, -10)"><g><rect class="background" style="" x="-28.5" y="-3" width="56" height="26"/><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">未命中</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(176.78515625, 412)"><g class="label" data-id="L_Route_Primary_0" transform="translate(0, -10)"><g><rect class="background" style="" x="-44.5" y="-3" width="89" height="26"/><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">写入和核对</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(318.81640625, 412)"><g class="label" data-id="L_Route_Replica_0" transform="translate(0, -10)"><g><rect class="background" style="" x="-36" y="-3" width="72" height="26"/><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">常规查询</tspan></tspan></text></g></g></g></g><g class="nodes"><g class="node default" id="architecture-diagram-flowchart-Write-0" data-look="classic" transform="translate(196.22265625, 44.5)"><rect class="basic label-container" style="" rx="5" ry="5" x="-91.7265625" y="-36.5" width="183.453125" height="73"/><g class="label" style="" transform="translate(-80.7265625, -25.5)"><rect/><foreignObject width="161.453125" height="51"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>指标写入<br />SIS · Excel · 人工填报</p></span></div></foreignObject></g></g><g class="node default compute" id="architecture-diagram-flowchart-MQ-1" data-look="classic" transform="translate(347.9453125, 145.5)"><rect class="basic label-container" style="fill:#e5f4f0 !important;stroke:#318471 !important" rx="5" ry="5" x="-90.1328125" y="-23.75" width="180.265625" height="47.5"/><g class="label" style="color:#125247 !important" transform="translate(-79.1328125, -12.75)"><rect/><foreignObject width="158.265625" height="25.5"><div style="color: rgb(18, 82, 71) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#125247 !important" class="nodeLabel"><p>RocketMQ 变更消息</p></span></div></foreignObject></g></g><g class="node default" id="architecture-diagram-flowchart-Rule-2" data-look="classic" transform="translate(147.65625, 145.5)"><rect class="basic label-container" style="" rx="5" ry="5" x="-76.15625" y="-36.5" width="152.3125" height="73"/><g class="label" style="" transform="translate(-65.15625, -25.5)"><rect/><foreignObject width="130.3125" height="51"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>指标规则<br />公式 · 周期 · 依赖</p></span></div></foreignObject></g></g><g class="node default compute" id="architecture-diagram-flowchart-Calc-3" data-look="classic" transform="translate(247.80078125, 259.75)"><rect class="basic label-container" style="fill:#e5f4f0 !important;stroke:#318471 !important" rx="5" ry="5" x="-71.453125" y="-23.75" width="142.90625" height="47.5"/><g class="label" style="color:#125247 !important" transform="translate(-60.453125, -12.75)"><rect/><foreignObject width="120.90625" height="25.5"><div style="color: rgb(18, 82, 71) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#125247 !important" class="nodeLabel"><p>指标复算 · SpEL</p></span></div></foreignObject></g></g><g class="node default store" id="architecture-diagram-flowchart-Route-7" data-look="classic" transform="translate(247.80078125, 361.25)"><rect class="basic label-container" style="fill:#fff4df !important;stroke:#bd8d41 !important" rx="5" ry="5" x="-95.1953125" y="-23.75" width="190.390625" height="47.5"/><g class="label" style="color:#674515 !important" transform="translate(-84.1953125, -12.75)"><rect/><foreignObject width="168.390625" height="25.5"><div style="color: rgb(103, 69, 21) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#674515 !important" class="nodeLabel"><p>ShardingSphere 路由</p></span></div></foreignObject></g></g><g class="node default" id="architecture-diagram-flowchart-View-10" data-look="classic" transform="translate(556.38671875, 44.5)"><rect class="basic label-container" style="" rx="5" ry="5" x="-86.078125" y="-36.5" width="172.15625" height="73"/><g class="label" style="" transform="translate(-75.078125, -25.5)"><rect/><foreignObject width="150.15625" height="51"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>指标查询<br />指标编码 · 统计日期</p></span></div></foreignObject></g></g><g class="node default read" id="architecture-diagram-flowchart-L1-11" data-look="classic" transform="translate(556.38671875, 145.5)"><rect class="basic label-container" style="fill:#ecf3ff !important;stroke:#638abd !important" rx="5" ry="5" x="-80.9453125" y="-23.75" width="161.890625" height="47.5"/><g class="label" style="color:#204a78 !important" transform="translate(-69.9453125, -12.75)"><rect/><foreignObject width="139.890625" height="25.5"><div style="color: rgb(32, 74, 120) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#204a78 !important" class="nodeLabel"><p>Caffeine 本地缓存</p></span></div></foreignObject></g></g><g class="node default read" id="architecture-diagram-flowchart-L2-13" data-look="classic" transform="translate(556.38671875, 259.75)"><rect class="basic label-container" style="fill:#ecf3ff !important;stroke:#638abd !important" rx="5" ry="5" x="-69.265625" y="-23.75" width="138.53125" height="47.5"/><g class="label" style="color:#204a78 !important" transform="translate(-58.265625, -12.75)"><rect/><foreignObject width="116.53125" height="25.5"><div style="color: rgb(32, 74, 120) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#204a78 !important" class="nodeLabel"><p>Redis 共享缓存</p></span></div></foreignObject></g></g><g class="node default store" id="architecture-diagram-flowchart-Primary-17" data-look="classic" transform="translate(176.78515625, 474.6346740722656)"><path d="M0,11.58978141343704 a54.015625,11.58978141343704 0,0,0 108.03125,0 a54.015625,11.58978141343704 0,0,0 -108.03125,0 l0,48.08978141343704 a54.015625,11.58978141343704 0,0,0 108.03125,0 l0,-48.08978141343704" class="basic label-container outer-path" style="fill:#fff4df !important;stroke:#bd8d41 !important" transform="translate(-54.015625, -35.63467212015556)"/><g class="label" style="color:#674515 !important" transform="translate(-48.515625, -5.416666666666667)"><rect/><foreignObject width="97.03125" height="25.5"><div style="color: rgb(103, 69, 21) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#674515 !important" class="nodeLabel"><p>MySQL 主库</p></span></div></foreignObject></g></g><g class="node default store" id="architecture-diagram-flowchart-Replica-19" data-look="classic" transform="translate(318.81640625, 474.6346740722656)"><path d="M0,11.58978141343704 a54.015625,11.58978141343704 0,0,0 108.03125,0 a54.015625,11.58978141343704 0,0,0 -108.03125,0 l0,48.08978141343704 a54.015625,11.58978141343704 0,0,0 108.03125,0 l0,-48.08978141343704" class="basic label-container outer-path" style="fill:#fff4df !important;stroke:#bd8d41 !important" transform="translate(-54.015625, -35.63467212015556)"/><g class="label" style="color:#674515 !important" transform="translate(-48.515625, -5.416666666666667)"><rect/><foreignObject width="97.03125" height="25.5"><div style="color: rgb(103, 69, 21) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#674515 !important" class="nodeLabel"><p>MySQL 从库</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="architecture-diagram-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="architecture-diagram-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="architecture-diagram-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#8ea6bd" stop-opacity="1"/><stop offset="100%" stop-color="hsl(90, 0%, 88.0392156863%)" stop-opacity="1"/></linearGradient></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">能源数据中台：电厂指标的采集、复算与查询架构</title>
+  <desc id="arch-desc">左侧展示指标写入、规则配置、RocketMQ 变更消息与 SpEL 指标复算；右侧展示指标查询经过 Caffeine 本地缓存与 Redis 共享缓存；底部展示 ShardingSphere 分片路由至 MySQL 主库与从库。</desc>
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbfdff" />
+      <stop offset="55%" stop-color="#f7fbfe" />
+      <stop offset="100%" stop-color="#fefcf7" />
+    </linearGradient>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" opacity="0.45" />
+    </pattern>
+
+    <linearGradient id="zone-write-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#f0fdfa" stop-opacity="0.45" />
+    </linearGradient>
+    <linearGradient id="zone-read-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#ecfeff" stop-opacity="0.52" />
+    </linearGradient>
+    <linearGradient id="zone-store-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0.32" />
+    </linearGradient>
+
+    <linearGradient id="node-neutral" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="node-compute" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e6f7f2" />
+    </linearGradient>
+    <linearGradient id="node-read" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e8f3ff" />
+    </linearGradient>
+    <linearGradient id="node-store" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#fef6e4" />
+    </linearGradient>
+
+    <filter id="card-shadow" x="-8%" y="-10%" width="116%" height="128%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+    <filter id="pill-shadow" x="-12%" y="-20%" width="124%" height="150%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1f8a70" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2b7cb3" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b4761d" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#526a82" />
+    </marker>
+  </defs>
+
+  <style>
+    .t-zone { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.4px; }
+    .t-title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif; font-size: 14.5px; font-weight: 700; }
+    .t-sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif; font-size: 11.5px; font-weight: 500; }
+    .t-pill { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif; font-size: 11px; font-weight: 600; }
+  </style>
+
+  <!-- Canvas background -->
+  <rect x="0" y="0" width="960" height="540" rx="16" fill="url(#bg-grad)" />
+  <rect x="0" y="0" width="960" height="540" rx="16" fill="url(#dot-grid)" />
+
+  <!-- ==================== ZONES ==================== -->
+  <!-- Left Zone: Write & Recalculation -->
+  <rect x="24" y="18" width="596" height="314" rx="16" fill="url(#zone-write-bg)" stroke="#a7e3d4" stroke-width="1.25" />
+  <rect x="38" y="28" width="128" height="22" rx="11" fill="#ffffff" stroke="#a7e3d4" stroke-width="1" />
+  <circle cx="51" cy="39" r="3.5" fill="#1f8a70" />
+  <text x="60" y="43" class="t-zone" fill="#115e4b">写入与异步复算域</text>
+
+  <!-- Right Zone: Two-Level Cache Read -->
+  <rect x="636" y="18" width="300" height="314" rx="16" fill="url(#zone-read-bg)" stroke="#b3d8f7" stroke-width="1.25" />
+  <rect x="650" y="28" width="120" height="22" rx="11" fill="#ffffff" stroke="#b3d8f7" stroke-width="1" />
+  <circle cx="663" cy="39" r="3.5" fill="#2b7cb3" />
+  <text x="672" y="43" class="t-zone" fill="#1d4f7a">两级缓存查询域</text>
+
+  <!-- Bottom Zone: Sharding & Storage (header pill placed cleanly to the right of left rail) -->
+  <rect x="24" y="368" width="912" height="154" rx="16" fill="url(#zone-store-bg)" stroke="#efd199" stroke-width="1.25" />
+  <rect x="98" y="378" width="124" height="22" rx="11" fill="#ffffff" stroke="#efd199" stroke-width="1" />
+  <circle cx="111" cy="389" r="3.5" fill="#c28121" />
+  <text x="120" y="393" class="t-zone" fill="#7a4f12">分片路由与存储层</text>
+
+  <!-- ==================== CONNECTORS ==================== -->
+  <!-- Write -> MQ -->
+  <path d="M 342 90 L 389 90" fill="none" stroke="#1f8a70" stroke-width="1.8" marker-end="url(#arrow-teal)" />
+
+  <!-- MQ -> Calc -->
+  <path d="M 499 124 L 499 240" fill="none" stroke="#1f8a70" stroke-width="1.8" marker-end="url(#arrow-teal)" />
+
+  <!-- Rule -> Calc (smooth elbow) -->
+  <path d="M 342 193 L 358 193 Q 368 193 368 203 L 368 268 Q 368 278 378 278 L 389 278" fill="none" stroke="#526a82" stroke-width="1.7" marker-end="url(#arrow-slate)" />
+
+  <!-- Write -> Route (left rail at x=64, cleanly left of Bottom Zone pill x=98) -->
+  <path d="M 122 90 L 74 90 Q 64 90 64 100 L 64 394 Q 64 404 74 404 L 345 404" fill="none" stroke="#526a82" stroke-width="1.7" marker-end="url(#arrow-slate)" />
+
+  <!-- Calc -> Route (写派生值) -->
+  <path d="M 499 312 L 499 375" fill="none" stroke="#1f8a70" stroke-width="1.8" marker-end="url(#arrow-teal)" />
+
+  <!-- View -> L1 -->
+  <path d="M 786 122 L 786 144" fill="none" stroke="#2b7cb3" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+
+  <!-- L1 -> L2 -->
+  <path d="M 786 205 L 786 250" fill="none" stroke="#2b7cb3" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+
+  <!-- L2 -> Route (未命中) -->
+  <path d="M 786 311 L 786 394 Q 786 404 776 404 L 615 404" fill="none" stroke="#2b7cb3" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+
+  <!-- Route -> Primary (写入和核对) -->
+  <path d="M 426 426 L 426 435 Q 426 443 416 443 L 310 443 Q 300 443 300 453 L 300 462" fill="none" stroke="#b4761d" stroke-width="1.8" marker-end="url(#arrow-amber)" />
+
+  <!-- Route -> Replica (常规查询) -->
+  <path d="M 534 426 L 534 435 Q 534 443 544 443 L 650 443 Q 660 443 660 453 L 660 462" fill="none" stroke="#b4761d" stroke-width="1.8" marker-end="url(#arrow-amber)" />
+
+  <!-- ==================== EDGE LABEL PILLS ==================== -->
+  <!-- 写基础值 -->
+  <g filter="url(#pill-shadow)">
+    <rect x="31" y="236" width="66" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <text x="64" y="251" text-anchor="middle" class="t-pill" fill="#334155">写基础值</text>
+  </g>
+
+  <!-- 写派生值 -->
+  <g filter="url(#pill-shadow)">
+    <rect x="464" y="338" width="70" height="22" rx="11" fill="#ffffff" stroke="#8fd8c5" stroke-width="1" />
+    <text x="499" y="353" text-anchor="middle" class="t-pill" fill="#115e4b">写派生值</text>
+  </g>
+
+  <!-- 未命中 (L1 -> L2) -->
+  <g filter="url(#pill-shadow)">
+    <rect x="758" y="216" width="56" height="20" rx="10" fill="#ffffff" stroke="#b3d8f7" stroke-width="1" />
+    <text x="786" y="230" text-anchor="middle" class="t-pill" fill="#1d4f7a">未命中</text>
+  </g>
+
+  <!-- 未命中 (L2 -> Route) -->
+  <g filter="url(#pill-shadow)">
+    <rect x="758" y="338" width="56" height="22" rx="11" fill="#ffffff" stroke="#b3d8f7" stroke-width="1" />
+    <text x="786" y="353" text-anchor="middle" class="t-pill" fill="#1d4f7a">未命中</text>
+  </g>
+
+  <!-- 写入和核对 (on horizontal segment) -->
+  <g filter="url(#pill-shadow)">
+    <rect x="322" y="432" width="80" height="21" rx="10.5" fill="#ffffff" stroke="#e9c88a" stroke-width="1" />
+    <text x="362" y="446.5" text-anchor="middle" class="t-pill" fill="#7a4f12">写入和核对</text>
+  </g>
+
+  <!-- 常规查询 (on horizontal segment) -->
+  <g filter="url(#pill-shadow)">
+    <rect x="564" y="432" width="68" height="21" rx="10.5" fill="#ffffff" stroke="#e9c88a" stroke-width="1" />
+    <text x="598" y="446.5" text-anchor="middle" class="t-pill" fill="#7a4f12">常规查询</text>
+  </g>
+
+  <!-- ==================== NODES ==================== -->
+  <!-- Node: Write -->
+  <g filter="url(#card-shadow)">
+    <rect x="122" y="56" width="220" height="68" rx="12" fill="url(#node-neutral)" stroke="#cbd5e1" stroke-width="1.3" />
+    <rect x="136" y="74" width="32" height="32" rx="8" fill="#f1f5f9" />
+    <path d="M 146 96 L 158 84 L 161 87 L 149 99 L 145 100 Z M 156 82 L 160 78 L 164 82 L 160 86 Z" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" />
+    <text x="178" y="86" class="t-title" fill="#1e293b">指标写入</text>
+    <text x="178" y="106" class="t-sub" fill="#64748b">SIS · Excel · 人工填报</text>
+  </g>
+
+  <!-- Node: Rule -->
+  <g filter="url(#card-shadow)">
+    <rect x="122" y="160" width="220" height="66" rx="12" fill="url(#node-neutral)" stroke="#cbd5e1" stroke-width="1.3" />
+    <rect x="136" y="177" width="32" height="32" rx="8" fill="#f1f5f9" />
+    <path d="M 145 186 H 159 M 145 193 H 159 M 145 200 H 154" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" />
+    <text x="178" y="189" class="t-title" fill="#1e293b">指标规则</text>
+    <text x="178" y="209" class="t-sub" fill="#64748b">公式 · 周期 · 依赖</text>
+  </g>
+
+  <!-- Node: MQ -->
+  <g filter="url(#card-shadow)">
+    <rect x="394" y="56" width="210" height="68" rx="12" fill="url(#node-compute)" stroke="#31977f" stroke-width="1.5" />
+    <rect x="408" y="74" width="32" height="32" rx="8" fill="#d1fae5" />
+    <path d="M 416 85 H 432 M 416 90 H 432 M 416 95 H 426 M 429 92 L 434 95 L 429 98" fill="none" stroke="#115e4b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="450" y="86" class="t-title" fill="#0f4c3d">RocketMQ 变更消息</text>
+    <text x="450" y="106" class="t-sub" fill="#2d7a67">异步解耦 · 触发复算</text>
+  </g>
+
+  <!-- Node: Calc -->
+  <g filter="url(#card-shadow)">
+    <rect x="394" y="244" width="210" height="68" rx="12" fill="url(#node-compute)" stroke="#31977f" stroke-width="1.5" />
+    <rect x="408" y="262" width="32" height="32" rx="8" fill="#d1fae5" />
+    <path d="M 417 272 L 424 278 L 417 284 M 425 284 H 432" fill="none" stroke="#115e4b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="450" y="274" class="t-title" fill="#0f4c3d">指标复算 · SpEL</text>
+    <text x="450" y="294" class="t-sub" fill="#2d7a67">依赖展开 · 表达式求值</text>
+  </g>
+
+  <!-- Node: View -->
+  <g filter="url(#card-shadow)">
+    <rect x="664" y="56" width="244" height="66" rx="12" fill="url(#node-neutral)" stroke="#cbd5e1" stroke-width="1.3" />
+    <rect x="678" y="73" width="32" height="32" rx="8" fill="#f1f5f9" />
+    <circle cx="692" cy="87" r="5.5" fill="none" stroke="#475569" stroke-width="1.7" />
+    <path d="M 696 91 L 701 96" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" />
+    <text x="720" y="85" class="t-title" fill="#1e293b">指标查询</text>
+    <text x="720" y="105" class="t-sub" fill="#64748b">指标编码 · 统计日期</text>
+  </g>
+
+  <!-- Node: L1 Caffeine -->
+  <g filter="url(#card-shadow)">
+    <rect x="664" y="149" width="244" height="56" rx="12" fill="url(#node-read)" stroke="#4f8cc9" stroke-width="1.5" />
+    <rect x="678" y="161" width="32" height="32" rx="8" fill="#dbeafe" />
+    <path d="M 695 168 L 689 178 H 695 L 693 186 L 700 176 H 694 Z" fill="#1d4f7a" />
+    <text x="720" y="174" class="t-title" fill="#163c5e">Caffeine 本地缓存</text>
+    <text x="720" y="193" class="t-sub" fill="#3a6b9c">L1 进程内热点缓存</text>
+  </g>
+
+  <!-- Node: L2 Redis -->
+  <g filter="url(#card-shadow)">
+    <rect x="664" y="255" width="244" height="56" rx="12" fill="url(#node-read)" stroke="#4f8cc9" stroke-width="1.5" />
+    <rect x="678" y="267" width="32" height="32" rx="8" fill="#dbeafe" />
+    <rect x="686" y="275" width="16" height="5" rx="1.5" fill="none" stroke="#1d4f7a" stroke-width="1.5" />
+    <rect x="686" y="283" width="16" height="5" rx="1.5" fill="none" stroke="#1d4f7a" stroke-width="1.5" />
+    <rect x="686" y="291" width="16" height="5" rx="1.5" fill="none" stroke="#1d4f7a" stroke-width="1.5" />
+    <text x="720" y="280" class="t-title" fill="#163c5e">Redis 共享缓存</text>
+    <text x="720" y="299" class="t-sub" fill="#3a6b9c">L2 集群共享结果</text>
+  </g>
+
+  <!-- Node: ShardingSphere Route -->
+  <g filter="url(#card-shadow)">
+    <rect x="350" y="380" width="260" height="46" rx="12" fill="url(#node-store)" stroke="#c78b2a" stroke-width="1.5" />
+    <rect x="380" y="388" width="30" height="30" rx="8" fill="#fef3c7" />
+    <path d="M 388 403 H 402 M 397 398 L 402 403 L 397 408 M 388 398 L 393 403" fill="none" stroke="#85520e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="420" y="408" class="t-title" fill="#67410b">ShardingSphere 路由</text>
+  </g>
+
+  <!-- Node: MySQL Primary -->
+  <g filter="url(#card-shadow)">
+    <rect x="198" y="467" width="204" height="44" rx="12" fill="url(#node-store)" stroke="#c78b2a" stroke-width="1.5" />
+    <g transform="translate(242, 476)">
+      <ellipse cx="11" cy="5" rx="10" ry="3.8" fill="#fde68a" stroke="#925e12" stroke-width="1.4" />
+      <path d="M 1 5 V 20 A 10 3.8 0 0 0 21 20 V 5" fill="#fef3c7" stroke="#925e12" stroke-width="1.4" />
+      <path d="M 1 12.5 A 10 3.8 0 0 0 21 12.5" fill="none" stroke="#925e12" stroke-width="1.2" />
+    </g>
+    <text x="276" y="494" class="t-title" fill="#67410b">MySQL 主库</text>
+  </g>
+
+  <!-- Node: MySQL Replica -->
+  <g filter="url(#card-shadow)">
+    <rect x="558" y="467" width="204" height="44" rx="12" fill="url(#node-store)" stroke="#c78b2a" stroke-width="1.5" />
+    <g transform="translate(602, 476)">
+      <ellipse cx="11" cy="5" rx="10" ry="3.8" fill="#fde68a" stroke="#925e12" stroke-width="1.4" />
+      <path d="M 1 5 V 20 A 10 3.8 0 0 0 21 20 V 5" fill="#fef3c7" stroke="#925e12" stroke-width="1.4" />
+      <path d="M 1 12.5 A 10 3.8 0 0 0 21 12.5" fill="none" stroke="#925e12" stroke-width="1.2" />
+    </g>
+    <text x="636" y="494" class="t-title" fill="#67410b">MySQL 从库</text>
+  </g>
+</svg>
