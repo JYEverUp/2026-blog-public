@@ -3,11 +3,11 @@
 		"name": "能源数据中台",
 		"year": 2026,
 		"role": "核心架构 · 全栈与分布式",
-		"description": "从月初电表读数的一次更正，追踪两个月的供电量、供电煤耗和经营看板如何更新。",
+		"description": "各厂指标口径不同，改公式要重新发版，数据更正后还得人工重算。以供电煤耗为例，回顾我们怎样一步步解决这些问题。",
 		"highlights": [
-			"用 SpEL 配置指标公式，结合依赖关系和取数周期确定复算范围",
-			"用 ShardingSphere 按库和月份路由，处理跨月、跨年的读数查询",
-			"通过 RocketMQ 触发异步复算，结果提交后再通知 Redis 和 Caffeine 缓存失效"
+			"按电厂、机组和周期区分指标，用 SpEL 配置计算公式",
+			"沿依赖关系找出需要重算的指标，再补齐公式引用的其他数据",
+			"用 RocketMQ 触发复算，结果提交后通知查询服务清理两级缓存"
 		],
 		"image": "/blogs/energy-data-platform-architecture/assets/architecture.svg",
 		"imageLayout": "preview",

@@ -36,8 +36,8 @@ const SKILL_GROUPS = [
 
 const FEATURED_WORKS = [
 	{
-		title: '能源数据中台架构复盘',
-		desc: '以一笔跨月电量更正为例，讲解指标依赖、分库分表，以及 RocketMQ 如何触发复算和通知两级缓存失效。',
+		title: '我们为什么要给电厂建一套指标系统',
+		desc: '从各厂同名指标的口径差异讲起，回顾公式配置、依赖复算和指标查询一路踩过的坑。',
 		href: '/blog/energy-data-platform-architecture',
 		tag: '架构设计'
 	},

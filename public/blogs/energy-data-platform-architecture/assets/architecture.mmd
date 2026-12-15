@@ -19,13 +19,13 @@ config:
     diagramPadding: 20
 ---
 flowchart TB
-    accTitle: 能源数据中台生产架构
+    accTitle: 电厂指标的采集、复算与查询
     Write("指标写入<br/>SIS · Excel · 人工填报") --> MQ("RocketMQ 变更消息")
-    Rule("指标规则<br/>公式 · 周期 · 依赖") --> Calc("复算服务 · SpEL")
+    Rule("指标规则<br/>公式 · 周期 · 依赖") --> Calc("指标复算 · SpEL")
     MQ --> Calc
     Write -->|写基础值| Route("ShardingSphere 路由")
     Calc -->|写派生值| Route
-    View("经营看板<br/>日报 · 月报 · 趋势") --> L1("Caffeine 本地缓存")
+    View("指标查询<br/>指标编码 · 统计日期") --> L1("Caffeine 本地缓存")
     L1 -->|未命中| L2("Redis 共享缓存")
     L2 -->|未命中| Route
     Route -->|写入和核对| Primary[("MySQL 主库")]

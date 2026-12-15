@@ -20,8 +20,8 @@ config:
 ---
 flowchart TB
     accTitle: 复算结果提交后通过 RocketMQ 通知两级缓存失效
-    Commit("复算结果提交<br/>5 月和 6 月的指标更新") --> MQ("RocketMQ · 结果变更")
-    MQ --> Scope("定位受影响的查询<br/>日明细 · 月报 · 趋势")
+    Commit("复算结果提交<br/>全厂供电煤耗更新") --> MQ("RocketMQ · 结果变更")
+    MQ --> Scope("定位受影响的查询<br/>单个指标 · 历史趋势")
     Scope --> Shared("Redis<br/>清理共享缓存")
     Scope --> Local("Caffeine<br/>各实例清理本地缓存")
     classDef event fill:#e5f4f0,stroke:#318471,color:#125247
