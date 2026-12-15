@@ -22,7 +22,7 @@ import { useSize } from '@/hooks/use-size'
 import { useConfigStore } from '@/app/(home)/stores/config-store'
 import { HomeDraggableLayer } from '@/app/(home)/home-draggable-layer'
 
-const list = [
+const NAV_ITEMS = [
 	{
 		icon: ScrollOutlineSVG,
 		iconActive: ScrollFilledSVG,
@@ -53,20 +53,81 @@ const list = [
 	}
 ]
 
+function useActiveNavIndex() {
+	const pathname = usePathname()
+	return useMemo(() => {
+		const index = NAV_ITEMS.findIndex(item => pathname === item.href || (item.href !== '/' && pathname.startsWith(`${item.href}/`)))
+		return index >= 0 ? index : null
+	}, [pathname])
+}
+
+/**
+ * Compact pill navigation placed above the article TOC so it scrolls alongside the sidebar.
+ */
+export function SidebarNavCard() {
+	const pathname = usePathname()
+	const activeIndex = useActiveNavIndex()
+	const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+	const displayIndex = hoveredIndex ?? activeIndex
+
+	useEffect(() => {
+		setHoveredIndex(null)
+	}, [pathname])
+
+	return (
+		<motion.div
+			initial={{ opacity: 0, y: 8 }}
+			animate={{ opacity: 1, y: 0 }}
+			transition={{ duration: 0.25 }}
+			className='bg-card squircle flex w-full items-center gap-1.5 rounded-full! border px-2 py-1.5 shadow-[0_20px_42px_-26px_rgba(91,66,63,0.16),0_4px_12px_-4px_rgba(91,66,63,0.05),inset_0_1px_1px_rgba(255,255,255,0.72)] backdrop-blur-md'>
+			<Link className='flex shrink-0 items-center' href='/' aria-label='返回首页' title='返回首页'>
+				<Image
+					src='/images/avatar.png'
+					alt='avatar'
+					width={28}
+					height={28}
+					style={{ boxShadow: '0 6px 12px -4px rgba(91, 66, 63, 0.22)' }}
+					className='rounded-full ring-2 ring-white/80'
+				/>
+			</Link>
+
+			<nav aria-label='主导航' onMouseLeave={() => setHoveredIndex(null)} className='relative flex flex-1 items-center justify-between gap-0.5'>
+				{NAV_ITEMS.map((item, index) => {
+					const isCurrent = displayIndex === index
+					return (
+						<Link
+							key={item.href}
+							href={item.href}
+							aria-label={item.label}
+							title={item.label}
+							onMouseEnter={() => setHoveredIndex(index)}
+							className={cn(
+								'relative z-10 flex items-center justify-center gap-1 rounded-full px-1.5 py-1 text-[11px] font-medium whitespace-nowrap transition-all',
+								isCurrent ? 'bg-white/95 text-primary border border-white shadow-xs' : 'text-secondary hover:text-primary hover:bg-white/55'
+							)}>
+							<div className='relative flex h-3.5 w-3.5 shrink-0 items-center justify-center'>
+								{isCurrent ? <item.iconActive className='text-brand h-3.5 w-3.5' /> : <item.icon className='h-3.5 w-3.5' />}
+							</div>
+							<span>{item.shortLabel}</span>
+						</Link>
+					)
+				})}
+			</nav>
+		</motion.div>
+	)
+}
+
 export default function NavCard() {
 	const pathname = usePathname()
 	const center = useCenterStore()
 	const [show, setShow] = useState(false)
-	const { maxSM } = useSize()
+	const { maxSM, maxLG } = useSize()
 	const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
 	const { siteContent, cardStyles } = useConfigStore()
 	const styles = cardStyles.navCard
 	const hiCardStyles = cardStyles.hiCard
 
-	const activeIndex = useMemo(() => {
-		const index = list.findIndex(item => pathname === item.href || (item.href !== '/' && pathname.startsWith(`${item.href}/`)))
-		return index >= 0 ? index : null
-	}, [pathname])
+	const activeIndex = useActiveNavIndex()
 
 	const displayIndex = hoveredIndex ?? activeIndex
 
@@ -110,6 +171,8 @@ export default function NavCard() {
 	}, [pathname])
 
 	if (maxSM) position = { x: center.x - size.width / 2, y: 16 }
+
+	if (isArticlePage && !maxLG) return null
 
 	if (show)
 		return (
@@ -169,7 +232,7 @@ export default function NavCard() {
 									/>
 								)}
 
-								{list.map((item, index) => (
+								{NAV_ITEMS.map((item, index) => (
 									<Link
 										key={item.href}
 										href={item.href}
@@ -196,7 +259,7 @@ export default function NavCard() {
 							aria-label='主导航'
 							onMouseLeave={() => setHoveredIndex(null)}
 							className={cn('relative flex flex-1 items-center', isCompactDesktop ? 'justify-between gap-1' : 'justify-around')}>
-							{list.map((item, index) => {
+							{NAV_ITEMS.map((item, index) => {
 								const isCurrent = displayIndex === index
 								return (
 									<Link
