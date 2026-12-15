@@ -77,7 +77,7 @@ export function BlogPreview({ markdown, title, tags, date, summary, cover, slug 
 
 			<div className='mx-auto flex max-w-[1364px] justify-center gap-6 px-6 pt-10 pb-16 max-lg:pt-24 max-sm:px-3'>
 				{!isMobile && (
-					<aside aria-label='文章导航与目录' className='sticky top-6 flex w-[268px] shrink-0 flex-col gap-3 self-start max-lg:hidden'>
+					<aside aria-label='文章导航与目录' className='sticky top-6 flex w-[216px] shrink-0 flex-col items-end gap-3 self-start max-lg:hidden'>
 						<SidebarNavCard />
 						<BlogToc toc={toc} delay={INIT_DELAY} />
 					</aside>

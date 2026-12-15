@@ -79,19 +79,19 @@ export function SidebarNavCard() {
 			initial={{ opacity: 0, y: 8 }}
 			animate={{ opacity: 1, y: 0 }}
 			transition={{ duration: 0.25 }}
-			className='bg-card squircle flex w-full items-center gap-1.5 rounded-full! border px-2 py-1.5 shadow-[0_20px_42px_-26px_rgba(91,66,63,0.16),0_4px_12px_-4px_rgba(91,66,63,0.05),inset_0_1px_1px_rgba(255,255,255,0.72)] backdrop-blur-md'>
+			className='bg-card squircle flex h-[56px] w-[216px] shrink-0 items-center gap-2 rounded-full! border px-2.5 py-2 shadow-[0_20px_42px_-26px_rgba(91,66,63,0.16),0_4px_12px_-4px_rgba(91,66,63,0.05),inset_0_1px_1px_rgba(255,255,255,0.72)] backdrop-blur-md min-[1600px]:w-[344px] min-[1680px]:w-[384px] min-[1680px]:gap-3 min-[1760px]:w-[408px]'>
 			<Link className='flex shrink-0 items-center' href='/' aria-label='返回首页' title='返回首页'>
 				<Image
 					src='/images/avatar.png'
 					alt='avatar'
-					width={28}
-					height={28}
-					style={{ boxShadow: '0 6px 12px -4px rgba(91, 66, 63, 0.22)' }}
+					width={36}
+					height={36}
+					style={{ boxShadow: '0 8px 16px -6px rgba(91, 66, 63, 0.22)' }}
 					className='rounded-full ring-2 ring-white/80'
 				/>
 			</Link>
 
-			<nav aria-label='主导航' onMouseLeave={() => setHoveredIndex(null)} className='relative flex flex-1 items-center justify-between gap-0.5'>
+			<nav aria-label='主导航' onMouseLeave={() => setHoveredIndex(null)} className='relative flex flex-1 items-center justify-between gap-1'>
 				{NAV_ITEMS.map((item, index) => {
 					const isCurrent = displayIndex === index
 					return (
@@ -102,13 +102,13 @@ export function SidebarNavCard() {
 							title={item.label}
 							onMouseEnter={() => setHoveredIndex(index)}
 							className={cn(
-								'relative z-10 flex items-center justify-center gap-1 rounded-full px-1.5 py-1 text-[11px] font-medium whitespace-nowrap transition-all',
+								'relative z-10 flex items-center justify-center gap-1.5 rounded-full px-2 py-1.5 text-xs font-medium whitespace-nowrap transition-all min-[1680px]:px-3',
 								isCurrent ? 'bg-white/95 text-primary border border-white shadow-xs' : 'text-secondary hover:text-primary hover:bg-white/55'
 							)}>
-							<div className='relative flex h-3.5 w-3.5 shrink-0 items-center justify-center'>
-								{isCurrent ? <item.iconActive className='text-brand h-3.5 w-3.5' /> : <item.icon className='h-3.5 w-3.5' />}
+							<div className='relative flex h-5 w-5 shrink-0 items-center justify-center'>
+								{isCurrent ? <item.iconActive className='text-brand h-5 w-5' /> : <item.icon className='h-5 w-5' />}
 							</div>
-							<span>{item.shortLabel}</span>
+							<span className='hidden min-[1600px]:inline'>{item.shortLabel}</span>
 						</Link>
 					)
 				})}
