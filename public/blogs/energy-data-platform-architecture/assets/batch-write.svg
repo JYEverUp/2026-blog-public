@@ -1,1 +1,158 @@
-<svg id="batch-write-diagram" width="634.9921875" height="560" xmlns="http://www.w3.org/2000/svg" class="flowchart" style="max-width: 634.9921875px;" viewBox="0 0 634.9921875 560" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#batch-write-diagram{font-family:Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#batch-write-diagram .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#batch-write-diagram .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#batch-write-diagram .error-icon{fill:#552222;}#batch-write-diagram .error-text{fill:#552222;stroke:#552222;}#batch-write-diagram .edge-thickness-normal{stroke-width:1px;}#batch-write-diagram .edge-thickness-thick{stroke-width:3.5px;}#batch-write-diagram .edge-pattern-solid{stroke-dasharray:0;}#batch-write-diagram .edge-thickness-invisible{stroke-width:0;fill:none;}#batch-write-diagram .edge-pattern-dashed{stroke-dasharray:3;}#batch-write-diagram .edge-pattern-dotted{stroke-dasharray:2;}#batch-write-diagram .marker{fill:#333333;stroke:#333333;}#batch-write-diagram .marker.cross{stroke:#333333;}#batch-write-diagram svg{font-family:Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif;font-size:16px;}#batch-write-diagram p{margin:0;}#batch-write-diagram .label{font-family:Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif;color:#333;}#batch-write-diagram .cluster-label text{fill:#333;}#batch-write-diagram .cluster-label span{color:#333;}#batch-write-diagram .cluster-label span p{background-color:transparent;}#batch-write-diagram .label text,#batch-write-diagram span{fill:#333;color:#333;}#batch-write-diagram .node rect,#batch-write-diagram .node circle,#batch-write-diagram .node ellipse,#batch-write-diagram .node polygon,#batch-write-diagram .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#batch-write-diagram .rough-node .label text,#batch-write-diagram .node .label text,#batch-write-diagram .image-shape .label,#batch-write-diagram .icon-shape .label{text-anchor:middle;}#batch-write-diagram .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#batch-write-diagram .rough-node .label,#batch-write-diagram .node .label,#batch-write-diagram .image-shape .label,#batch-write-diagram .icon-shape .label{text-align:center;}#batch-write-diagram .node.clickable{cursor:pointer;}#batch-write-diagram .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#batch-write-diagram .arrowheadPath{fill:#333333;}#batch-write-diagram .edgePath .path{stroke:#333333;stroke-width:1px;}#batch-write-diagram .flowchart-link{stroke:#333333;fill:none;}#batch-write-diagram .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#batch-write-diagram .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#batch-write-diagram .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#batch-write-diagram .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#batch-write-diagram .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#batch-write-diagram .cluster text{fill:#333;}#batch-write-diagram .cluster span{color:#333;}#batch-write-diagram div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#batch-write-diagram .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#batch-write-diagram rect.text{fill:none;stroke-width:0;}#batch-write-diagram .icon-shape,#batch-write-diagram .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#batch-write-diagram .icon-shape p,#batch-write-diagram .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#batch-write-diagram .icon-shape .label rect,#batch-write-diagram .image-shape .label rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#batch-write-diagram .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#batch-write-diagram .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#batch-write-diagram .node .neo-node{stroke:#9370DB;}#batch-write-diagram [data-look="neo"].node rect,#batch-write-diagram [data-look="neo"].cluster rect,#batch-write-diagram [data-look="neo"].node polygon{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#batch-write-diagram [data-look="neo"].swimlane.cluster rect{filter:none;}#batch-write-diagram [data-look="neo"].node path{stroke:#9370DB;stroke-width:1px;}#batch-write-diagram [data-look="neo"].node .outer-path{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#batch-write-diagram [data-look="neo"].node .neo-line path{stroke:#9370DB;filter:none;}#batch-write-diagram [data-look="neo"].node circle{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#batch-write-diagram [data-look="neo"].node circle .state-start{fill:#000000;}#batch-write-diagram [data-look="neo"].icon-shape .icon{fill:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#batch-write-diagram [data-look="neo"].icon-shape .icon-neo path{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#batch-write-diagram :root{--mermaid-font-family:Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif;}</style><g><marker id="batch-write-diagram_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="batch-write-diagram_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="batch-write-diagram_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="batch-write-diagram_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="batch-write-diagram_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="batch-write-diagram_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="batch-write-diagram_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="batch-write-diagram_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="batch-write-diagram_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="batch-write-diagram_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="batch-write-diagram_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="batch-write-diagram_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M301,54.413L277,61.927C253,69.442,205,84.471,181,97.569C157,110.667,157,121.833,157,127.417L157,133" id="batch-write-diagram-L_Entry_Group_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Entry_Group_0" data-points="W3sieCI6MzAxLCJ5Ijo1NC40MTI2MjEzNTkyMjMzfSx7IngiOjE1NywieSI6OTkuNX0seyJ4IjoxNTcsInkiOjEzN31d" data-look="classic" marker-end="url(#batch-write-diagram_flowchart-v2-pointEnd)"></path><path d="M157,191L157,195.167C157,199.333,157,207.667,157,215.333C157,223,157,230,157,233.5L157,237" id="batch-write-diagram-L_Group_Tx_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Group_Tx_0" data-points="W3sieCI6MTU3LCJ5IjoxOTF9LHsieCI6MTU3LCJ5IjoyMTZ9LHsieCI6MTU3LCJ5IjoyNDF9XQ==" data-look="classic" marker-end="url(#batch-write-diagram_flowchart-v2-pointEnd)"></path><path d="M157,319L157,323.167C157,327.333,157,335.667,157,343.333C157,351,157,358,157,361.5L157,365" id="batch-write-diagram-L_Tx_Insert_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Tx_Insert_0" data-points="W3sieCI6MTU3LCJ5IjozMTl9LHsieCI6MTU3LCJ5IjozNDR9LHsieCI6MTU3LCJ5IjozNjl9XQ==" data-look="classic" marker-end="url(#batch-write-diagram_flowchart-v2-pointEnd)"></path><path d="M120.581,423L112.151,429.25C103.721,435.5,86.86,448,78.43,459.833C70,471.667,70,482.833,70,488.417L70,494" id="batch-write-diagram-L_Insert_Commit_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Insert_Commit_0" data-points="W3sieCI6MTIwLjU4MTM5NTM0ODgzNzIyLCJ5Ijo0MjN9LHsieCI6NzAsInkiOjQ2MC41fSx7IngiOjcwLCJ5Ijo0OTh9XQ==" data-look="classic" marker-end="url(#batch-write-diagram_flowchart-v2-pointEnd)"></path><path d="M193.419,423L201.849,429.25C210.279,435.5,227.14,448,235.57,459.833C244,471.667,244,482.833,244,488.417L244,494" id="batch-write-diagram-L_Insert_Rollback_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Insert_Rollback_0" data-points="W3sieCI6MTkzLjQxODYwNDY1MTE2Mjc4LCJ5Ijo0MjN9LHsieCI6MjQ0LCJ5Ijo0NjAuNX0seyJ4IjoyNDQsInkiOjQ5OH1d" data-look="classic" marker-end="url(#batch-write-diagram_flowchart-v2-pointEnd)"></path><path d="M363,62L363,68.25C363,74.5,363,87,363,98.833C363,110.667,363,121.833,363,127.417L363,133" id="batch-write-diagram-L_Entry_Primary_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Entry_Primary_0" data-points="W3sieCI6MzYzLCJ5Ijo2Mn0seyJ4IjozNjMsInkiOjk5LjV9LHsieCI6MzYzLCJ5IjoxMzd9XQ==" data-look="classic" marker-end="url(#batch-write-diagram_flowchart-v2-pointEnd)"></path><path d="M425,56.873L445.138,63.978C465.276,71.082,505.552,85.291,525.69,97.979C545.828,110.667,545.828,121.833,545.828,127.417L545.828,133" id="batch-write-diagram-L_Entry_Replica_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Entry_Replica_0" data-points="W3sieCI6NDI1LCJ5Ijo1Ni44NzMwMDIzMDc0OTUwODV9LHsieCI6NTQ1LjgyODEyNSwieSI6OTkuNX0seyJ4Ijo1NDUuODI4MTI1LCJ5IjoxMzd9XQ==" data-look="classic" marker-end="url(#batch-write-diagram_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel" transform="translate(157, 99.5)"><g class="label" data-id="L_Entry_Group_0" transform="translate(0.5, -9.5)"><g><rect class="background" style="" x="-19" y="-3" width="37" height="25"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">导入</tspan></tspan></text></g></g></g><g class="edgeLabel"><g class="label" data-id="L_Group_Tx_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel"><g class="label" data-id="L_Tx_Insert_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel" transform="translate(70, 460.5)"><g class="label" data-id="L_Insert_Commit_0" transform="translate(0.5, -9.5)"><g><rect class="background" style="" x="-19" y="-3" width="37" height="25"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">成功</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(244, 460.5)"><g class="label" data-id="L_Insert_Rollback_0" transform="translate(0, -9.5)"><g><rect class="background" style="" x="-19" y="-3" width="38" height="25"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">失败</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(363, 99.5)"><g class="label" data-id="L_Entry_Primary_0" transform="translate(0, -9.5)"><g><rect class="background" style="" x="-81.6640625" y="-3" width="163.328125" height="25"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">保存后核对</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ·</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 绕过缓存</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(545.828125, 99.5)"><g class="label" data-id="L_Entry_Replica_0" transform="translate(0.5, -9.5)"><g><rect class="background" style="" x="-81.6640625" y="-3" width="162.328125" height="25"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">指标查询</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ·</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 缓存未命中</tspan></tspan></text></g></g></g></g><g class="nodes"><g class="node default" id="batch-write-diagram-flowchart-Entry-0" data-look="classic" transform="translate(363, 35)"><rect class="basic label-container" style="" x="-62" y="-27" width="124" height="54"></rect><g class="label" style="" transform="translate(-32, -12)"><rect></rect><foreignObject width="64" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>指标服务</p></span></div></foreignObject></g></g><g class="node default" id="batch-write-diagram-flowchart-Group-1" data-look="classic" transform="translate(157, 164)"><rect class="basic label-container" style="" x="-102" y="-27" width="204" height="54"></rect><g class="label" style="" transform="translate(-72, -12)"><rect></rect><foreignObject width="144" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>按目标分片组织批次</p></span></div></foreignObject></g></g><g class="node default" id="batch-write-diagram-flowchart-Tx-3" data-look="classic" transform="translate(157, 280)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"></rect><g class="label" style="" transform="translate(-100, -24)"><rect></rect><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>开启批次事务 · 关闭自动提交</p></span></div></foreignObject></g></g><g class="node default" id="batch-write-diagram-flowchart-Insert-5" data-look="classic" transform="translate(157, 396)"><rect class="basic label-container" style="" x="-121.9765625" y="-27" width="243.953125" height="54"></rect><g class="label" style="" transform="translate(-91.9765625, -12)"><rect></rect><foreignObject width="183.953125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>参数化 SQL 批量插入主库</p></span></div></foreignObject></g></g><g class="node default" id="batch-write-diagram-flowchart-Commit-7" data-look="classic" transform="translate(70, 525)"><rect class="basic label-container" style="" x="-62" y="-27" width="124" height="54"></rect><g class="label" style="" transform="translate(-32, -12)"><rect></rect><foreignObject width="64" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>提交本批</p></span></div></foreignObject></g></g><g class="node default" id="batch-write-diagram-flowchart-Rollback-9" data-look="classic" transform="translate(244, 525)"><rect class="basic label-container" style="" x="-62" y="-27" width="124" height="54"></rect><g class="label" style="" transform="translate(-32, -12)"><rect></rect><foreignObject width="64" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>回滚本批</p></span></div></foreignObject></g></g><g class="node default" id="batch-write-diagram-flowchart-Primary-11" data-look="classic" transform="translate(363, 164)"><rect class="basic label-container" style="" x="-54" y="-27" width="108" height="54"></rect><g class="label" style="" transform="translate(-24, -12)"><rect></rect><foreignObject width="48" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>读主库</p></span></div></foreignObject></g></g><g class="node default" id="batch-write-diagram-flowchart-Replica-13" data-look="classic" transform="translate(545.828125, 164)"><rect class="basic label-container" style="" x="-54" y="-27" width="108" height="54"></rect><g class="label" style="" transform="translate(-24, -12)"><rect></rect><foreignObject width="48" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>读从库</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="batch-write-diagram-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="batch-write-diagram-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430" role="img" aria-labelledby="bw-title bw-desc">
+  <title id="bw-title">按分片组织批量写入，以及保存核对和普通指标查询的主从库路径</title>
+  <desc id="bw-desc">指标服务导入数据时按目标分片组织批次并开启事务批量插入主库，成功则提交失败则回滚；保存后即时核对绕过缓存直接读主库，常规查询在缓存未命中时读从库。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbfdff" />
+      <stop offset="100%" stop-color="#fefcf7" />
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" opacity="0.45" />
+    </pattern>
+    <linearGradient id="z-tx" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#f0fdfa" stop-opacity="0.4" />
+    </linearGradient>
+    <linearGradient id="z-rw" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#eff6ff" stop-opacity="0.5" />
+    </linearGradient>
+    <linearGradient id="n-neutral" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="n-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e6f7f2" />
+    </linearGradient>
+    <linearGradient id="n-rose" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#fff1f2" />
+    </linearGradient>
+    <linearGradient id="n-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#fef6e4" />
+    </linearGradient>
+    <linearGradient id="n-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e8f3ff" />
+    </linearGradient>
+    <filter id="shadow" x="-8%" y="-12%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+    <filter id="pshadow" x="-12%" y="-20%" width="124%" height="150%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1f8a70" />
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#be123c" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b4761d" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2b7cb3" />
+    </marker>
+  </defs>
+  <style>
+    .t-title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 14px; font-weight: 700; }
+    .t-zone { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 11px; font-weight: 700; }
+    .t-pill { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 11px; font-weight: 600; }
+  </style>
+
+  <rect x="0" y="0" width="920" height="430" rx="16" fill="url(#bg)" />
+  <rect x="0" y="0" width="920" height="430" rx="16" fill="url(#dots)" />
+
+  <!-- Zones -->
+  <rect x="26" y="102" width="516" height="306" rx="16" fill="url(#z-tx)" stroke="#a7e3d4" stroke-width="1.2" />
+  <rect x="40" y="112" width="126" height="20" rx="10" fill="#ffffff" stroke="#a7e3d4" stroke-width="1" />
+  <circle cx="52" cy="122" r="3" fill="#1f8a70" />
+  <text x="61" y="126" class="t-zone" fill="#115e4b">批量分片事务路径</text>
+
+  <rect x="564" y="102" width="330" height="306" rx="16" fill="url(#z-rw)" stroke="#e9c88a" stroke-width="1.2" />
+  <rect x="762" y="112" width="114" height="20" rx="10" fill="#ffffff" stroke="#e9c88a" stroke-width="1" />
+  <circle cx="774" cy="122" r="3" fill="#c28121" />
+  <text x="783" y="126" class="t-zone" fill="#7a4f12">主从查询路由</text>
+
+  <!-- Connectors -->
+  <!-- Entry -> Group -->
+  <path d="M 410 68 L 410 78 Q 410 86 400 86 L 294 86 Q 284 86 284 96 L 284 134" fill="none" stroke="#1f8a70" stroke-width="1.8" marker-end="url(#arr-teal)" />
+  <!-- Group -> Tx -->
+  <path d="M 284 182 L 284 202" fill="none" stroke="#1f8a70" stroke-width="1.8" marker-end="url(#arr-teal)" />
+  <!-- Tx -> Insert -->
+  <path d="M 284 250 L 284 270" fill="none" stroke="#1f8a70" stroke-width="1.8" marker-end="url(#arr-teal)" />
+  <!-- Insert -> Commit / Rollback -->
+  <path d="M 284 318 L 284 328" fill="none" stroke="#64748b" stroke-width="1.6" />
+  <path d="M 284 328 L 176 328 Q 166 328 166 338 L 166 348" fill="none" stroke="#1f8a70" stroke-width="1.8" marker-end="url(#arr-teal)" />
+  <path d="M 284 328 L 392 328 Q 402 328 402 338 L 402 348" fill="none" stroke="#be123c" stroke-width="1.8" marker-end="url(#arr-rose)" />
+
+  <!-- Entry -> Primary -->
+  <path d="M 540 46 L 690 46 Q 700 46 700 56 L 700 144 Q 700 154 710 154 L 724 154" fill="none" stroke="#b4761d" stroke-width="1.8" marker-end="url(#arr-amber)" />
+  <!-- Entry -> Replica -->
+  <path d="M 540 58 L 620 58 Q 630 58 630 68 L 630 282 Q 630 292 640 292 L 724 292" fill="none" stroke="#2b7cb3" stroke-width="1.8" marker-end="url(#arr-blue)" />
+
+  <!-- Pills -->
+  <g filter="url(#pshadow)">
+    <rect x="330" y="75" width="44" height="20" rx="10" fill="#ffffff" stroke="#8fd8c5" stroke-width="1" />
+    <text x="352" y="89" text-anchor="middle" class="t-pill" fill="#115e4b">导入</text>
+  </g>
+  <g filter="url(#pshadow)">
+    <rect x="198" y="318" width="44" height="20" rx="10" fill="#ffffff" stroke="#8fd8c5" stroke-width="1" />
+    <text x="220" y="332" text-anchor="middle" class="t-pill" fill="#115e4b">成功</text>
+  </g>
+  <g filter="url(#pshadow)">
+    <rect x="326" y="318" width="44" height="20" rx="10" fill="#ffffff" stroke="#fecdd3" stroke-width="1" />
+    <text x="348" y="332" text-anchor="middle" class="t-pill" fill="#9f1239">失败</text>
+  </g>
+  <g filter="url(#pshadow)">
+    <rect x="650" y="78" width="154" height="22" rx="11" fill="#ffffff" stroke="#e9c88a" stroke-width="1" />
+    <text x="727" y="93" text-anchor="middle" class="t-pill" fill="#7a4f12">保存后核对 · 绕过缓存</text>
+  </g>
+  <g filter="url(#pshadow)">
+    <rect x="576" y="218" width="154" height="22" rx="11" fill="#ffffff" stroke="#b3d8f7" stroke-width="1" />
+    <text x="653" y="233" text-anchor="middle" class="t-pill" fill="#1d4f7a">指标查询 · 缓存未命中</text>
+  </g>
+
+  <!-- Nodes -->
+  <g filter="url(#shadow)">
+    <rect x="340" y="24" width="200" height="44" rx="12" fill="url(#n-neutral)" stroke="#94a3b8" stroke-width="1.4" />
+    <text x="440" y="51" text-anchor="middle" class="t-title" fill="#1e293b">指标服务</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="144" y="138" width="280" height="44" rx="12" fill="url(#n-neutral)" stroke="#cbd5e1" stroke-width="1.3" />
+    <text x="284" y="165" text-anchor="middle" class="t-title" fill="#1e293b">按目标分片组织批次</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="144" y="206" width="280" height="44" rx="12" fill="url(#n-neutral)" stroke="#cbd5e1" stroke-width="1.3" />
+    <text x="284" y="233" text-anchor="middle" class="t-title" fill="#1e293b">开启批次事务 · 关闭自动提交</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="144" y="274" width="280" height="44" rx="12" fill="url(#n-teal)" stroke="#31977f" stroke-width="1.4" />
+    <text x="284" y="301" text-anchor="middle" class="t-title" fill="#0f4c3d">参数化 SQL 批量插入主库</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="86" y="352" width="160" height="42" rx="12" fill="url(#n-teal)" stroke="#31977f" stroke-width="1.5" />
+    <text x="166" y="378" text-anchor="middle" class="t-title" fill="#0f4c3d">提交本批</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="322" y="352" width="160" height="42" rx="12" fill="url(#n-rose)" stroke="#e11d48" stroke-width="1.5" />
+    <text x="402" y="378" text-anchor="middle" class="t-title" fill="#881337">回滚本批</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="728" y="148" width="144" height="48" rx="12" fill="url(#n-amber)" stroke="#c78b2a" stroke-width="1.5" />
+    <text x="800" y="177" text-anchor="middle" class="t-title" fill="#67410b">读主库</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="728" y="268" width="144" height="48" rx="12" fill="url(#n-blue)" stroke="#4f8cc9" stroke-width="1.5" />
+    <text x="800" y="297" text-anchor="middle" class="t-title" fill="#163c5e">读从库</text>
+  </g>
+</svg>

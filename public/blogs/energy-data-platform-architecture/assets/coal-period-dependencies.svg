@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="320" viewBox="0 0 920 320" role="img" aria-labelledby="cp-title cp-desc">
+  <title id="cp-title">补录某日标煤耗量后，对当日煤耗、月度煤耗以及同比和下月环比的影响</title>
+  <desc id="cp-desc">补录 5 月某日标煤耗量后，结合每日供电量影响当日供电煤耗与 5 月供电煤耗，进而影响 5 月煤耗同比及引用 5 月值的 6 月煤耗环比。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbfdff" />
+      <stop offset="100%" stop-color="#fefcf7" />
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" opacity="0.45" />
+    </pattern>
+    <linearGradient id="n-neutral" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="n-changed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e8f3ff" />
+    </linearGradient>
+    <linearGradient id="n-result" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e6f7f2" />
+    </linearGradient>
+    <filter id="shadow" x="-8%" y="-12%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2b7cb3" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1f8a70" />
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#64748b" />
+    </marker>
+  </defs>
+  <style>
+    .t-title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 14px; font-weight: 700; }
+    .t-sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 11.5px; font-weight: 500; }
+    .t-stage { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; }
+  </style>
+
+  <rect x="0" y="0" width="920" height="320" rx="16" fill="url(#bg)" />
+  <rect x="0" y="0" width="920" height="320" rx="16" fill="url(#dots)" />
+
+  <!-- Stage Headers -->
+  <text x="122" y="34" text-anchor="middle" class="t-stage" fill="#64748b">① 日度输入</text>
+  <text x="348" y="34" text-anchor="middle" class="t-stage" fill="#64748b">② 当日派生</text>
+  <text x="562" y="34" text-anchor="middle" class="t-stage" fill="#64748b">③ 月度汇总</text>
+  <text x="794" y="34" text-anchor="middle" class="t-stage" fill="#0f4c3d">④ 跨期对比核对</text>
+
+  <!-- Connectors -->
+  <!-- Coal -> Daily -->
+  <path d="M 220 92 L 260 92" fill="none" stroke="#2b7cb3" stroke-width="1.9" marker-end="url(#arr-blue)" />
+  <!-- Power -> Daily -->
+  <path d="M 220 206 L 234 206 Q 242 206 242 196 L 242 118 Q 242 108 252 108 L 260 108" fill="none" stroke="#64748b" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#arr-slate)" />
+  <!-- Power -> Month -->
+  <path d="M 220 228 L 434 228 Q 444 228 444 218 L 444 182 Q 444 172 454 172 L 464 172" fill="none" stroke="#64748b" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#arr-slate)" />
+  <!-- Daily -> Month -->
+  <path d="M 432 96 L 440 96 Q 448 96 448 106 L 448 136 Q 448 146 458 146 L 464 146" fill="none" stroke="#2b7cb3" stroke-width="1.9" marker-end="url(#arr-blue)" />
+  <!-- Month -> MayCompare -->
+  <path d="M 656 146 L 668 146 Q 678 146 678 136 L 678 104 Q 678 94 688 94 L 696 94" fill="none" stroke="#1f8a70" stroke-width="1.9" marker-end="url(#arr-teal)" />
+  <!-- Month -> JuneCompare -->
+  <path d="M 656 172 L 668 172 Q 678 172 678 182 L 678 214 Q 678 224 688 224 L 696 224" fill="none" stroke="#1f8a70" stroke-width="1.9" marker-end="url(#arr-teal)" />
+
+  <!-- Coal -->
+  <g filter="url(#shadow)">
+    <rect x="24" y="60" width="196" height="68" rx="12" fill="url(#n-changed)" stroke="#0369a1" stroke-width="1.6" />
+    <rect x="36" y="78" width="28" height="28" rx="7" fill="#bae6fd" />
+    <path d="M 45 96 L 54 87 L 56 89 L 47 98 L 44 99 Z" fill="none" stroke="#0c4a6e" stroke-width="1.5" stroke-linejoin="round" />
+    <text x="72" y="88" class="t-title" fill="#0c4a6e">5 月某日标煤耗量</text>
+    <text x="72" y="108" class="t-sub" fill="#0369a1">本次补录变更</text>
+  </g>
+
+  <!-- Power -->
+  <g filter="url(#shadow)">
+    <rect x="24" y="182" width="196" height="68" rx="12" fill="url(#n-neutral)" stroke="#cbd5e1" stroke-width="1.3" />
+    <rect x="36" y="200" width="28" height="28" rx="7" fill="#f1f5f9" />
+    <path d="M 51 206 L 46 215 H 51 L 49 222 L 55 213 H 50 Z" fill="#475569" />
+    <text x="72" y="210" class="t-title" fill="#1e293b">每日供电量</text>
+    <text x="72" y="230" class="t-sub" fill="#64748b">分母与加权依据</text>
+  </g>
+
+  <!-- Daily -->
+  <g filter="url(#shadow)">
+    <rect x="264" y="60" width="168" height="68" rx="12" fill="url(#n-changed)" stroke="#4f8cc9" stroke-width="1.4" />
+    <text x="348" y="90" text-anchor="middle" class="t-title" fill="#163c5e">当日供电煤耗</text>
+    <text x="348" y="110" text-anchor="middle" class="t-sub" fill="#2b7cb3">标煤 ÷ 当日供电量</text>
+  </g>
+
+  <!-- Month -->
+  <g filter="url(#shadow)">
+    <rect x="468" y="124" width="188" height="68" rx="12" fill="url(#n-changed)" stroke="#4f8cc9" stroke-width="1.5" />
+    <text x="562" y="154" text-anchor="middle" class="t-title" fill="#163c5e">5 月供电煤耗</text>
+    <text x="562" y="174" text-anchor="middle" class="t-sub" fill="#2b7cb3">按日供电量加权</text>
+  </g>
+
+  <!-- MayCompare -->
+  <g filter="url(#shadow)">
+    <rect x="700" y="60" width="196" height="68" rx="12" fill="url(#n-result)" stroke="#31977f" stroke-width="1.5" />
+    <text x="798" y="90" text-anchor="middle" class="t-title" fill="#0f4c3d">5 月煤耗同比</text>
+    <text x="798" y="110" text-anchor="middle" class="t-sub" fill="#1f8a70">本期值随 5 月更新</text>
+  </g>
+
+  <!-- JuneCompare -->
+  <g filter="url(#shadow)">
+    <rect x="700" y="190" width="196" height="68" rx="12" fill="url(#n-result)" stroke="#31977f" stroke-width="1.5" />
+    <text x="798" y="220" text-anchor="middle" class="t-title" fill="#0f4c3d">6 月煤耗环比</text>
+    <text x="798" y="240" text-anchor="middle" class="t-sub" fill="#1f8a70">引用 5 月值作为上期</text>
+  </g>
+</svg>
