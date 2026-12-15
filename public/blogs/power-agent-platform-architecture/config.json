@@ -1,0 +1,17 @@
+{
+  "title": "电力经营分析智能体平台架构设计与工程实践",
+  "tags": [
+    "Deep Agents",
+    "LangGraph",
+    "MCP",
+    "Agent Harness",
+    "电力经营分析",
+    "Python",
+    "Spring Boot"
+  ],
+  "date": "2026-12-15",
+  "summary": "围绕电力经营分析复杂场景，系统拆解基于 Deep Agents、LangGraph 与 Agent Harness 的企业级智能体平台架构，覆盖 Skills 渐进式加载、MCP 连接器、分层记忆、HITL 审批、多通道网关与确定性指标计算。",
+  "cover": "/blogs/power-agent-platform-architecture/assets/architecture.svg",
+  "hidden": false,
+  "category": "项目实践"
+}

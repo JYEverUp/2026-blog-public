@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-label="定时任务与主动智能体执行链路">
+  <title>定时任务与主动智能体执行链路</title>
+  <desc>通过 APScheduler 与分布式锁定时创建 Agent 任务，加载对应 Skill 执行分析并按权限分发报告</desc>
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbfdff" />
+      <stop offset="55%" stop-color="#f7fbfe" />
+      <stop offset="100%" stop-color="#fefcf7" />
+    </linearGradient>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" opacity="0.45" />
+    </pattern>
+
+    <linearGradient id="z-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#ecfeff" stop-opacity="0.52" />
+    </linearGradient>
+    <linearGradient id="z-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#f0fdfa" stop-opacity="0.48" />
+    </linearGradient>
+    <linearGradient id="z-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0.34" />
+    </linearGradient>
+    <linearGradient id="z-indigo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eef2ff" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#f8fafc" stop-opacity="0.55" />
+    </linearGradient>
+
+    <linearGradient id="n-white" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="n-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e8f3ff" />
+    </linearGradient>
+    <linearGradient id="n-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e6f7f2" />
+    </linearGradient>
+    <linearGradient id="n-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#fef6e4" />
+    </linearGradient>
+    <linearGradient id="n-indigo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#eef2ff" />
+    </linearGradient>
+    <linearGradient id="n-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e2f7fc" />
+    </linearGradient>
+
+    <filter id="card-shadow" x="-8%" y="-12%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="4" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+    <filter id="pill-shadow" x="-12%" y="-20%" width="124%" height="150%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1f8a70" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b4761d" />
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#4f46e5" />
+    </marker>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0891b2" />
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#be123c" />
+    </marker>
+  </defs>
+  <style>
+    .t-zone { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.3px; }
+    .t-title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 13.5px; font-weight: 700; }
+    .t-sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 11px; font-weight: 500; }
+    .t-pill { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 10.5px; font-weight: 600; }
+    .t-part { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+    .t-msg { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 11.5px; font-weight: 600; }
+  </style>
+  <rect x="0" y="0" width="960" height="240" rx="16" fill="url(#bg-grad)" />
+  <rect x="0" y="0" width="960" height="240" rx="16" fill="url(#dot-grid)" />
+  <rect x="20" y="18" width="920" height="204" rx="16" fill="url(#z-amber)" stroke="#efd199" stroke-width="1.25" />
+  <rect x="34" y="28" width="248" height="21" rx="10.5" fill="#ffffff" stroke="#efd199" stroke-width="1" />
+  <circle cx="47" cy="38.5" r="3.2" fill="#c28121" />
+  <text x="56" y="42.5" class="t-zone" fill="#7a4f12">周期性日报 / 异动监测自动化流水线</text>
+  <path d="M 138 122 L 158 122" fill="none" stroke="#b4761d" stroke-width="1.75" marker-end="url(#arr-amber)" />
+  <path d="M 266 122 L 286 122" fill="none" stroke="#b4761d" stroke-width="1.75" marker-end="url(#arr-amber)" />
+  <path d="M 394 122 L 414 122" fill="none" stroke="#b4761d" stroke-width="1.75" marker-end="url(#arr-amber)" />
+  <path d="M 534 122 L 554 122" fill="none" stroke="#b4761d" stroke-width="1.75" marker-end="url(#arr-amber)" />
+  <path d="M 662 122 L 682 122" fill="none" stroke="#b4761d" stroke-width="1.75" marker-end="url(#arr-amber)" />
+  <path d="M 790 122 L 810 122" fill="none" stroke="#b4761d" stroke-width="1.75" marker-end="url(#arr-amber)" />
+  <g filter="url(#card-shadow)">
+    <rect x="34" y="82" width="104" height="80" rx="11" fill="url(#n-amber)" stroke="#c78b2a" stroke-width="1.4" />
+    <text x="86.0" y="118.0" text-anchor="middle" class="t-title" fill="#67410b">Cron 触发</text>
+    <text x="86.0" y="136.0" text-anchor="middle" class="t-sub" fill="#8b5a19">分布式锁防重</text>
+    <rect x="162" y="82" width="104" height="80" rx="11" fill="url(#n-blue)" stroke="#4f8cc9" stroke-width="1.4" />
+    <text x="214.0" y="118.0" text-anchor="middle" class="t-title" fill="#163c5e">创建任务</text>
+    <text x="214.0" y="136.0" text-anchor="middle" class="t-sub" fill="#355f84">绑定运行配置</text>
+    <rect x="290" y="82" width="104" height="80" rx="11" fill="url(#n-teal)" stroke="#31977f" stroke-width="1.4" />
+    <text x="342.0" y="118.0" text-anchor="middle" class="t-title" fill="#0f4c3d">加载 Skill</text>
+    <text x="342.0" y="136.0" text-anchor="middle" class="t-sub" fill="#1f6b58">日报/周报规范</text>
+    <rect x="418" y="82" width="116" height="80" rx="11" fill="url(#n-teal)" stroke="#31977f" stroke-width="1.4" />
+    <text x="476.0" y="118.0" text-anchor="middle" class="t-title" fill="#0f4c3d">执行业务分析</text>
+    <text x="476.0" y="136.0" text-anchor="middle" class="t-sub" fill="#1f6b58">取数与异常识别</text>
+    <rect x="558" y="82" width="104" height="80" rx="11" fill="url(#n-indigo)" stroke="#6366f1" stroke-width="1.4" />
+    <text x="610.0" y="118.0" text-anchor="middle" class="t-title" fill="#312e81">生成报告</text>
+    <text x="610.0" y="136.0" text-anchor="middle" class="t-sub" fill="#4f46e5">结构化排版</text>
+    <rect x="686" y="82" width="104" height="80" rx="11" fill="url(#n-indigo)" stroke="#6366f1" stroke-width="1.4" />
+    <text x="738.0" y="118.0" text-anchor="middle" class="t-title" fill="#312e81">保存结果</text>
+    <text x="738.0" y="136.0" text-anchor="middle" class="t-sub" fill="#4f46e5">对象存储归档</text>
+    <rect x="814" y="82" width="112" height="80" rx="11" fill="url(#n-white)" stroke="#94a3b8" stroke-width="1.4" />
+    <text x="870.0" y="118.0" text-anchor="middle" class="t-title" fill="#1e293b">按权限通知</text>
+    <text x="870.0" y="136.0" text-anchor="middle" class="t-sub" fill="#475569">推送授权接收人</text>
+  </g>
+</svg>

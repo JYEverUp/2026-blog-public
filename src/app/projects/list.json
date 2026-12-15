@@ -1,5 +1,27 @@
 [
 	{
+		"name": "电力经营分析智能体平台",
+		"year": 2026,
+		"role": "架构设计 · 多智能体运行时",
+		"description": "基于 Deep Agents、LangGraph 与 Agent Harness 构建企业级电力经营分析智能体平台，打通 Skills 渐进式加载、MCP 业务工具、分层记忆与确定性指标计算。",
+		"highlights": [
+			"构建 Agent Harness 运行时与 Middleware 拦截链，统一模型路由、动态工具筛选、Token 统计与上下文治理",
+			"以 Skills 渐进式加载、MCP 连接器与插件化体系封装电力业务能力，隔离确定性指标计算与模型推理",
+			"落地分层记忆、LangGraph Checkpoint、HITL 工具人工审批与多通道网关，支撑断线重连与越权拦截"
+		],
+		"image": "/blogs/power-agent-platform-architecture/assets/architecture.svg",
+		"imageLayout": "preview",
+		"url": "/blog/power-agent-platform-architecture",
+		"tags": [
+			"Deep Agents",
+			"LangGraph",
+			"MCP",
+			"Agent Harness",
+			"Python",
+			"Spring Boot"
+		]
+	},
+	{
 		"name": "能源数据中台",
 		"year": 2026,
 		"role": "核心架构 · 全栈与分布式",

@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">电力经营分析智能体平台总体技术架构</title>
+  <desc id="arch-desc">自上而下展示用户交互与接入层（Vue、Nginx、FastAPI、Gateway）、Agent Harness 智能体运行与九大能力扩展域，以及底部 Java Spring Boot 业务计算层与数据基础设施层。</desc>
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbfdff" />
+      <stop offset="55%" stop-color="#f7fbfe" />
+      <stop offset="100%" stop-color="#fefcf7" />
+    </linearGradient>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" opacity="0.45" />
+    </pattern>
+
+    <linearGradient id="z-access" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#ecfeff" stop-opacity="0.52" />
+    </linearGradient>
+    <linearGradient id="z-runtime" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#f0fdfa" stop-opacity="0.48" />
+    </linearGradient>
+    <linearGradient id="z-biz" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0.34" />
+    </linearGradient>
+    <linearGradient id="z-infra" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eef2ff" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#f8fafc" stop-opacity="0.55" />
+    </linearGradient>
+
+    <linearGradient id="n-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e8f3ff" />
+    </linearGradient>
+    <linearGradient id="n-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e6f7f2" />
+    </linearGradient>
+    <linearGradient id="n-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#fef6e4" />
+    </linearGradient>
+    <linearGradient id="n-indigo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#eef2ff" />
+    </linearGradient>
+    <linearGradient id="n-white" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+
+    <filter id="card-shadow" x="-8%" y="-10%" width="116%" height="128%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+    <filter id="pill-shadow" x="-12%" y="-20%" width="124%" height="150%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2b7cb3" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1f8a70" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b4761d" />
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#4f46e5" />
+    </marker>
+  </defs>
+
+  <style>
+    .t-zone { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.3px; }
+    .t-title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 13.5px; font-weight: 700; }
+    .t-sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 10.8px; font-weight: 500; }
+    .t-chip { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 11.5px; font-weight: 600; }
+    .t-pill { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 10.5px; font-weight: 600; }
+  </style>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="960" height="540" rx="16" fill="url(#bg-grad)" />
+  <rect x="0" y="0" width="960" height="540" rx="16" fill="url(#dot-grid)" />
+
+  <!-- ==================== TOP ZONE: ACCESS ==================== -->
+  <rect x="22" y="16" width="916" height="96" rx="16" fill="url(#z-access)" stroke="#b3d8f7" stroke-width="1.25" />
+  <rect x="36" y="25" width="160" height="20" rx="10" fill="#ffffff" stroke="#b3d8f7" stroke-width="1" />
+  <circle cx="48" cy="35" r="3" fill="#2b7cb3" />
+  <text x="57" y="39" class="t-zone" fill="#1d4f7a">交互层与服务接入层</text>
+
+  <!-- Top Flow Arrows -->
+  <path d="M 206 76 L 238 76" fill="none" stroke="#2b7cb3" stroke-width="1.7" marker-end="url(#arr-blue)" />
+  <path d="M 358 76 L 390 76" fill="none" stroke="#2b7cb3" stroke-width="1.7" marker-end="url(#arr-blue)" />
+  <path d="M 556 76 L 588 76" fill="none" stroke="#2b7cb3" stroke-width="1.7" marker-end="url(#arr-blue)" />
+  <path d="M 738 76 L 770 76" fill="none" stroke="#2b7cb3" stroke-width="1.7" marker-end="url(#arr-blue)" />
+
+  <g filter="url(#card-shadow)">
+    <rect x="38" y="52" width="168" height="48" rx="11" fill="url(#n-blue)" stroke="#4f8cc9" stroke-width="1.4" />
+    <text x="122" y="73" text-anchor="middle" class="t-title" fill="#163c5e">Vue 智能体交互平台</text>
+    <text x="122" y="90" text-anchor="middle" class="t-sub" fill="#355f84">TypeScript · ECharts · 流式输出</text>
+
+    <rect x="242" y="52" width="116" height="48" rx="11" fill="url(#n-white)" stroke="#94a3b8" stroke-width="1.3" />
+    <text x="300" y="73" text-anchor="middle" class="t-title" fill="#1e293b">Nginx</text>
+    <text x="300" y="90" text-anchor="middle" class="t-sub" fill="#475569">反向代理与鉴权</text>
+
+    <rect x="394" y="52" width="162" height="48" rx="11" fill="url(#n-blue)" stroke="#4f8cc9" stroke-width="1.4" />
+    <text x="475" y="73" text-anchor="middle" class="t-title" fill="#163c5e">FastAPI Agent Server</text>
+    <text x="475" y="90" text-anchor="middle" class="t-sub" fill="#355f84">WebSocket / SSE 推送</text>
+
+    <rect x="592" y="52" width="146" height="48" rx="11" fill="url(#n-blue)" stroke="#4f8cc9" stroke-width="1.4" />
+    <text x="665" y="73" text-anchor="middle" class="t-title" fill="#163c5e">Agent Gateway</text>
+    <text x="665" y="90" text-anchor="middle" class="t-sub" fill="#355f84">多渠道消息统一抽象</text>
+
+    <rect x="774" y="52" width="148" height="48" rx="11" fill="url(#n-teal)" stroke="#31977f" stroke-width="1.4" />
+    <text x="848" y="73" text-anchor="middle" class="t-title" fill="#0f4c3d">Agent Manager</text>
+    <text x="848" y="90" text-anchor="middle" class="t-sub" fill="#1f6b58">实例注册与生命周期</text>
+  </g>
+
+  <!-- ==================== MIDDLE ZONE: RUNTIME & CAPABILITIES ==================== -->
+  <rect x="22" y="126" width="916" height="248" rx="16" fill="url(#z-runtime)" stroke="#a7e3d4" stroke-width="1.25" />
+  <rect x="36" y="135" width="218" height="20" rx="10" fill="#ffffff" stroke="#a7e3d4" stroke-width="1" />
+  <circle cx="48" cy="145" r="3" fill="#1f8a70" />
+  <text x="57" y="149" class="t-zone" fill="#115e4b">智能体运行层 · Agent Harness &amp; 能力扩展</text>
+
+  <!-- Manager -> Harness -->
+  <path d="M 848 100 L 848 142 Q 848 150 838 150 L 368 150 Q 358 150 358 158 L 358 164" fill="none" stroke="#1f8a70" stroke-width="1.7" marker-end="url(#arr-teal)" />
+
+  <!-- Left Core Runtime Stack inside Middle Zone -->
+  <rect x="38" y="166" width="320" height="194" rx="13" fill="#ffffff" fill-opacity="0.72" stroke="#8fd8c5" stroke-width="1.2" />
+  <text x="52" y="186" class="t-zone" fill="#0f4c3d">核心运行时栈</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="52" y="196" width="292" height="46" rx="10" fill="url(#n-teal)" stroke="#1f8a70" stroke-width="1.5" />
+    <text x="198" y="216" text-anchor="middle" class="t-title" fill="#0f4c3d">Agent Harness（企业运行底座）</text>
+    <text x="198" y="233" text-anchor="middle" class="t-sub" fill="#1f6b58">上下文工程 · 状态持久化 · 安全治理</text>
+
+    <rect x="52" y="254" width="292" height="36" rx="9" fill="url(#n-white)" stroke="#68bfa8" stroke-width="1.2" />
+    <text x="198" y="277" text-anchor="middle" class="t-chip" fill="#115e4b">Deep Agents（规划 · SubAgent · Skills）</text>
+
+    <rect x="52" y="302" width="140" height="42" rx="9" fill="url(#n-indigo)" stroke="#6366f1" stroke-width="1.2" />
+    <text x="122" y="321" text-anchor="middle" class="t-chip" fill="#312e81">LangChain</text>
+    <text x="122" y="336" text-anchor="middle" class="t-sub" fill="#4f46e5">模型与工具抽象</text>
+
+    <rect x="204" y="302" width="140" height="42" rx="9" fill="url(#n-indigo)" stroke="#6366f1" stroke-width="1.2" />
+    <text x="274" y="321" text-anchor="middle" class="t-chip" fill="#312e81">LangGraph</text>
+    <text x="274" y="336" text-anchor="middle" class="t-sub" fill="#4f46e5">有状态图与循环</text>
+  </g>
+
+  <!-- Harness -> Capability Matrix -->
+  <path d="M 358 262 L 386 262" fill="none" stroke="#1f8a70" stroke-width="1.8" marker-end="url(#arr-teal)" />
+
+  <!-- Right 3x3 Capability Matrix inside Middle Zone -->
+  <rect x="390" y="166" width="532" height="194" rx="13" fill="#ffffff" fill-opacity="0.72" stroke="#8fd8c5" stroke-width="1.2" />
+  <text x="404" y="186" class="t-zone" fill="#0f4c3d">九大能力扩展域</text>
+
+  <g filter="url(#card-shadow)">
+    <!-- Row 1 -->
+    <rect x="404" y="198" width="160" height="44" rx="9" fill="url(#n-teal)" stroke="#68bfa8" stroke-width="1.2" />
+    <text x="484" y="217" text-anchor="middle" class="t-chip" fill="#0f4c3d">Middleware 中间件</text>
+    <text x="484" y="233" text-anchor="middle" class="t-sub" fill="#1f6b58">权限 · 审计 · 重试</text>
+
+    <rect x="576" y="198" width="160" height="44" rx="9" fill="url(#n-teal)" stroke="#68bfa8" stroke-width="1.2" />
+    <text x="656" y="217" text-anchor="middle" class="t-chip" fill="#0f4c3d">Skills 技能体系</text>
+    <text x="656" y="233" text-anchor="middle" class="t-sub" fill="#1f6b58">渐进式业务规则加载</text>
+
+    <rect x="748" y="198" width="160" height="44" rx="9" fill="url(#n-teal)" stroke="#1f8a70" stroke-width="1.4" />
+    <text x="828" y="217" text-anchor="middle" class="t-chip" fill="#0f4c3d">MCP 工具管理</text>
+    <text x="828" y="233" text-anchor="middle" class="t-sub" fill="#1f6b58">动态筛选与延迟加载</text>
+
+    <!-- Row 2 -->
+    <rect x="404" y="252" width="160" height="44" rx="9" fill="url(#n-blue)" stroke="#7cb3e5" stroke-width="1.2" />
+    <text x="484" y="271" text-anchor="middle" class="t-chip" fill="#163c5e">SubAgent 多智能体</text>
+    <text x="484" y="287" text-anchor="middle" class="t-sub" fill="#355f84">专项分工与上下文隔离</text>
+
+    <rect x="576" y="252" width="160" height="44" rx="9" fill="url(#n-indigo)" stroke="#818cf8" stroke-width="1.2" />
+    <text x="656" y="271" text-anchor="middle" class="t-chip" fill="#312e81">Memory 记忆系统</text>
+    <text x="656" y="287" text-anchor="middle" class="t-sub" fill="#4f46e5">L0-L3 分层蒸馏与召回</text>
+
+    <rect x="748" y="252" width="160" height="44" rx="9" fill="url(#n-blue)" stroke="#7cb3e5" stroke-width="1.2" />
+    <text x="828" y="271" text-anchor="middle" class="t-chip" fill="#163c5e">Context Engineering</text>
+    <text x="828" y="287" text-anchor="middle" class="t-sub" fill="#355f84">分层预算 · 压缩 · 卸载</text>
+
+    <!-- Row 3 -->
+    <rect x="404" y="306" width="160" height="44" rx="9" fill="url(#n-amber)" stroke="#d9a54c" stroke-width="1.2" />
+    <text x="484" y="325" text-anchor="middle" class="t-chip" fill="#67410b">HITL 人工审批</text>
+    <text x="484" y="341" text-anchor="middle" class="t-sub" fill="#8b5a19">Interrupt 挂起与复核</text>
+
+    <rect x="576" y="306" width="160" height="44" rx="9" fill="url(#n-blue)" stroke="#7cb3e5" stroke-width="1.2" />
+    <text x="656" y="325" text-anchor="middle" class="t-chip" fill="#163c5e">模型路由</text>
+    <text x="656" y="341" text-anchor="middle" class="t-sub" fill="#355f84">意图分级与故障降级</text>
+
+    <rect x="748" y="306" width="160" height="44" rx="9" fill="url(#n-amber)" stroke="#d9a54c" stroke-width="1.2" />
+    <text x="828" y="325" text-anchor="middle" class="t-chip" fill="#67410b">安全沙箱与审计</text>
+    <text x="828" y="341" text-anchor="middle" class="t-sub" fill="#8b5a19">RBAC · 脱敏 · Token 统计</text>
+  </g>
+
+  <!-- ==================== BOTTOM LEFT: BUSINESS SERVICE LAYER ==================== -->
+  <rect x="22" y="392" width="548" height="132" rx="16" fill="url(#z-biz)" stroke="#efd199" stroke-width="1.25" />
+  <rect x="36" y="401" width="144" height="20" rx="10" fill="#ffffff" stroke="#efd199" stroke-width="1" />
+  <circle cx="48" cy="411" r="3" fill="#c28121" />
+  <text x="57" y="415" class="t-zone" fill="#7a4f12">确定性业务服务层</text>
+
+  <!-- Middle -> Bottom Left connector (clean vertical drop at x=196, right of pill) -->
+  <path d="M 196 360 L 196 430" fill="none" stroke="#b4761d" stroke-width="1.7" marker-end="url(#arr-amber)" />
+  <path d="M 210 468 L 236 468" fill="none" stroke="#b4761d" stroke-width="1.7" marker-end="url(#arr-amber)" />
+  <path d="M 392 468 L 418 468" fill="none" stroke="#b4761d" stroke-width="1.7" marker-end="url(#arr-amber)" />
+
+  <g filter="url(#card-shadow)">
+    <rect x="38" y="434" width="172" height="68" rx="11" fill="url(#n-amber)" stroke="#c78b2a" stroke-width="1.4" />
+    <text x="124" y="460" text-anchor="middle" class="t-title" fill="#67410b">Spring Boot 数据服务</text>
+    <text x="124" y="481" text-anchor="middle" class="t-sub" fill="#8b5a19">MyBatis · 数据权限校验</text>
+
+    <rect x="240" y="434" width="152" height="68" rx="11" fill="url(#n-amber)" stroke="#c78b2a" stroke-width="1.4" />
+    <text x="316" y="460" text-anchor="middle" class="t-title" fill="#67410b">经营指标计算引擎</text>
+    <text x="316" y="481" text-anchor="middle" class="t-sub" fill="#8b5a19">SpEL · DAG · 背离计算</text>
+
+    <rect x="422" y="434" width="132" height="68" rx="11" fill="url(#n-white)" stroke="#c78b2a" stroke-width="1.3" />
+    <text x="488" y="460" text-anchor="middle" class="t-title" fill="#67410b">业务数据库</text>
+    <text x="488" y="481" text-anchor="middle" class="t-sub" fill="#8b5a19">MySQL / GaussDB</text>
+  </g>
+
+  <!-- ==================== BOTTOM RIGHT: INFRASTRUCTURE LAYER ==================== -->
+  <rect x="586" y="392" width="352" height="132" rx="16" fill="url(#z-infra)" stroke="#c7d2fe" stroke-width="1.25" />
+  <rect x="600" y="401" width="142" height="20" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1" />
+  <circle cx="612" cy="411" r="3" fill="#4f46e5" />
+  <text x="621" y="415" class="t-zone" fill="#312e81">状态与基础设施层</text>
+
+  <!-- Middle -> Bottom Right connector (clear of pill x=600..742) -->
+  <path d="M 750 360 L 750 430" fill="none" stroke="#4f46e5" stroke-width="1.6" marker-end="url(#arr-indigo)" />
+  <path d="M 847 360 L 847 430" fill="none" stroke="#4f46e5" stroke-width="1.6" marker-end="url(#arr-indigo)" />
+
+  <g filter="url(#card-shadow)">
+    <rect x="602" y="434" width="156" height="68" rx="11" fill="url(#n-indigo)" stroke="#6366f1" stroke-width="1.3" />
+    <text x="680" y="458" text-anchor="middle" class="t-chip" fill="#312e81">Memory &amp; Checkpoint</text>
+    <text x="680" y="476" text-anchor="middle" class="t-sub" fill="#4f46e5">SQLite FTS5 / PostgreSQL</text>
+    <text x="680" y="492" text-anchor="middle" class="t-sub" fill="#4f46e5">Milvus / pgvector</text>
+
+    <rect x="772" y="434" width="150" height="68" rx="11" fill="url(#n-indigo)" stroke="#6366f1" stroke-width="1.3" />
+    <text x="847" y="458" text-anchor="middle" class="t-chip" fill="#312e81">缓存 · 队列 · 存储</text>
+    <text x="847" y="476" text-anchor="middle" class="t-sub" fill="#4f46e5">Redis · RocketMQ</text>
+    <text x="847" y="492" text-anchor="middle" class="t-sub" fill="#4f46e5">MinIO / OpenTelemetry</text>
+  </g>
+</svg>

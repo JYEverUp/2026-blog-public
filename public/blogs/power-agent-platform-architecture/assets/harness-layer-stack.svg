@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" role="img" aria-label="企业级 AI Agent 平台与框架分层栈">
+  <title>企业级 AI Agent 平台与框架分层栈</title>
+  <desc>展示企业级平台、自定义 Agent Harness、Deep Agents、LangChain Agent、LangGraph Runtime 与底层基础设施的六层职责边界</desc>
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbfdff" />
+      <stop offset="55%" stop-color="#f7fbfe" />
+      <stop offset="100%" stop-color="#fefcf7" />
+    </linearGradient>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" opacity="0.45" />
+    </pattern>
+
+    <linearGradient id="z-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#ecfeff" stop-opacity="0.52" />
+    </linearGradient>
+    <linearGradient id="z-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#f0fdfa" stop-opacity="0.48" />
+    </linearGradient>
+    <linearGradient id="z-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0.34" />
+    </linearGradient>
+    <linearGradient id="z-indigo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eef2ff" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#f8fafc" stop-opacity="0.55" />
+    </linearGradient>
+
+    <linearGradient id="n-white" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="n-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e8f3ff" />
+    </linearGradient>
+    <linearGradient id="n-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e6f7f2" />
+    </linearGradient>
+    <linearGradient id="n-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#fef6e4" />
+    </linearGradient>
+    <linearGradient id="n-indigo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#eef2ff" />
+    </linearGradient>
+    <linearGradient id="n-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e2f7fc" />
+    </linearGradient>
+
+    <filter id="card-shadow" x="-8%" y="-12%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="4" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+    <filter id="pill-shadow" x="-12%" y="-20%" width="124%" height="150%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1f8a70" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b4761d" />
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#4f46e5" />
+    </marker>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0891b2" />
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#be123c" />
+    </marker>
+  </defs>
+  <style>
+    .t-zone { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.3px; }
+    .t-title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 13.5px; font-weight: 700; }
+    .t-sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 11px; font-weight: 500; }
+    .t-pill { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 10.5px; font-weight: 600; }
+    .t-part { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+    .t-msg { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 11.5px; font-weight: 600; }
+  </style>
+  <rect x="0" y="0" width="920" height="440" rx="16" fill="url(#bg-grad)" />
+  <rect x="0" y="0" width="920" height="440" rx="16" fill="url(#dot-grid)" />
+  <rect x="24" y="16" width="872" height="408" rx="16" fill="url(#z-teal)" stroke="#a7e3d4" stroke-width="1.25" />
+  <rect x="38" y="26" width="242" height="21" rx="10.5" fill="#ffffff" stroke="#a7e3d4" stroke-width="1" />
+  <circle cx="51" cy="36.5" r="3.2" fill="#1f8a70" />
+  <text x="60" y="40.5" class="t-zone" fill="#115e4b">自顶向下的能力封装与工程治理边界</text>
+  <path d="M 460 100 L 460 110" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-slate)" />
+  <path d="M 460 158 L 460 168" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-slate)" />
+  <path d="M 460 216 L 460 226" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-slate)" />
+  <path d="M 460 274 L 460 284" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-slate)" />
+  <path d="M 460 332 L 460 342" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-slate)" />
+  <g filter="url(#card-shadow)">
+    <rect x="70.0" y="54" width="780" height="46" rx="11" fill="url(#n-blue)" stroke="#4f8cc9" stroke-width="1.4" />
+    <text x="94.0" y="82" class="t-title" fill="#163c5e">企业级 AI Agent 平台</text>
+    <text x="826.0" y="82" text-anchor="end" class="t-sub" fill="#355f84">多租户门户 · 场景编排 · 统一治理</text>
+    <rect x="84.0" y="112" width="752" height="46" rx="11" fill="url(#n-teal)" stroke="#31977f" stroke-width="1.4" />
+    <text x="108.0" y="140" class="t-title" fill="#0f4c3d">自定义 Agent Harness</text>
+    <text x="812.0" y="140" text-anchor="end" class="t-sub" fill="#1f6b58">模型路由 · 动态工具筛选 · 权限审计 · 预算</text>
+    <rect x="98.0" y="170" width="724" height="46" rx="11" fill="url(#n-teal)" stroke="#31977f" stroke-width="1.4" />
+    <text x="122.0" y="198" class="t-title" fill="#0f4c3d">Deep Agents</text>
+    <text x="798.0" y="198" text-anchor="end" class="t-sub" fill="#1f6b58">任务规划 · 文件系统工具 · Skills · SubAgent</text>
+    <rect x="112.0" y="228" width="696" height="46" rx="11" fill="url(#n-indigo)" stroke="#6366f1" stroke-width="1.4" />
+    <text x="136.0" y="256" class="t-title" fill="#312e81">LangChain Agent</text>
+    <text x="784.0" y="256" text-anchor="end" class="t-sub" fill="#4f46e5">大模型接口 · 工具抽象 · Middleware 拦截点</text>
+    <rect x="126.0" y="286" width="668" height="46" rx="11" fill="url(#n-indigo)" stroke="#6366f1" stroke-width="1.4" />
+    <text x="150.0" y="314" class="t-title" fill="#312e81">LangGraph Runtime</text>
+    <text x="770.0" y="314" text-anchor="end" class="t-sub" fill="#4f46e5">有状态图执行 · 循环 · 中断与持久化</text>
+    <rect x="140.0" y="344" width="640" height="46" rx="11" fill="url(#n-amber)" stroke="#c78b2a" stroke-width="1.4" />
+    <text x="164.0" y="372" class="t-title" fill="#67410b">LLM / Tools / Checkpoint / Store</text>
+    <text x="756.0" y="372" text-anchor="end" class="t-sub" fill="#8b5a19">模型推理 · 外部能力 · 检查点与跨线程存储</text>
+  </g>
+</svg>

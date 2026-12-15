@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="390" viewBox="0 0 940 390" role="img" aria-label="Agent 多轮自主执行循环">
+  <title>Agent 多轮自主执行循环</title>
+  <desc>用户输入后构建上下文并调用大模型，若需工具则校验执行并追加上下文回到模型，否则输出回答并保存状态记忆</desc>
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbfdff" />
+      <stop offset="55%" stop-color="#f7fbfe" />
+      <stop offset="100%" stop-color="#fefcf7" />
+    </linearGradient>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" opacity="0.45" />
+    </pattern>
+
+    <linearGradient id="z-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#ecfeff" stop-opacity="0.52" />
+    </linearGradient>
+    <linearGradient id="z-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#f0fdfa" stop-opacity="0.48" />
+    </linearGradient>
+    <linearGradient id="z-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0.34" />
+    </linearGradient>
+    <linearGradient id="z-indigo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eef2ff" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#f8fafc" stop-opacity="0.55" />
+    </linearGradient>
+
+    <linearGradient id="n-white" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="n-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e8f3ff" />
+    </linearGradient>
+    <linearGradient id="n-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e6f7f2" />
+    </linearGradient>
+    <linearGradient id="n-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#fef6e4" />
+    </linearGradient>
+    <linearGradient id="n-indigo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#eef2ff" />
+    </linearGradient>
+    <linearGradient id="n-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e2f7fc" />
+    </linearGradient>
+
+    <filter id="card-shadow" x="-8%" y="-12%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="4" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+    <filter id="pill-shadow" x="-12%" y="-20%" width="124%" height="150%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1f8a70" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b4761d" />
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#4f46e5" />
+    </marker>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0891b2" />
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#be123c" />
+    </marker>
+  </defs>
+  <style>
+    .t-zone { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.3px; }
+    .t-title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 13.5px; font-weight: 700; }
+    .t-sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 11px; font-weight: 500; }
+    .t-pill { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 10.5px; font-weight: 600; }
+    .t-part { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+    .t-msg { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 11.5px; font-weight: 600; }
+  </style>
+  <rect x="0" y="0" width="940" height="390" rx="16" fill="url(#bg-grad)" />
+  <rect x="0" y="0" width="940" height="390" rx="16" fill="url(#dot-grid)" />
+  <rect x="22" y="18" width="896" height="176" rx="16" fill="url(#z-blue)" stroke="#b3d8f7" stroke-width="1.25" />
+  <rect x="36" y="28" width="150" height="21" rx="10.5" fill="#ffffff" stroke="#b3d8f7" stroke-width="1" />
+  <circle cx="49" cy="38.5" r="3.2" fill="#2b7cb3" />
+  <text x="58" y="42.5" class="t-zone" fill="#1d4f7a">推理与决策主链路</text>
+  <rect x="22" y="210" width="896" height="162" rx="16" fill="url(#z-teal)" stroke="#a7e3d4" stroke-width="1.25" />
+  <rect x="36" y="220" width="224" height="21" rx="10.5" fill="#ffffff" stroke="#a7e3d4" stroke-width="1" />
+  <circle cx="49" cy="230.5" r="3.2" fill="#1f8a70" />
+  <text x="58" y="234.5" class="t-zone" fill="#115e4b">受控工具校验与上下文回填闭环</text>
+  <path d="M 158 106 L 194 106" fill="none" stroke="#2563eb" stroke-width="1.75" marker-end="url(#arr-blue)" />
+  <path d="M 338 106 L 374 106" fill="none" stroke="#2563eb" stroke-width="1.75" marker-end="url(#arr-blue)" />
+  <path d="M 518 106 L 558 106" fill="none" stroke="#2563eb" stroke-width="1.75" marker-end="url(#arr-blue)" />
+  <path d="M 728 106 L 766 106" fill="none" stroke="#2563eb" stroke-width="1.75" marker-end="url(#arr-blue)" />
+  <path d="M 643 144 L 643 266" fill="none" stroke="#1f8a70" stroke-width="1.75" marker-end="url(#arr-teal)" />
+  <path d="M 573 306 L 520 306" fill="none" stroke="#1f8a70" stroke-width="1.75" marker-end="url(#arr-teal)" />
+  <path d="M 380 306 L 328 306" fill="none" stroke="#1f8a70" stroke-width="1.75" marker-end="url(#arr-teal)" />
+  <path d="M 238 270 L 238 228 Q 238 218 248 218 L 436 218 Q 446 218 446 208 L 446 146" fill="none" stroke="#1f8a70" stroke-width="1.75" marker-end="url(#arr-teal)" />
+  <path d="M 838 142 L 838 266" fill="none" stroke="#4f46e5" stroke-width="1.75" marker-end="url(#arr-indigo)" />
+  <g filter="url(#pill-shadow)">
+    <rect x="730.0" y="96" width="36" height="20" rx="10" fill="#ffffff" stroke="#a5b4fc" stroke-width="1" />
+    <text x="748" y="110" text-anchor="middle" class="t-pill" fill="#312e81">否</text>
+  </g>
+  <g filter="url(#pill-shadow)">
+    <rect x="605.0" y="188" width="76" height="20" rx="10" fill="#ffffff" stroke="#8fd8c5" stroke-width="1" />
+    <text x="643" y="202" text-anchor="middle" class="t-pill" fill="#0f4c3d">是 · 调用工具</text>
+  </g>
+  <g filter="url(#pill-shadow)">
+    <rect x="287.0" y="208" width="114" height="20" rx="10" fill="#ffffff" stroke="#8fd8c5" stroke-width="1" />
+    <text x="344" y="222" text-anchor="middle" class="t-pill" fill="#0f4c3d">多轮迭代推理</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="38" y="70" width="120" height="72" rx="11" fill="url(#n-white)" stroke="#94a3b8" stroke-width="1.4" />
+    <text x="98.0" y="102.0" text-anchor="middle" class="t-title" fill="#1e293b">用户输入</text>
+    <text x="98.0" y="120.0" text-anchor="middle" class="t-sub" fill="#475569">业务问题</text>
+    <rect x="198" y="70" width="140" height="72" rx="11" fill="url(#n-blue)" stroke="#4f8cc9" stroke-width="1.4" />
+    <text x="268.0" y="102.0" text-anchor="middle" class="t-title" fill="#163c5e">构建上下文</text>
+    <text x="268.0" y="120.0" text-anchor="middle" class="t-sub" fill="#355f84">记忆 · 技能 · 工具</text>
+    <rect x="378" y="70" width="140" height="72" rx="11" fill="url(#n-blue)" stroke="#4f8cc9" stroke-width="1.4" />
+    <text x="448.0" y="102.0" text-anchor="middle" class="t-title" fill="#163c5e">调用大模型</text>
+    <text x="448.0" y="120.0" text-anchor="middle" class="t-sub" fill="#355f84">规划与下一步决策</text>
+    <polygon points="643,68 728,106 643,144 558,106" fill="url(#n-amber)" stroke="#c78b2a" stroke-width="1.5" />
+    <text x="643" y="110.5" text-anchor="middle" class="t-title" fill="#67410b">需要调用工具?</text>
+    <rect x="770" y="70" width="132" height="72" rx="11" fill="url(#n-indigo)" stroke="#6366f1" stroke-width="1.4" />
+    <text x="836.0" y="102.0" text-anchor="middle" class="t-title" fill="#312e81">生成最终回答</text>
+    <text x="836.0" y="120.0" text-anchor="middle" class="t-sub" fill="#4f46e5">业务结论与报告</text>
+    <rect x="770" y="270" width="132" height="72" rx="11" fill="url(#n-indigo)" stroke="#6366f1" stroke-width="1.4" />
+    <text x="836.0" y="302.0" text-anchor="middle" class="t-title" fill="#312e81">保存状态与记忆</text>
+    <text x="836.0" y="320.0" text-anchor="middle" class="t-sub" fill="#4f46e5">Checkpoint &amp; Memory</text>
+    <rect x="573" y="270" width="140" height="72" rx="11" fill="url(#n-teal)" stroke="#31977f" stroke-width="1.4" />
+    <text x="643.0" y="302.0" text-anchor="middle" class="t-title" fill="#0f4c3d">校验工具及参数</text>
+    <text x="643.0" y="320.0" text-anchor="middle" class="t-sub" fill="#1f6b58">权限与 Schema 校验</text>
+    <rect x="380" y="270" width="140" height="72" rx="11" fill="url(#n-teal)" stroke="#31977f" stroke-width="1.4" />
+    <text x="450.0" y="302.0" text-anchor="middle" class="t-title" fill="#0f4c3d">执行工具</text>
+    <text x="450.0" y="320.0" text-anchor="middle" class="t-sub" fill="#1f6b58">调用业务接口/沙箱</text>
+    <rect x="168" y="270" width="160" height="72" rx="11" fill="url(#n-teal)" stroke="#31977f" stroke-width="1.4" />
+    <text x="248.0" y="302.0" text-anchor="middle" class="t-title" fill="#0f4c3d">追加结果到上下文</text>
+    <text x="248.0" y="320.0" text-anchor="middle" class="t-sub" fill="#1f6b58">Observation 回写</text>
+  </g>
+</svg>
