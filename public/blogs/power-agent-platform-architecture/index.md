@@ -374,6 +374,7 @@ Skill 本身主要负责指导智能体如何完成任务，而真正执行查�
 ![平台技能包管理界面：电力经营分析技能包](/blogs/power-agent-platform-architecture/assets/ui-skills.png)
 
 *图 5　平台技能包管理界面：按业务域封装 `power-market-knowledge`、`power-operating-profit` 与 `power-spot-settlement` 等技能并支持 ZIP 导入导出。*
+
 ---
 
 ## 9. MCP 工具集成机制
@@ -440,6 +441,7 @@ MCP Client 可以通过 tools/list 获取工具定义，通过 tools/call 发起
 ![平台连接器管理界面：支持内置连接器与自定义 MCP](/blogs/power-agent-platform-architecture/assets/ui-connectors-mcp.png)
 
 *图 7　连接器管理界面：统一纳管内置工具连接器与 `custom-mcp` 自定义业务服务，支持在对话中按需启用。*
+
 ---
 
 ## 10. Function Calling 与 ReAct 执行机制
@@ -568,6 +570,7 @@ Function Calling 提供结构化工具调用能力，ReAct 提供连续推进任
 ![平台模型配置与多模型路由界面](/blogs/power-agent-platform-architecture/assets/ui-models.png)
 
 *图 10　模型配置中心：统一管理对话、向量、生成、语音与决策模型池，支持按多模态与偏好策略动态切换路由。*
+
 ---
 
 ## 13. SubAgent 多智能体协作
@@ -906,6 +909,7 @@ await graph.ainvoke(
 ![安全防护与工具人工审批配置界面](/blogs/power-agent-platform-architecture/assets/ui-security-hitl.png)
 
 *图 17　安全防护与工具审批配置：支持细粒度勾选需人工确认的高风险工具，并在保存后热重载生效。*
+
 ---
 
 ## 22. Agent Gateway 与多渠道通信
@@ -938,6 +942,7 @@ Gateway 将不同渠道的消息转换为统一对象，再交由 Agent Runtime 
 ![专家个性化与多消息通道接入界面](/blogs/power-agent-platform-architecture/assets/ui-channels.png)
 
 *图 18　个性化与消息通道配置：同一智能体专家可同时配置技能、工具、记忆以及微信、QQ 等外部消息通道。*
+
 ---
 
 ## 23. WebSocket 流式通信与事件驱动
@@ -1113,6 +1118,7 @@ Skills 主要提供给模型阅读的任务知识和操作规范，而 Plugin �
 ![平台插件管理界面：支持在线开关与离线 ZIP 安装](/blogs/power-agent-platform-architecture/assets/ui-plugins.png)
 
 *图 19　插件管理界面：已加载的扩展工具插件可按专家单独启停，并支持内网环境下的离线 ZIP 安装与重载。*
+
 ---
 
 ## 27. Backend 抽象与 Workspace 文件管理
@@ -1240,6 +1246,7 @@ Thread ID 不应该直接作为权限凭证，服务端必须额外校验当前�
 ![平台用户管理与权限隔离界面](/blogs/power-agent-platform-architecture/assets/ui-users.png)
 
 *图 21　用户与角色管理界面：明确区分管理员与普通成员的权限边界，普通成员仅可访问自有专家与独立工作区。*
+
 ---
 
 ## 31. Prompt Injection 与敏感信息防护
@@ -1401,6 +1408,7 @@ OpenAI 模型可以使用 tiktoken 等适配方式，其他模型可以使用对
 ![多维 Token 统计看板：汇总、缓存命中率与每日趋势](/blogs/power-agent-platform-architecture/assets/ui-token-usage.png)
 
 *图 23　Token 统计看板：按用户、专家、模型与日期维度追踪输入输出用量及缓存命中率，并支持导出明细。*
+
 ---
 
 ## 35. 多级缓存与模型调用优化
