@@ -17,7 +17,7 @@ export function BlogSidebar({ cover, summary, slug }: BlogSidebarProps) {
 	const summaryInContent = siteContent.summaryInContent ?? false
 
 	return (
-		<div className='sticky top-[88px] flex w-[208px] shrink-0 flex-col items-start gap-4 self-start max-sm:hidden'>
+		<div className='sticky top-28 flex w-[208px] shrink-0 flex-col items-start gap-4 self-start max-sm:hidden'>
 			{cover && (
 				<motion.div
 					initial={{ opacity: 0, y: 8 }}
