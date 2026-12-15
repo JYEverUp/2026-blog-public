@@ -1,0 +1,31 @@
+---
+config:
+  theme: base
+  fontFamily: "Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"
+  themeCSS: ".edgeLabel rect { opacity: 1 !important }"
+  themeVariables:
+    fontSize: 17px
+    primaryColor: "#f8fafc"
+    primaryTextColor: "#1e344c"
+    primaryBorderColor: "#8ea6bd"
+    lineColor: "#566e84"
+    edgeLabelBackground: "#ffffff"
+  flowchart:
+    htmlLabels: false
+    curve: monotoneY
+    nodeSpacing: 42
+    rankSpacing: 34
+    padding: 11
+    diagramPadding: 20
+---
+flowchart TB
+    accTitle: 日供电量既影响日煤耗，又是月煤耗的权重
+    Power("日供电量<br/>1,000 → 1,020 MWh") -->|作分母| Rate("日供电煤耗<br/>306 → 300 g/kWh")
+    Coal("当日供电标煤量<br/>306 吨，保持不变") -->|作分子| Rate
+    Power -->|作权重| Month("5 月供电煤耗<br/>按日供电量加权")
+    Rate -->|参与加权| Month
+    Power -->|逐日累加| Sum("5 月供电量<br/>增加 20 MWh")
+    classDef input fill:#fff4df,stroke:#bd8d41,color:#674515
+    classDef result fill:#e5f4f0,stroke:#318471,color:#125247
+    class Power input
+    class Sum,Month result

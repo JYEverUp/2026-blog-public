@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-labelledby="d3-title d3-desc">
+  <title id="d3-title">Dify 架构中各条调用路径的通信协议边界</title>
+  <desc id="d3-desc">浏览器经 HTTP 或 SSE 访问 Nginx，分别路由到 Web 页面或 API；API 通过不同路径连接 Sandbox 执行代码、Squid 访问业务系统、Plugin Daemon 调度模型与 Gotenberg；底部定时任务经 Redis broker 由 Worker 消费。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fafdff" />
+      <stop offset="100%" stop-color="#fffdf8" />
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" opacity="0.45" />
+    </pattern>
+    <linearGradient id="z-sync" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfeff" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#eff6ff" stop-opacity="0.45" />
+    </linearGradient>
+    <linearGradient id="z-async" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0.3" />
+    </linearGradient>
+    <linearGradient id="n-neutral" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="n-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e2f7fc" />
+    </linearGradient>
+    <linearGradient id="n-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e8f3ff" />
+    </linearGradient>
+    <linearGradient id="n-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e6f7f2" />
+    </linearGradient>
+    <linearGradient id="n-indigo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#eef2ff" />
+    </linearGradient>
+    <linearGradient id="n-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#fef6e4" />
+    </linearGradient>
+    <filter id="shadow" x="-8%" y="-12%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="4" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+    <filter id="pshadow" x="-12%" y="-20%" width="124%" height="150%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0891b2" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#4f46e5" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1f8a70" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b4761d" />
+    </marker>
+  </defs>
+  <style>
+    .t-title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 13.5px; font-weight: 700; }
+    .t-zone { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 11px; font-weight: 700; }
+    .t-pill { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 10.5px; font-weight: 600; }
+  </style>
+
+  <rect x="0" y="0" width="960" height="470" rx="16" fill="url(#bg)" />
+  <rect x="0" y="0" width="960" height="470" rx="16" fill="url(#dots)" />
+
+  <!-- Zones -->
+  <rect x="22" y="18" width="916" height="316" rx="16" fill="url(#z-sync)" stroke="#a5e3f2" stroke-width="1.2" />
+  <rect x="36" y="28" width="174" height="20" rx="10" fill="#ffffff" stroke="#a5e3f2" stroke-width="1" />
+  <circle cx="48" cy="38" r="3" fill="#0891b2" />
+  <text x="57" y="42" class="t-zone" fill="#0e5f75">请求、代理与插件协议链路</text>
+
+  <rect x="22" y="348" width="916" height="104" rx="16" fill="url(#z-async)" stroke="#f0d399" stroke-width="1.2" />
+  <rect x="36" y="358" width="118" height="20" rx="10" fill="#ffffff" stroke="#f0d399" stroke-width="1" />
+  <circle cx="48" cy="368" r="3" fill="#d97706" />
+  <text x="57" y="372" class="t-zone" fill="#854d0e">异步队列调度链路</text>
+
+  <!-- Connectors Upper -->
+  <!-- Browser -> Nginx -->
+  <path d="M 136 146 L 210 146" fill="none" stroke="#0891b2" stroke-width="1.7" marker-end="url(#arr-cyan)" />
+  <!-- Nginx -> Web -->
+  <path d="M 300 132 L 314 132 Q 322 132 322 122 L 322 92 Q 322 82 332 82 L 382 82" fill="none" stroke="#0891b2" stroke-width="1.7" marker-end="url(#arr-cyan)" />
+  <!-- Nginx -> API -->
+  <path d="M 300 156 L 314 156 Q 322 156 322 166 L 322 184 Q 322 194 332 194 L 382 194" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)" />
+  <!-- API -> Sandbox -->
+  <path d="M 464 180 L 486 180 Q 496 180 496 170 L 496 92 Q 496 82 506 82 L 586 82" fill="none" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arr-blue)" />
+  <!-- API -> Squid -->
+  <path d="M 464 194 L 496 194 Q 506 194 506 184 L 506 164 Q 506 154 516 154 L 586 154" fill="none" stroke="#4f46e5" stroke-width="1.7" marker-end="url(#arr-indigo)" />
+  <!-- Squid -> 业务系统 -->
+  <path d="M 690 154 L 786 154" fill="none" stroke="#4f46e5" stroke-width="1.7" marker-end="url(#arr-indigo)" />
+  <!-- API -> Daemon -->
+  <path d="M 464 208 L 486 208 Q 496 208 496 218 L 496 254 Q 496 264 506 264 L 556 264" fill="none" stroke="#1f8a70" stroke-width="1.8" marker-end="url(#arr-teal)" />
+  <!-- Daemon -> 模型提供方 -->
+  <path d="M 690 252 L 716 252 Q 724 252 724 242 L 724 232 Q 724 222 734 222 L 796 222" fill="none" stroke="#4f46e5" stroke-width="1.7" marker-end="url(#arr-indigo)" />
+  <!-- Daemon -> Gotenberg -->
+  <path d="M 690 276 L 716 276 Q 724 276 724 286 L 724 294 Q 724 304 734 304 L 796 304" fill="none" stroke="#b4761d" stroke-width="1.7" marker-end="url(#arr-amber)" />
+
+  <!-- Connectors Bottom -->
+  <path d="M 270 410 L 396 410" fill="none" stroke="#b4761d" stroke-width="1.8" marker-end="url(#arr-amber)" />
+  <path d="M 544 410 L 672 410" fill="none" stroke="#1f8a70" stroke-width="1.8" marker-end="url(#arr-teal)" />
+
+  <!-- Pills -->
+  <g filter="url(#pshadow)">
+    <rect x="140" y="136" width="66" height="20" rx="10" fill="#ffffff" stroke="#a5e3f2" stroke-width="1" />
+    <text x="173" y="150" text-anchor="middle" class="t-pill" fill="#0e5f75">HTTP / SSE</text>
+
+    <rect x="328" y="72" width="44" height="20" rx="10" fill="#ffffff" stroke="#a5e3f2" stroke-width="1" />
+    <text x="350" y="86" text-anchor="middle" class="t-pill" fill="#0e5f75">页面</text>
+
+    <rect x="322" y="184" width="56" height="20" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1" />
+    <text x="350" y="198" text-anchor="middle" class="t-pill" fill="#1d4ed8">API 路由</text>
+
+    <rect x="512" y="72" width="60" height="20" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1" />
+    <text x="542" y="86" text-anchor="middle" class="t-pill" fill="#1d4ed8">执行代码</text>
+
+    <rect x="492" y="144" width="90" height="20" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1" />
+    <text x="537" y="158" text-anchor="middle" class="t-pill" fill="#4338ca">受代理 HTTP</text>
+
+    <rect x="708" y="144" width="64" height="20" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1" />
+    <text x="740" y="158" text-anchor="middle" class="t-pill" fill="#4338ca">业务请求</text>
+
+    <rect x="470" y="254" width="96" height="20" rx="10" fill="#ffffff" stroke="#8fd8c5" stroke-width="1" />
+    <text x="518" y="268" text-anchor="middle" class="t-pill" fill="#0f4c3d">工具/模型协议</text>
+
+    <rect x="718" y="212" width="66" height="20" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1" />
+    <text x="751" y="226" text-anchor="middle" class="t-pill" fill="#4338ca">模型请求</text>
+
+    <rect x="698" y="294" width="96" height="20" rx="10" fill="#ffffff" stroke="#e9c88a" stroke-width="1" />
+    <text x="746" y="308" text-anchor="middle" class="t-pill" fill="#78350f">HTML multipart</text>
+
+    <rect x="310" y="400" width="44" height="20" rx="10" fill="#ffffff" stroke="#e9c88a" stroke-width="1" />
+    <text x="332" y="414" text-anchor="middle" class="t-pill" fill="#78350f">投递</text>
+
+    <rect x="586" y="400" width="44" height="20" rx="10" fill="#ffffff" stroke="#8fd8c5" stroke-width="1" />
+    <text x="608" y="414" text-anchor="middle" class="t-pill" fill="#0f4c3d">消费</text>
+  </g>
+
+  <!-- Nodes Upper -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="124" width="96" height="44" rx="11" fill="url(#n-neutral)" stroke="#cbd5e1" stroke-width="1.3" />
+    <text x="88" y="151" text-anchor="middle" class="t-title" fill="#1e293b">浏览器</text>
+
+    <rect x="214" y="124" width="86" height="44" rx="11" fill="url(#n-cyan)" stroke="#0ea5c6" stroke-width="1.5" />
+    <text x="257" y="151" text-anchor="middle" class="t-title" fill="#0c4a6e">Nginx</text>
+
+    <rect x="386" y="60" width="78" height="44" rx="11" fill="url(#n-cyan)" stroke="#0ea5c6" stroke-width="1.4" />
+    <text x="425" y="87" text-anchor="middle" class="t-title" fill="#0c4a6e">Web</text>
+
+    <rect x="386" y="172" width="78" height="46" rx="11" fill="url(#n-blue)" stroke="#3b82f6" stroke-width="1.6" />
+    <text x="425" y="200" text-anchor="middle" class="t-title" fill="#1e3a8a">API</text>
+
+    <rect x="590" y="60" width="100" height="44" rx="11" fill="url(#n-neutral)" stroke="#94a3b8" stroke-width="1.3" />
+    <text x="640" y="87" text-anchor="middle" class="t-title" fill="#1e293b">Sandbox</text>
+
+    <rect x="590" y="132" width="100" height="44" rx="11" fill="url(#n-indigo)" stroke="#6366f1" stroke-width="1.4" />
+    <text x="640" y="159" text-anchor="middle" class="t-title" fill="#312e81">Squid</text>
+
+    <rect x="790" y="132" width="124" height="44" rx="11" fill="url(#n-blue)" stroke="#3b82f6" stroke-width="1.4" />
+    <text x="852" y="159" text-anchor="middle" class="t-title" fill="#1e3a8a">业务系统</text>
+
+    <rect x="560" y="240" width="130" height="48" rx="11" fill="url(#n-teal)" stroke="#31977f" stroke-width="1.5" />
+    <text x="625" y="269" text-anchor="middle" class="t-title" fill="#0f4c3d">Plugin Daemon</text>
+
+    <rect x="800" y="200" width="120" height="44" rx="11" fill="url(#n-indigo)" stroke="#6366f1" stroke-width="1.4" />
+    <text x="860" y="227" text-anchor="middle" class="t-title" fill="#312e81">模型提供方</text>
+
+    <rect x="800" y="280" width="120" height="44" rx="11" fill="url(#n-amber)" stroke="#c78b2a" stroke-width="1.4" />
+    <text x="860" y="307" text-anchor="middle" class="t-title" fill="#67410b">Gotenberg</text>
+  </g>
+
+  <!-- Nodes Bottom -->
+  <g filter="url(#shadow)">
+    <rect x="130" y="388" width="140" height="44" rx="11" fill="url(#n-amber)" stroke="#c78b2a" stroke-width="1.4" />
+    <text x="200" y="415" text-anchor="middle" class="t-title" fill="#67410b">调度任务</text>
+
+    <rect x="400" y="388" width="144" height="44" rx="11" fill="url(#n-amber)" stroke="#c78b2a" stroke-width="1.4" />
+    <text x="472" y="415" text-anchor="middle" class="t-title" fill="#67410b">Redis broker</text>
+
+    <rect x="676" y="388" width="140" height="44" rx="11" fill="url(#n-teal)" stroke="#31977f" stroke-width="1.5" />
+    <text x="746" y="415" text-anchor="middle" class="t-title" fill="#0f4c3d">Worker</text>
+  </g>
+</svg>

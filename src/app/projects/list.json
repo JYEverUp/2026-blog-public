@@ -44,66 +44,24 @@
 		]
 	},
 	{
-		"name": "电力行业 AI Agent 运行层",
+		"name": "Dify 企业级 AI 应用平台",
 		"year": 2026,
-		"role": "Agent 架构 · 运行时封装",
-		"description": "面向电力巡检与经营分析场景，基于 DeepAgents 与 LangGraph 封装模型统一接入、工作区门面、远程存储组合路由与 ACP 委派。",
+		"role": "平台落地 · 内网运维",
+		"description": "将经营问数、规则检索和定时日报接入统一 AI 入口，梳理五个业务助手的流式调用架构、内网离线交付与线上故障排查。",
 		"highlights": [
-			"设计统一模型接入层与决策模型筛选，解决工具目录膨胀带来的准确率下降",
-			"抽象工作区门面与远程存储公共基类，通过组合路由统一本地与远端文件访问",
-			"封装 ACP 会话与权限协议，支持跨 Agent 巡检任务委派与编辑器接入"
+			"多业务助手统一路由编排，打通经营数据问答、知识检索与日报自动推送",
+			"攻克内网离线插件 Python 依赖打包、多 Web 入口文件下载与历史重签名",
+			"排查并修复 SSE 语音自动播放事件乱序、30 秒超时等待与回滚机制"
 		],
-		"image": "/blogs/power-agent-storage-backend/architecture.svg",
+		"image": "/blogs/dify-engineering-practice/images/diagram-1.svg",
 		"imageLayout": "preview",
-		"url": "/blog/power-agent-storage-backend",
+		"url": "/blog/dify-engineering-practice",
 		"tags": [
-			"Python",
-			"DeepAgents",
-			"LangGraph",
-			"ACP",
-			"MCP"
-		]
-	},
-	{
-		"name": "电力 Agent 工具人工审核（HITL）",
-		"year": 2026,
-		"role": "安全治理 · 执行控制",
-		"description": "以发电量查询、日报发布与检修工单为例，完整落地高危工具执行前的人工确认、暂停恢复、会话隔离与幂等边界。",
-		"highlights": [
-			"支持按工具名与命令参数双维度触发审核，区分只读查询与高危写操作",
-			"基于 LangGraph 中断与恢复机制实现异步人工审批，保障会话上下文隔离",
-			"配套 8 张架构时序图与 9 个可离线复现验证场景，严控重放幂等边界"
-		],
-		"image": "/blogs/power-agent-tool-approval/architecture.svg",
-		"imageLayout": "preview",
-		"url": "/blog/power-agent-tool-approval",
-		"tags": [
-			"LangGraph",
-			"HITL",
-			"Python",
-			"安全边界",
-			"架构设计"
-		]
-	},
-	{
-		"name": "企业工作群 AI 助手网关",
-		"year": 2026,
-		"role": "系统设计 · 并发网关",
-		"description": "面向真实工作群场景的 AI 接入网关，五篇连载完整拆解网关职责边界、并发调度、流式状态反馈、群聊上下文与多模态链路。",
-		"highlights": [
-			"基于 asyncio 实现同用户串行防抢跑、跨用户并发不阻塞的任务调度",
-			"设计流式回复与处理态反馈机制，消除长推理等待期间的用户焦虑",
-			"构建群聊上下文判定与多模态文件透传链路，保障图片与文档不丢失"
-		],
-		"image": "/blogs/ai-gateway-01-architecture/architecture.svg",
-		"imageLayout": "preview",
-		"url": "/blog/ai-gateway-01-architecture",
-		"tags": [
-			"Python",
-			"asyncio",
-			"流式回复",
-			"多模态",
-			"网关架构"
+			"Dify",
+			"AI Agent",
+			"SSE",
+			"Docker",
+			"Nginx"
 		]
 	}
 ]

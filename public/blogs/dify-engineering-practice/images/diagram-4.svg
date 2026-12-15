@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="d4-title d4-desc">
+  <title id="d4-title">POST /v1/chat-messages 请求在 Dify 源码层的执行时序</title>
+  <desc id="d4-desc">客户端携带应用凭据与问题请求 ChatApi，经生成器与 Runner 准备图与变量池后建立 WorkflowEntry / GraphEngine，创建并运行节点返回片段与图执行事件，最终经 GenerateTaskPipeline 输出回答片段与终态。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fafdff" />
+      <stop offset="100%" stop-color="#fffdf8" />
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" opacity="0.4" />
+    </pattern>
+    <linearGradient id="p-neutral" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="p-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e2f7fc" />
+    </linearGradient>
+    <linearGradient id="p-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e8f3ff" />
+    </linearGradient>
+    <linearGradient id="p-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e6f7f2" />
+    </linearGradient>
+    <linearGradient id="p-indigo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#eef2ff" />
+    </linearGradient>
+    <filter id="shadow" x="-8%" y="-12%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1e3a8a" />
+    </marker>
+    <marker id="arr-ret" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e" />
+    </marker>
+  </defs>
+  <style>
+    .t-part { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 12.5px; font-weight: 700; }
+    .t-msg { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 11.5px; font-weight: 600; }
+  </style>
+
+  <rect x="0" y="0" width="960" height="500" rx="16" fill="url(#bg)" />
+  <rect x="0" y="0" width="960" height="500" rx="16" fill="url(#dots)" />
+
+  <!-- Lifelines (x = 76, 206, 360, 540, 700, 862) -->
+  <line x1="76" y1="68" x2="76" y2="436" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5" />
+  <line x1="206" y1="68" x2="206" y2="436" stroke="#a5e3f2" stroke-width="1.5" stroke-dasharray="5 5" />
+  <line x1="360" y1="68" x2="360" y2="436" stroke="#bfdbfe" stroke-width="1.5" stroke-dasharray="5 5" />
+  <line x1="540" y1="68" x2="540" y2="436" stroke="#c7d2fe" stroke-width="1.5" stroke-dasharray="5 5" />
+  <line x1="700" y1="68" x2="700" y2="436" stroke="#8fd8c5" stroke-width="1.5" stroke-dasharray="5 5" />
+  <line x1="862" y1="68" x2="862" y2="436" stroke="#a5e3f2" stroke-width="1.5" stroke-dasharray="5 5" />
+
+  <!-- Top Participants -->
+  <g filter="url(#shadow)">
+    <rect x="26" y="22" width="100" height="44" rx="10" fill="url(#p-neutral)" stroke="#cbd5e1" stroke-width="1.3" />
+    <text x="76" y="49" text-anchor="middle" class="t-part" fill="#1e293b">客户端</text>
+
+    <rect x="150" y="22" width="112" height="44" rx="10" fill="url(#p-cyan)" stroke="#0ea5c6" stroke-width="1.4" />
+    <text x="206" y="49" text-anchor="middle" class="t-part" fill="#0c4a6e">ChatApi</text>
+
+    <rect x="292" y="22" width="136" height="44" rx="10" fill="url(#p-blue)" stroke="#3b82f6" stroke-width="1.4" />
+    <text x="360" y="49" text-anchor="middle" class="t-part" fill="#1e3a8a">生成器与 Runner</text>
+
+    <rect x="436" y="22" width="208" height="44" rx="10" fill="url(#p-indigo)" stroke="#6366f1" stroke-width="1.4" />
+    <text x="540" y="49" text-anchor="middle" class="t-part" fill="#312e81">WorkflowEntry / GraphEngine</text>
+
+    <rect x="656" y="22" width="88" height="44" rx="10" fill="url(#p-teal)" stroke="#31977f" stroke-width="1.4" />
+    <text x="700" y="49" text-anchor="middle" class="t-part" fill="#0f4c3d">节点</text>
+
+    <rect x="782" y="22" width="160" height="44" rx="10" fill="url(#p-cyan)" stroke="#0ea5c6" stroke-width="1.4" />
+    <text x="862" y="49" text-anchor="middle" class="t-part" fill="#0c4a6e">GenerateTaskPipeline</text>
+  </g>
+
+  <!-- Sequence Messages -->
+  <!-- 1 -->
+  <line x1="76" y1="106" x2="201" y2="106" stroke="#1e3a8a" stroke-width="1.7" marker-end="url(#arr-solid)" />
+  <rect x="84" y="84" width="116" height="17" rx="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="142" y="96" text-anchor="middle" class="t-msg" fill="#1e293b">应用凭据与当前问题</text>
+
+  <!-- 2 -->
+  <line x1="206" y1="148" x2="355" y2="148" stroke="#1e3a8a" stroke-width="1.7" marker-end="url(#arr-solid)" />
+  <rect x="220" y="126" width="126" height="17" rx="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="283" y="138" text-anchor="middle" class="t-msg" fill="#1e293b">选择 advanced-chat</text>
+
+  <!-- 3 -->
+  <line x1="360" y1="190" x2="535" y2="190" stroke="#1e3a8a" stroke-width="1.7" marker-end="url(#arr-solid)" />
+  <rect x="382" y="168" width="136" height="17" rx="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="450" y="180" text-anchor="middle" class="t-msg" fill="#1e293b">图、变量池与运行上下文</text>
+
+  <!-- 4 -->
+  <line x1="540" y1="234" x2="695" y2="234" stroke="#1e3a8a" stroke-width="1.7" marker-end="url(#arr-solid)" />
+  <rect x="546" y="212" width="148" height="17" rx="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="620" y="224" text-anchor="middle" class="t-msg" fill="#1e293b">按 type / version 创建运行</text>
+
+  <!-- 5 -->
+  <line x1="700" y1="278" x2="545" y2="278" stroke="#0f766e" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#arr-ret)" />
+  <rect x="560" y="256" width="120" height="17" rx="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="620" y="268" text-anchor="middle" class="t-msg" fill="#0f4c3d">片段、输出或失败事件</text>
+
+  <!-- 6 -->
+  <line x1="540" y1="322" x2="365" y2="322" stroke="#0f766e" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#arr-ret)" />
+  <rect x="412" y="300" width="76" height="17" rx="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="450" y="312" text-anchor="middle" class="t-msg" fill="#0f4c3d">图执行事件</text>
+
+  <!-- 7 -->
+  <line x1="360" y1="366" x2="857" y2="366" stroke="#0f766e" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#arr-ret)" />
+  <rect x="540" y="344" width="140" height="17" rx="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="610" y="356" text-anchor="middle" class="t-msg" fill="#0f4c3d">经应用事件队列转换</text>
+
+  <!-- 8 -->
+  <line x1="862" y1="410" x2="81" y2="410" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-ret)" />
+  <rect x="404" y="388" width="132" height="17" rx="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="470" y="400" text-anchor="middle" class="t-msg" fill="#0f4c3d">回答片段与 SSE 终态</text>
+
+  <!-- Bottom Participants -->
+  <g filter="url(#shadow)">
+    <rect x="26" y="436" width="100" height="40" rx="10" fill="url(#p-neutral)" stroke="#cbd5e1" stroke-width="1.3" />
+    <text x="76" y="461" text-anchor="middle" class="t-part" fill="#1e293b">客户端</text>
+
+    <rect x="150" y="436" width="112" height="40" rx="10" fill="url(#p-cyan)" stroke="#0ea5c6" stroke-width="1.4" />
+    <text x="206" y="461" text-anchor="middle" class="t-part" fill="#0c4a6e">ChatApi</text>
+
+    <rect x="292" y="436" width="136" height="40" rx="10" fill="url(#p-blue)" stroke="#3b82f6" stroke-width="1.4" />
+    <text x="360" y="461" text-anchor="middle" class="t-part" fill="#1e3a8a">生成器与 Runner</text>
+
+    <rect x="436" y="436" width="208" height="40" rx="10" fill="url(#p-indigo)" stroke="#6366f1" stroke-width="1.4" />
+    <text x="540" y="461" text-anchor="middle" class="t-part" fill="#312e81">WorkflowEntry / GraphEngine</text>
+
+    <rect x="656" y="436" width="88" height="40" rx="10" fill="url(#p-teal)" stroke="#31977f" stroke-width="1.4" />
+    <text x="700" y="461" text-anchor="middle" class="t-part" fill="#0f4c3d">节点</text>
+
+    <rect x="782" y="436" width="160" height="40" rx="10" fill="url(#p-cyan)" stroke="#0ea5c6" stroke-width="1.4" />
+    <text x="862" y="461" text-anchor="middle" class="t-part" fill="#0c4a6e">GenerateTaskPipeline</text>
+  </g>
+</svg>

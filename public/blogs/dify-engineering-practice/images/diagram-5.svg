@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="360" viewBox="0 0 920 360" role="img" aria-labelledby="d5-title d5-desc">
+  <title id="d5-title">早期阻塞版 HTTP 节点与流式插件版对比</title>
+  <desc id="d5-desc">早期阻塞版需要等待子应用完成并解析完整 JSON 后才能整段回答；插件流式版通过 Tool 逐条读取 SSE 并实时发送正文片段，在结束时交付子会话 ID。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fafdff" />
+      <stop offset="100%" stop-color="#fffdf8" />
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" opacity="0.45" />
+    </pattern>
+    <linearGradient id="z-old" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#f1f5f9" stop-opacity="0.7" />
+    </linearGradient>
+    <linearGradient id="z-new" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfeff" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#ecfdf5" stop-opacity="0.55" />
+    </linearGradient>
+    <linearGradient id="n-old" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="n-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e6f7f2" />
+    </linearGradient>
+    <linearGradient id="n-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e2f7fc" />
+    </linearGradient>
+    <filter id="shadow" x="-8%" y="-12%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="4" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#64748b" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e" />
+    </marker>
+  </defs>
+  <style>
+    .t-title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 14px; font-weight: 700; }
+    .t-zone { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 11px; font-weight: 700; }
+  </style>
+
+  <rect x="0" y="0" width="920" height="360" rx="16" fill="url(#bg)" />
+  <rect x="0" y="0" width="920" height="360" rx="16" fill="url(#dots)" />
+
+  <!-- Top Lane: 早期阻塞版 -->
+  <rect x="24" y="20" width="872" height="128" rx="16" fill="url(#z-old)" stroke="#cbd5e1" stroke-width="1.2" />
+  <rect x="38" y="30" width="154" height="20" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <circle cx="50" cy="40" r="3" fill="#64748b" />
+  <text x="59" y="44" class="t-zone" fill="#475569">早期阻塞版（blocking）</text>
+
+  <path d="M 218 94 L 254 94" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-slate)" />
+  <path d="M 434 94 L 470 94" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-slate)" />
+  <path d="M 650 94 L 686 94" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-slate)" />
+
+  <g filter="url(#shadow)">
+    <rect x="44" y="68" width="174" height="52" rx="11" fill="url(#n-old)" stroke="#cbd5e1" stroke-width="1.3" />
+    <text x="131" y="99" text-anchor="middle" class="t-title" fill="#334155">HTTP 节点</text>
+
+    <rect x="260" y="68" width="174" height="52" rx="11" fill="url(#n-old)" stroke="#cbd5e1" stroke-width="1.3" />
+    <text x="347" y="99" text-anchor="middle" class="t-title" fill="#334155">等子应用完成</text>
+
+    <rect x="476" y="68" width="174" height="52" rx="11" fill="url(#n-old)" stroke="#cbd5e1" stroke-width="1.3" />
+    <text x="563" y="99" text-anchor="middle" class="t-title" fill="#334155">解析完整 JSON</text>
+
+    <rect x="692" y="68" width="180" height="52" rx="11" fill="url(#n-old)" stroke="#94a3b8" stroke-width="1.4" />
+    <text x="782" y="99" text-anchor="middle" class="t-title" fill="#1e293b">整段回答</text>
+  </g>
+
+  <!-- Bottom Lane: 插件流式版 -->
+  <rect x="24" y="166" width="872" height="174" rx="16" fill="url(#z-new)" stroke="#8fd8c5" stroke-width="1.3" />
+  <rect x="38" y="176" width="168" height="20" rx="10" fill="#ffffff" stroke="#8fd8c5" stroke-width="1" />
+  <circle cx="50" cy="186" r="3" fill="#0f766e" />
+  <text x="59" y="190" class="t-zone" fill="#0f4c3d">插件流式版（streaming）</text>
+
+  <path d="M 218 260 L 284 260" fill="none" stroke="#0f766e" stroke-width="1.9" marker-end="url(#arr-teal)" />
+  <path d="M 488 248 L 538 248 Q 548 248 548 238 L 548 230 Q 548 220 558 220 L 620 220" fill="none" stroke="#0f766e" stroke-width="1.9" marker-end="url(#arr-teal)" />
+  <path d="M 488 272 L 538 272 Q 548 272 548 282 L 548 288 Q 548 298 558 298 L 620 298" fill="none" stroke="#0f766e" stroke-width="1.9" marker-end="url(#arr-teal)" />
+
+  <g filter="url(#shadow)">
+    <rect x="44" y="234" width="174" height="52" rx="11" fill="url(#n-cyan)" stroke="#0ea5c6" stroke-width="1.5" />
+    <text x="131" y="265" text-anchor="middle" class="t-title" fill="#0c4a6e">流式 Tool 节点</text>
+
+    <rect x="290" y="234" width="198" height="52" rx="11" fill="url(#n-teal)" stroke="#31977f" stroke-width="1.5" />
+    <text x="389" y="265" text-anchor="middle" class="t-title" fill="#0f4c3d">读取一条 SSE</text>
+
+    <rect x="626" y="194" width="246" height="50" rx="11" fill="url(#n-teal)" stroke="#31977f" stroke-width="1.5" />
+    <text x="749" y="224" text-anchor="middle" class="t-title" fill="#0f4c3d">发送正文片段</text>
+
+    <rect x="626" y="272" width="246" height="50" rx="11" fill="url(#n-cyan)" stroke="#0ea5c6" stroke-width="1.5" />
+    <text x="749" y="302" text-anchor="middle" class="t-title" fill="#0c4a6e">结束时交付子会话 ID</text>
+  </g>
+</svg>

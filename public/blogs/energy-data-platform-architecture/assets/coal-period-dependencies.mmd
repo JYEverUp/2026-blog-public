@@ -1,0 +1,9 @@
+flowchart TB
+    Coal["5 月某日标煤耗量 · 本次补录"] --> Daily["当日供电煤耗"]
+    Daily --> Month["5 月供电煤耗 · 按日供电量加权"]
+    Month --> MayCompare["5 月煤耗同比"]
+    Month --> JuneCompare["6 月煤耗环比 · 引用 5 月值"]
+    Power["每日供电量"] --> Daily
+    Power --> Month
+    classDef changed fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e,stroke-width:2px
+    class Coal changed

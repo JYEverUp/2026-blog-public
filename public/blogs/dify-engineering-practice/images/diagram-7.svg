@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="500" viewBox="0 0 940 500" role="img" aria-labelledby="d7-title d7-desc">
+  <title id="d7-title">自定义 HtmlToPdfTool 插件与 Gotenberg 的调用时序</title>
+  <desc id="d7-desc">图中的 ToolNode 将已解析工具参数传给 PluginToolManager 与 Plugin Daemon，由 HtmlToPdfTool 将 HTML 发送至 Gotenberg 获取 PDF 字节后封装为文件 blob 及文字说明返回给图节点。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fafdff" />
+      <stop offset="100%" stop-color="#fffdf8" />
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" opacity="0.4" />
+    </pattern>
+    <linearGradient id="p-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e2f7fc" />
+    </linearGradient>
+    <linearGradient id="p-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e8f3ff" />
+    </linearGradient>
+    <linearGradient id="p-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e6f7f2" />
+    </linearGradient>
+    <linearGradient id="p-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#fef6e4" />
+    </linearGradient>
+    <filter id="shadow" x="-8%" y="-12%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1e3a8a" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e" />
+    </marker>
+  </defs>
+  <style>
+    .t-part { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+    .t-msg { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 12px; font-weight: 600; }
+  </style>
+
+  <rect x="0" y="0" width="940" height="500" rx="16" fill="url(#bg)" />
+  <rect x="0" y="0" width="940" height="500" rx="16" fill="url(#dots)" />
+
+  <!-- Lifelines (x = 96, 282, 470, 658, 844) -->
+  <line x1="96" y1="68" x2="96" y2="436" stroke="#a5e3f2" stroke-width="1.5" stroke-dasharray="5 5" />
+  <line x1="282" y1="68" x2="282" y2="436" stroke="#bfdbfe" stroke-width="1.5" stroke-dasharray="5 5" />
+  <line x1="470" y1="68" x2="470" y2="436" stroke="#8fd8c5" stroke-width="1.5" stroke-dasharray="5 5" />
+  <line x1="658" y1="68" x2="658" y2="436" stroke="#8fd8c5" stroke-width="1.5" stroke-dasharray="5 5" />
+  <line x1="844" y1="68" x2="844" y2="436" stroke="#e9c88a" stroke-width="1.5" stroke-dasharray="5 5" />
+
+  <!-- Top Participants -->
+  <g filter="url(#shadow)">
+    <rect x="26" y="22" width="140" height="44" rx="10" fill="url(#p-cyan)" stroke="#0ea5c6" stroke-width="1.4" />
+    <text x="96" y="49" text-anchor="middle" class="t-part" fill="#0c4a6e">图中的 ToolNode</text>
+
+    <rect x="202" y="22" width="160" height="44" rx="10" fill="url(#p-blue)" stroke="#3b82f6" stroke-width="1.4" />
+    <text x="282" y="49" text-anchor="middle" class="t-part" fill="#1e3a8a">PluginToolManager</text>
+
+    <rect x="398" y="22" width="144" height="44" rx="10" fill="url(#p-teal)" stroke="#31977f" stroke-width="1.4" />
+    <text x="470" y="49" text-anchor="middle" class="t-part" fill="#0f4c3d">Plugin Daemon</text>
+
+    <rect x="586" y="22" width="144" height="44" rx="10" fill="url(#p-teal)" stroke="#31977f" stroke-width="1.4" />
+    <text x="658" y="49" text-anchor="middle" class="t-part" fill="#0f4c3d">HtmlToPdfTool</text>
+
+    <rect x="774" y="22" width="140" height="44" rx="10" fill="url(#p-amber)" stroke="#c78b2a" stroke-width="1.4" />
+    <text x="844" y="49" text-anchor="middle" class="t-part" fill="#67410b">Gotenberg</text>
+  </g>
+
+  <!-- Sequence Messages -->
+  <!-- 1 -->
+  <line x1="96" y1="108" x2="277" y2="108" stroke="#1e3a8a" stroke-width="1.7" marker-end="url(#arr-solid)" />
+  <rect x="128" y="86" width="120" height="17" rx="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="188" y="98" text-anchor="middle" class="t-msg" fill="#1e293b">已解析的工具参数</text>
+
+  <!-- 2 -->
+  <line x1="282" y1="150" x2="465" y2="150" stroke="#1e3a8a" stroke-width="1.7" marker-end="url(#arr-solid)" />
+  <rect x="348" y="128" width="54" height="17" rx="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="375" y="140" text-anchor="middle" class="t-msg" fill="#1e293b">invoke</text>
+
+  <!-- 3 -->
+  <line x1="470" y1="192" x2="653" y2="192" stroke="#1e3a8a" stroke-width="1.7" marker-end="url(#arr-solid)" />
+  <rect x="500" y="170" width="128" height="17" rx="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="564" y="182" text-anchor="middle" class="t-msg" fill="#1e293b">调用已安装运行实例</text>
+
+  <!-- 4 -->
+  <line x1="658" y1="234" x2="839" y2="234" stroke="#1e3a8a" stroke-width="1.7" marker-end="url(#arr-solid)" />
+  <rect x="698" y="212" width="106" height="17" rx="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="751" y="224" text-anchor="middle" class="t-msg" fill="#1e293b">发送 index.html</text>
+
+  <!-- 5 -->
+  <line x1="844" y1="278" x2="663" y2="278" stroke="#0f766e" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#arr-teal)" />
+  <rect x="716" y="256" width="70" height="17" rx="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="751" y="268" text-anchor="middle" class="t-msg" fill="#0f4c3d">PDF 字节</text>
+
+  <!-- 6 -->
+  <line x1="658" y1="322" x2="475" y2="322" stroke="#0f766e" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#arr-teal)" />
+  <rect x="494" y="300" width="140" height="17" rx="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="564" y="312" text-anchor="middle" class="t-msg" fill="#0f4c3d">文件 blob 及文字说明</text>
+
+  <!-- 7 -->
+  <line x1="470" y1="366" x2="287" y2="366" stroke="#0f766e" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#arr-teal)" />
+  <rect x="342" y="344" width="66" height="17" rx="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="375" y="356" text-anchor="middle" class="t-msg" fill="#0f4c3d">工具消息</text>
+
+  <!-- 8 -->
+  <line x1="282" y1="410" x2="101" y2="410" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-teal)" />
+  <rect x="148" y="388" width="80" height="17" rx="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="188" y="400" text-anchor="middle" class="t-msg" fill="#0f4c3d">files 与 text</text>
+
+  <!-- Bottom Participants -->
+  <g filter="url(#shadow)">
+    <rect x="26" y="436" width="140" height="40" rx="10" fill="url(#p-cyan)" stroke="#0ea5c6" stroke-width="1.4" />
+    <text x="96" y="461" text-anchor="middle" class="t-part" fill="#0c4a6e">图中的 ToolNode</text>
+
+    <rect x="202" y="436" width="160" height="40" rx="10" fill="url(#p-blue)" stroke="#3b82f6" stroke-width="1.4" />
+    <text x="282" y="461" text-anchor="middle" class="t-part" fill="#1e3a8a">PluginToolManager</text>
+
+    <rect x="398" y="436" width="144" height="40" rx="10" fill="url(#p-teal)" stroke="#31977f" stroke-width="1.4" />
+    <text x="470" y="461" text-anchor="middle" class="t-part" fill="#0f4c3d">Plugin Daemon</text>
+
+    <rect x="586" y="436" width="144" height="40" rx="10" fill="url(#p-teal)" stroke="#31977f" stroke-width="1.4" />
+    <text x="658" y="461" text-anchor="middle" class="t-part" fill="#0f4c3d">HtmlToPdfTool</text>
+
+    <rect x="774" y="436" width="140" height="40" rx="10" fill="url(#p-amber)" stroke="#c78b2a" stroke-width="1.4" />
+    <text x="844" y="461" text-anchor="middle" class="t-part" fill="#67410b">Gotenberg</text>
+  </g>
+</svg>

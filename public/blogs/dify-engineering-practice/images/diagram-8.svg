@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="650" viewBox="0 0 920 650" role="img" aria-labelledby="d8-title d8-desc">
+  <title id="d8-title">厂站经营问答与量利背离分析流程</title>
+  <desc id="d8-desc">识别厂站、日期和意图后，普通问数进入 Agent 选利润工具并回复；背离分析构造去重厂站日任务，迭代查同源利润明细并验证唯一值，成对则算差值和四组比较后按分项证据解释，否则列缺失项。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fafdff" />
+      <stop offset="100%" stop-color="#fffdf8" />
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" opacity="0.45" />
+    </pattern>
+    <linearGradient id="n-neutral" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="n-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e2f7fc" />
+    </linearGradient>
+    <linearGradient id="n-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e8f3ff" />
+    </linearGradient>
+    <linearGradient id="n-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e6f7f2" />
+    </linearGradient>
+    <linearGradient id="n-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#fef6e4" />
+    </linearGradient>
+    <linearGradient id="n-rose" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#fff1f2" />
+    </linearGradient>
+    <filter id="shadow" x="-8%" y="-12%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="4" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+    <filter id="pshadow" x="-12%" y="-20%" width="124%" height="150%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0891b2" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1f8a70" />
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#be123c" />
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#526a82" />
+    </marker>
+  </defs>
+  <style>
+    .t-title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 13.5px; font-weight: 700; }
+    .t-pill { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; font-size: 11px; font-weight: 600; }
+  </style>
+
+  <rect x="0" y="0" width="920" height="650" rx="16" fill="url(#bg)" />
+  <rect x="0" y="0" width="920" height="650" rx="16" fill="url(#dots)" />
+
+  <!-- Connectors -->
+  <path d="M 380 62 L 380 78" fill="none" stroke="#526a82" stroke-width="1.7" marker-end="url(#arr-slate)" />
+  <path d="M 380 122 L 380 140" fill="none" stroke="#0891b2" stroke-width="1.7" marker-end="url(#arr-cyan)" />
+
+  <!-- K -> A (普通) & K -> P (背离) -->
+  <path d="M 380 186 L 380 202" fill="none" stroke="#526a82" stroke-width="1.7" />
+  <path d="M 380 202 L 160 202 Q 150 202 150 212 L 150 226" fill="none" stroke="#0891b2" stroke-width="1.7" marker-end="url(#arr-cyan)" />
+  <path d="M 380 202 L 560 202 Q 570 202 570 212 L 570 226" fill="none" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arr-blue)" />
+
+  <!-- P -> T -> C -> M -->
+  <path d="M 570 272 L 570 288" fill="none" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arr-blue)" />
+  <path d="M 570 332 L 570 348" fill="none" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arr-blue)" />
+  <path d="M 570 392 L 570 408" fill="none" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arr-blue)" />
+
+  <!-- M -> D (是) & M -> N (否) -->
+  <path d="M 570 454 L 570 468" fill="none" stroke="#526a82" stroke-width="1.7" />
+  <path d="M 570 468 L 430 468 Q 420 468 420 478 L 420 486" fill="none" stroke="#1f8a70" stroke-width="1.7" marker-end="url(#arr-teal)" />
+  <path d="M 570 468 L 740 468 Q 750 468 750 478 L 750 486" fill="none" stroke="#be123c" stroke-width="1.7" marker-end="url(#arr-rose)" />
+
+  <!-- D -> L -->
+  <path d="M 420 532 L 420 544" fill="none" stroke="#1f8a70" stroke-width="1.7" marker-end="url(#arr-teal)" />
+
+  <!-- A, L, N -> O (回复) -->
+  <path d="M 150 272 L 150 612 Q 150 620 160 620 L 296 620" fill="none" stroke="#0891b2" stroke-width="1.7" marker-end="url(#arr-cyan)" />
+  <path d="M 420 588 L 420 594" fill="none" stroke="#1f8a70" stroke-width="1.7" marker-end="url(#arr-teal)" />
+  <path d="M 750 532 L 750 610 Q 750 620 740 620 L 544 620" fill="none" stroke="#be123c" stroke-width="1.7" marker-end="url(#arr-rose)" />
+
+  <!-- Pills -->
+  <g filter="url(#pshadow)">
+    <rect x="236" y="191" width="52" height="20" rx="10" fill="#ffffff" stroke="#a5e3f2" stroke-width="1" />
+    <text x="262" y="205" text-anchor="middle" class="t-pill" fill="#0e5f75">普通</text>
+
+    <rect x="448" y="191" width="52" height="20" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1" />
+    <text x="474" y="205" text-anchor="middle" class="t-pill" fill="#1d4ed8">背离</text>
+
+    <rect x="472" y="457" width="38" height="20" rx="10" fill="#ffffff" stroke="#8fd8c5" stroke-width="1" />
+    <text x="491" y="471" text-anchor="middle" class="t-pill" fill="#0f4c3d">是</text>
+
+    <rect x="646" y="457" width="38" height="20" rx="10" fill="#ffffff" stroke="#fecdd3" stroke-width="1" />
+    <text x="665" y="471" text-anchor="middle" class="t-pill" fill="#9f1239">否</text>
+  </g>
+
+  <!-- Nodes -->
+  <g filter="url(#shadow)">
+    <rect x="270" y="20" width="220" height="42" rx="11" fill="url(#n-neutral)" stroke="#cbd5e1" stroke-width="1.3" />
+    <text x="380" y="46" text-anchor="middle" class="t-title" fill="#1e293b">用户问题</text>
+
+    <rect x="240" y="82" width="280" height="40" rx="11" fill="url(#n-cyan)" stroke="#0ea5c6" stroke-width="1.4" />
+    <text x="380" y="107" text-anchor="middle" class="t-title" fill="#0c4a6e">识别厂站、日期和意图</text>
+
+    <rect x="220" y="144" width="320" height="42" rx="21" fill="url(#n-amber)" stroke="#c78b2a" stroke-width="1.5" />
+    <polygon points="248,165 255,158 262,165 255,172" fill="#fef3c7" stroke="#925e12" stroke-width="1.3" />
+    <text x="388" y="170" text-anchor="middle" class="t-title" fill="#67410b">普通问数或背离分析</text>
+
+    <rect x="52" y="230" width="196" height="42" rx="11" fill="url(#n-cyan)" stroke="#0ea5c6" stroke-width="1.4" />
+    <text x="150" y="256" text-anchor="middle" class="t-title" fill="#0c4a6e">Agent 选利润工具</text>
+
+    <rect x="420" y="230" width="300" height="42" rx="11" fill="url(#n-blue)" stroke="#3b82f6" stroke-width="1.4" />
+    <text x="570" y="256" text-anchor="middle" class="t-title" fill="#1e3a8a">构造去重厂站日任务</text>
+
+    <rect x="420" y="290" width="300" height="42" rx="11" fill="url(#n-blue)" stroke="#3b82f6" stroke-width="1.4" />
+    <text x="570" y="316" text-anchor="middle" class="t-title" fill="#1e3a8a">迭代查同源利润明细</text>
+
+    <rect x="420" y="350" width="300" height="42" rx="11" fill="url(#n-blue)" stroke="#3b82f6" stroke-width="1.4" />
+    <text x="570" y="376" text-anchor="middle" class="t-title" fill="#1e3a8a">筛周期、对单位、验证唯一值</text>
+
+    <rect x="420" y="412" width="300" height="42" rx="21" fill="url(#n-amber)" stroke="#c78b2a" stroke-width="1.5" />
+    <polygon points="448,433 455,426 462,433 455,440" fill="#fef3c7" stroke="#925e12" stroke-width="1.3" />
+    <text x="578" y="438" text-anchor="middle" class="t-title" fill="#67410b">有效日数据成对？</text>
+
+    <rect x="300" y="490" width="240" height="42" rx="11" fill="url(#n-teal)" stroke="#31977f" stroke-width="1.4" />
+    <text x="420" y="516" text-anchor="middle" class="t-title" fill="#0f4c3d">算差值和四组比较</text>
+
+    <rect x="300" y="548" width="240" height="40" rx="11" fill="url(#n-teal)" stroke="#31977f" stroke-width="1.4" />
+    <text x="420" y="573" text-anchor="middle" class="t-title" fill="#0f4c3d">按分项证据解释</text>
+
+    <rect x="650" y="490" width="200" height="42" rx="11" fill="url(#n-rose)" stroke="#e11d48" stroke-width="1.4" />
+    <text x="750" y="516" text-anchor="middle" class="t-title" fill="#881337">列缺失项</text>
+
+    <rect x="300" y="598" width="240" height="40" rx="11" fill="url(#n-teal)" stroke="#31977f" stroke-width="1.6" />
+    <text x="420" y="623" text-anchor="middle" class="t-title" fill="#0f4c3d">回复</text>
+  </g>
+</svg>

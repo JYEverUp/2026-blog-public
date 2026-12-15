@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="dify-title dify-desc">
+  <title id="dify-title">Dify 企业级 AI 应用平台：统一交互入口与日报 Workflow 架构</title>
+  <desc id="dify-desc">左侧展示用户提问经过统一入口识别业务与澄清歧义后，分发至市场与经营助手（对接业务接口、指标与计算口径）和交易规则与办公指南（对接知识检索与原文依据）；右侧展示定时触发驱动日报 Workflow 完成取数校验构建原表并生成附件检查投递结果。</desc>
+  <defs>
+    <!-- Canvas background -->
+    <linearGradient id="dify-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fafdff" />
+      <stop offset="55%" stop-color="#f7fbff" />
+      <stop offset="100%" stop-color="#fffdf8" />
+    </linearGradient>
+    <pattern id="dify-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" opacity="0.45" />
+    </pattern>
+
+    <!-- Zone gradients -->
+    <linearGradient id="zone-chat-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfeff" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#eff6ff" stop-opacity="0.52" />
+    </linearGradient>
+    <linearGradient id="zone-report-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.76" />
+      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0.34" />
+    </linearGradient>
+
+    <!-- Node fills -->
+    <linearGradient id="card-white" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="card-hub" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e2f7fc" />
+    </linearGradient>
+    <linearGradient id="card-biz" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e8f3ff" />
+    </linearGradient>
+    <linearGradient id="card-kb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#eef2ff" />
+    </linearGradient>
+    <linearGradient id="card-wf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#fef5e4" />
+    </linearGradient>
+
+    <!-- Shadows -->
+    <filter id="dify-shadow" x="-8%" y="-10%" width="116%" height="128%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+    <filter id="dify-pill-shadow" x="-12%" y="-20%" width="124%" height="150%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f2942" flood-opacity="0.06" />
+    </filter>
+
+    <!-- Arrow markers -->
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0891b2" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#4f46e5" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b45309" />
+    </marker>
+  </defs>
+
+  <style>
+    .t-zone { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.3px; }
+    .t-title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif; font-size: 14.5px; font-weight: 700; }
+    .t-sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif; font-size: 11.5px; font-weight: 500; }
+    .t-pill { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif; font-size: 11px; font-weight: 600; }
+  </style>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="960" height="540" rx="16" fill="url(#dify-bg)" />
+  <rect x="0" y="0" width="960" height="540" rx="16" fill="url(#dify-dots)" />
+
+  <!-- ==================== ZONES ==================== -->
+  <!-- Left Zone: Interactive Chatflow -->
+  <rect x="24" y="18" width="596" height="504" rx="16" fill="url(#zone-chat-bg)" stroke="#a5e3f2" stroke-width="1.25" />
+  <rect x="38" y="28" width="204" height="22" rx="11" fill="#ffffff" stroke="#a5e3f2" stroke-width="1" />
+  <circle cx="51" cy="39" r="3.5" fill="#0891b2" />
+  <text x="60" y="43" class="t-zone" fill="#0e5f75">统一交互入口 · 主从 Chatflow 编排</text>
+
+  <!-- Right Zone: Scheduled Workflow -->
+  <rect x="638" y="18" width="298" height="504" rx="16" fill="url(#zone-report-bg)" stroke="#f0d399" stroke-width="1.25" />
+  <rect x="652" y="28" width="164" height="22" rx="11" fill="#ffffff" stroke="#f0d399" stroke-width="1" />
+  <circle cx="665" cy="39" r="3.5" fill="#d97706" />
+  <text x="674" y="43" class="t-zone" fill="#854d0e">自动化出报 · 独立 Workflow</text>
+
+  <!-- ==================== CONNECTORS ==================== -->
+  <!-- U -> C -->
+  <path d="M 322 120 L 322 145" fill="none" stroke="#0891b2" stroke-width="1.8" marker-end="url(#arr-cyan)" />
+
+  <!-- C -> M (left branch) & C -> K (right branch) with clean shared stem -->
+  <path d="M 322 220 L 322 248" fill="none" stroke="#0891b2" stroke-width="1.8" />
+  <path d="M 322 248 L 184 248 Q 174 248 174 258 L 174 269" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)" />
+  <path d="M 322 248 L 460 248 Q 470 248 470 258 L 470 269" fill="none" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-indigo)" />
+  <circle cx="322" cy="248" r="3" fill="#0891b2" stroke="#ffffff" stroke-width="1.2" />
+
+  <!-- M -> F -->
+  <path d="M 174 350 L 174 411" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)" />
+
+  <!-- K -> E -->
+  <path d="M 470 350 L 470 411" fill="none" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-indigo)" />
+
+  <!-- S -> W -->
+  <path d="M 787 120 L 787 145" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arr-amber)" />
+
+  <!-- W -> T -->
+  <path d="M 787 220 L 787 269" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arr-amber)" />
+
+  <!-- T -> P -->
+  <path d="M 787 350 L 787 411" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arr-amber)" />
+
+  <!-- ==================== SUBTLE FLOW PILLS ==================== -->
+  <g filter="url(#dify-pill-shadow)">
+    <rect x="134" y="370" width="80" height="20" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1" />
+    <text x="174" y="384" text-anchor="middle" class="t-pill" fill="#1d4ed8">SSE 流式转发</text>
+  </g>
+  <g filter="url(#dify-pill-shadow)">
+    <rect x="430" y="370" width="80" height="20" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1" />
+    <text x="470" y="384" text-anchor="middle" class="t-pill" fill="#4338ca">向量语义匹配</text>
+  </g>
+  <g filter="url(#dify-pill-shadow)">
+    <rect x="745" y="370" width="84" height="20" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="1" />
+    <text x="787" y="384" text-anchor="middle" class="t-pill" fill="#92400e">代码锁定口径</text>
+  </g>
+
+  <!-- ==================== LEFT ZONE NODES ==================== -->
+  <!-- U: 用户提问 -->
+  <g filter="url(#dify-shadow)">
+    <rect x="202" y="64" width="240" height="56" rx="12" fill="url(#card-white)" stroke="#cbd5e1" stroke-width="1.3" />
+    <rect x="216" y="76" width="32" height="32" rx="8" fill="#f1f5f9" />
+    <circle cx="232" cy="88" r="4.5" fill="none" stroke="#475569" stroke-width="1.6" />
+    <path d="M 224 101 C 224 96.5 240 96.5 240 101" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" />
+    <text x="258" y="88" class="t-title" fill="#1e293b">用户提问</text>
+    <text x="258" y="107" class="t-sub" fill="#64748b">自然语言统一入口 · 多端访问</text>
+  </g>
+
+  <!-- C: 统一入口：识别业务、澄清歧义 -->
+  <g filter="url(#dify-shadow)">
+    <rect x="132" y="150" width="380" height="70" rx="12" fill="url(#card-hub)" stroke="#0ea5c6" stroke-width="1.6" />
+    <rect x="146" y="169" width="32" height="32" rx="8" fill="#cffafe" />
+    <circle cx="156" cy="185" r="2.2" fill="#0e7490" />
+    <circle cx="169" cy="179" r="2.2" fill="#0e7490" />
+    <circle cx="169" cy="191" r="2.2" fill="#0e7490" />
+    <path d="M 158 185 H 163 L 167 179 M 163 185 L 167 191" fill="none" stroke="#0e7490" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="188" y="180" class="t-title" fill="#0c4a6e">统一入口：识别业务、澄清歧义</text>
+    <text x="188" y="201" class="t-sub" fill="#0e7490">主 Chatflow · 规则优先 + 意图样例 · 按分支保存会话</text>
+  </g>
+
+  <!-- M: 市场与经营助手 -->
+  <g filter="url(#dify-shadow)">
+    <rect x="48" y="274" width="252" height="76" rx="12" fill="url(#card-biz)" stroke="#3b82f6" stroke-width="1.5" />
+    <rect x="62" y="296" width="32" height="32" rx="8" fill="#dbeafe" />
+    <path d="M 70 318 V 311 M 76 318 V 306 M 82 318 V 309 M 88 318 V 303" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" />
+    <text x="104" y="306" class="t-title" fill="#1e3a8a">市场与经营助手</text>
+    <text x="104" y="326" class="t-sub" fill="#2563eb">市场复盘 · 厂站 / 分公司经营</text>
+  </g>
+
+  <!-- K: 交易规则与办公指南 -->
+  <g filter="url(#dify-shadow)">
+    <rect x="344" y="274" width="252" height="76" rx="12" fill="url(#card-kb)" stroke="#6366f1" stroke-width="1.5" />
+    <rect x="358" y="296" width="32" height="32" rx="8" fill="#e0e7ff" />
+    <path d="M 366 305 H 374 V 319 H 366 Z M 374 305 H 382 V 319 H 374 Z" fill="none" stroke="#4338ca" stroke-width="1.5" stroke-linejoin="round" />
+    <text x="400" y="306" class="t-title" fill="#312e81">交易规则与办公指南</text>
+    <text x="400" y="326" class="t-sub" fill="#4f46e5">独立子应用 · 独立知识与上下文</text>
+  </g>
+
+  <!-- F: 业务接口、指标与计算口径 -->
+  <g filter="url(#dify-shadow)">
+    <rect x="48" y="416" width="252" height="76" rx="12" fill="url(#card-biz)" stroke="#3b82f6" stroke-width="1.5" />
+    <rect x="62" y="438" width="32" height="32" rx="8" fill="#dbeafe" />
+    <path d="M 70 448 H 86 V 460 H 70 Z M 70 453 H 86 M 76 448 V 460" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-linejoin="round" />
+    <text x="104" y="448" class="t-title" fill="#1e3a8a">业务接口、指标与计算口径</text>
+    <text x="104" y="468" class="t-sub" fill="#2563eb">可复算口径 · 合成数据回归校验</text>
+  </g>
+
+  <!-- E: 知识检索与原文依据 -->
+  <g filter="url(#dify-shadow)">
+    <rect x="344" y="416" width="252" height="76" rx="12" fill="url(#card-kb)" stroke="#6366f1" stroke-width="1.5" />
+    <rect x="358" y="438" width="32" height="32" rx="8" fill="#e0e7ff" />
+    <circle cx="372" cy="452" r="5" fill="none" stroke="#4338ca" stroke-width="1.6" />
+    <path d="M 376 456 L 381 461" fill="none" stroke="#4338ca" stroke-width="1.7" stroke-linecap="round" />
+    <text x="400" y="448" class="t-title" fill="#312e81">知识检索与原文依据</text>
+    <text x="400" y="468" class="t-sub" fill="#4f46e5">Weaviate 向量检索 · 条款可溯源</text>
+  </g>
+
+  <!-- ==================== RIGHT ZONE NODES ==================== -->
+  <!-- S: 定时触发 -->
+  <g filter="url(#dify-shadow)">
+    <rect x="663" y="64" width="248" height="56" rx="12" fill="url(#card-white)" stroke="#e5c17d" stroke-width="1.3" />
+    <rect x="677" y="76" width="32" height="32" rx="8" fill="#fef3c7" />
+    <circle cx="693" cy="92" r="7" fill="none" stroke="#b45309" stroke-width="1.6" />
+    <path d="M 693 88 V 92 L 696 94" fill="none" stroke="#b45309" stroke-width="1.6" stroke-linecap="round" />
+    <text x="719" y="88" class="t-title" fill="#78350f">定时触发</text>
+    <text x="719" y="107" class="t-sub" fill="#b45309">Celery Beat 定时调度</text>
+  </g>
+
+  <!-- W: 日报 Workflow -->
+  <g filter="url(#dify-shadow)">
+    <rect x="663" y="150" width="248" height="70" rx="12" fill="url(#card-wf)" stroke="#d97706" stroke-width="1.5" />
+    <rect x="677" y="169" width="32" height="32" rx="8" fill="#fde68a" />
+    <rect x="684" y="177" width="6" height="6" rx="1.5" fill="none" stroke="#92400e" stroke-width="1.5" />
+    <rect x="696" y="187" width="6" height="6" rx="1.5" fill="none" stroke="#92400e" stroke-width="1.5" />
+    <path d="M 690 180 H 699 V 187" fill="none" stroke="#92400e" stroke-width="1.5" stroke-linecap="round" />
+    <text x="719" y="180" class="t-title" fill="#78350f">日报 Workflow</text>
+    <text x="719" y="201" class="t-sub" fill="#b45309">独立运行 · 无需聊天窗口</text>
+  </g>
+
+  <!-- T: 取数、校验并构建原表 -->
+  <g filter="url(#dify-shadow)">
+    <rect x="663" y="274" width="248" height="76" rx="12" fill="url(#card-wf)" stroke="#d97706" stroke-width="1.5" />
+    <rect x="677" y="296" width="32" height="32" rx="8" fill="#fde68a" />
+    <path d="M 685 312 L 690 317 L 701 306" fill="none" stroke="#92400e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="719" y="306" class="t-title" fill="#78350f">取数、校验并构建原表</text>
+    <text x="719" y="326" class="t-sub" fill="#b45309">缺项保留原因 · 模型写限定短评</text>
+  </g>
+
+  <!-- P: 生成附件并检查投递结果 -->
+  <g filter="url(#dify-shadow)">
+    <rect x="663" y="416" width="248" height="76" rx="12" fill="url(#card-wf)" stroke="#d97706" stroke-width="1.5" />
+    <rect x="677" y="438" width="32" height="32" rx="8" fill="#fde68a" />
+    <path d="M 686 446 H 696 L 700 450 V 462 H 686 Z M 690 454 H 696 M 690 458 H 696" fill="none" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round" />
+    <text x="719" y="448" class="t-title" fill="#78350f">生成附件并检查投递结果</text>
+    <text x="719" y="468" class="t-sub" fill="#b45309">Gotenberg PDF · 文件状态双验</text>
+  </g>
+</svg>
