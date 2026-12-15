@@ -1,28 +1,38 @@
+---
+config:
+  theme: base
+  fontFamily: "Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"
+  themeCSS: ".edgeLabel rect { opacity: 1 !important }"
+  themeVariables:
+    fontSize: 17px
+    primaryColor: "#f8fafc"
+    primaryTextColor: "#1e344c"
+    primaryBorderColor: "#8ea6bd"
+    lineColor: "#566e84"
+    edgeLabelBackground: "#ffffff"
+  flowchart:
+    htmlLabels: false
+    curve: monotoneY
+    nodeSpacing: 34
+    rankSpacing: 28
+    padding: 11
+    diagramPadding: 20
+---
 flowchart TB
-    Source["厂站 SIS · 人工填报 · Excel 导入"] --> Write["指标写入服务"]
-    Dashboard["经营看板 · 趋势图 · 报表"] --> Query["指标查询服务"]
-
-    subgraph Compute["指标变更与复算"]
-        MQ["RocketMQ"] --> Worker["批量复算消费者"]
-        Rules["指标定义与公式"] --> Engine["SpEL · 指标依赖"]
-        Engine --> Worker
-    end
-
-    subgraph Store["分片存储"]
-        Route["ShardingSphere"] -->|写入和写后核对| Primary["MySQL 主库组"]
-        Route -->|普通查询| Replica["MySQL 从库组"]
-        Primary -->|复制| Replica
-    end
-
-    subgraph Cache["看板缓存"]
-        L1["Caffeine 本地缓存"] -->|未命中| L2["Redis 共享缓存"]
-    end
-
-    Write -->|写基础指标| Route
-    Write -->|发布变更| MQ
-    Worker -->|写派生指标| Route
-    Query --> L1
+    accTitle: 能源数据中台生产架构
+    Write("指标写入<br/>SIS · Excel · 人工填报") --> MQ("RocketMQ 变更消息")
+    Rule("指标规则<br/>公式 · 周期 · 依赖") --> Calc("复算服务 · SpEL")
+    MQ --> Calc
+    Write -->|写基础值| Route("ShardingSphere 路由")
+    Calc -->|写派生值| Route
+    View("经营看板<br/>日报 · 月报 · 趋势") --> L1("Caffeine 本地缓存")
+    L1 -->|未命中| L2("Redis 共享缓存")
     L2 -->|未命中| Route
-    Primary -->|Binlog| Canal["Canal · 缓存失效服务"]
-    Canal -.->|删除共享缓存| L2
-    Canal -.->|通知各实例清理| L1
+    Route -->|写入和核对| Primary[("MySQL 主库")]
+    Route -->|常规查询| Replica[("MySQL 从库")]
+    classDef compute fill:#e5f4f0,stroke:#318471,color:#125247
+    classDef read fill:#ecf3ff,stroke:#638abd,color:#204a78
+    classDef store fill:#fff4df,stroke:#bd8d41,color:#674515
+    class MQ,Calc compute
+    class L1,L2 read
+    class Route,Primary,Replica store

@@ -1,101 +1,96 @@
-*一个能源数据中台的架构复盘，从零发版指标规则到分片、异步复算和两级缓存。*
+把 6 月 1 日零点的电表读数调高 20 MWh，6 月的供电量反而要减去 20 MWh。这部分电量归 5 月。**只看两个月的合计，即使两份月报都算错了，也能对上账。**
 
-假设今天补录了一笔上个月的耗煤量。对录入的人来说，改的是一个数字。对系统来说，上个月的煤耗可能要重算，这个月的环比也可能跟着变。与此同时，集团经营会上有人正在查全年的成本和利润。录入、复算、查报表，都在碰同一套数据。
+在我参与的能源数据中台项目里，电厂日报和集团经营看板共用一套指标。数据来自厂站 SIS 采集的实时读数、人工填报和 Excel 导入。我用一组简化的读数，复盘这笔更正如何从录入页面传到两个月的报表。
 
-我讲这个项目时，就从这笔补录开始。因为它能把三件事讲清楚：**谁决定哪些指标要重算，数据怎么写进去，看板什么时候能看到新结果。** 把这三件事顺着走一遍，SpEL、ShardingSphere、RocketMQ 和 Canal 各自解决的问题也就清楚了。
+## 月初零点的读数算在哪一天
 
-## 一笔数据从哪里来，又去了哪里
+假设电表连续计量，读数已按倍率折算为累计供电量。5 月 31 日和 6 月 2 日的零点读数分别是 10,000 和 12,200 MWh。夹在中间的 6 月 1 日零点读数，原先录成了 11,000，核实后改为 11,020 MWh。
 
-数据主要来自厂站 SIS（生产实时数据系统）、人工填报和 Excel 导入。Java 指标模块基于 JeeSite 和 MyBatis，把数据统一成**指标编码、统计日期、指标值**。指标定义里还会维护组织、机组、单位、统计周期和记录粒度。比如年累计利润可以每月存一条，年度预算可以一年存一条。统一这些口径以后，系统才能判断什么叫“本期”，以及该去哪个周期找对比数据。
+日供电量等于次日零点读数减去当日零点读数。6 月 1 日零点既是 5 月 31 日的终点，也是 6 月 1 日的起点。用同一个读数算两次，方向刚好相反。
 
-![能源数据中台的数据写入、指标复算和看板查询总览](/blogs/energy-data-platform-architecture/assets/architecture.svg)
+| 日期 | 更正前 | 更正后 | 变化量 |
+| --- | ---: | ---: | ---: |
+| 5 月 31 日 | 1,000 | 1,020 | +20 |
+| 6 月 1 日 | 1,200 | 1,180 | −20 |
+| 两天合计 | 2,200 | 2,200 | 0 |
 
-[Mermaid 源文件](/blogs/energy-data-platform-architecture/assets/architecture.mmd)
+*表中电量单位均为 MWh。*
 
-## 1. 零发版规则引擎，改一个数就找到该重算的结果
+如果只按更正记录上的日期重算，系统会更新 6 月，漏掉 5 月。要找全受影响的记录，得先知道每个公式会读哪几个时点。
 
-指标的公式存在配置里，由 SpEL 解释执行。保存公式时，系统会提取引用的指标，建立依赖关系，并检查循环依赖。到了数据变更这一步，就可以沿依赖找到受影响的指标。复算要同时考虑**依赖了哪个指标**和**依赖了它的哪个统计周期**。补上的那一天属于 5 月，变动就可能顺着月度指标传到 6 月环比。
+## 从公式反查受影响的指标
 
-![脱敏后的指标详情管理页面，可查看指标名称、单位、机组和周期](/blogs/energy-data-platform-architecture/assets/indicator-detail-redacted.png)
+指标模块用 Java 和 MyBatis 管理指标定义、公式和数据。每个指标编码对应具体的组织、机组、单位和周期，取一个值时还要指定统计日期。**时间周期决定统计范围，记录周期决定多久记一条。** 例如年累计供电量按月记录时，6 月这条记录覆盖的是 1 月到 6 月。
 
-*指标详情管理页面（脱敏处理），时间周期和记录周期在界面上分开配置。*
+![指标详情中的上网电量分别按年和按月统计，记录周期均为日](/blogs/energy-data-platform-architecture/assets/indicator-detail-redacted.png)
 
-![脱敏后的指标数据表管理页面，保留日期、数值、单位、同比和环比等列名](/blogs/energy-data-platform-architecture/assets/indicator-data-redacted.png)
+*指标配置页面（已脱敏）。第 14、15 行都是上网电量，每天记录一次，统计范围分别是年和月。*
 
-*指标数据表管理页面（脱敏处理），一行对应某个统计日期的指标记录。*
+用 `METER` 代表零点读数，`DAY_POWER` 代表日供电量。日供电量的公式是 `${METER}.diffPeriod()`，月供电量的公式是 `${DAY_POWER}.sumPeriod()`。
 
-![脱敏后的利润指标依赖树，展示利润总额与营业收入、成本和各项费用之间的依赖关系](/blogs/energy-data-platform-architecture/assets/profit-dependency-redacted.png)
+保存公式时，系统提取引用的指标编码，检查循环依赖，再更新依赖关系。计算时，系统把编码绑定到能按日期取值的对象上，由 SpEL 执行公式。这样一来，业务人员可以用已有函数配置新指标。新增一种取数算法才需要改 Java 代码。
 
-*利润指标依赖树（脱敏处理）。从左边的利润指标往右展开，可以看到它直接或间接引用的收入、成本和费用指标。*
+排查报表时，我会从结果往回追溯输入。比如在[利润指标依赖树（已脱敏）](/blogs/energy-data-platform-architecture/assets/profit-dependency-redacted.png)里，展开利润总额就能看到收入、成本和费用。复算走相反的方向，从变更的输入出发，找出引用它的公式。
 
-![补录耗煤量后受影响的煤耗及同环比指标](/blogs/energy-data-platform-architecture/assets/indicator-dependencies.svg)
+**依赖关系决定重算哪些指标，取数函数决定重算哪些日期。** 从 `METER` 反查能找到日供电量。再根据 `diffPeriod()` 的取数规则，就能定位到 5 月 31 日和 6 月 1 日。两条日记录分别参与各自月份的汇总。
 
-[Mermaid 源文件](/blogs/energy-data-platform-architecture/assets/indicator-dependencies.mmd)
+## 供电量还会影响煤耗
 
-下面几种函数，几乎每个经营场景都能碰到。
+假设 5 月 31 日用于供电的标准煤为 306 吨。供电量从 1,000 调到 1,020 MWh 后，当天的供电煤耗就从 **306 降到了 300 g/kWh**。机组当天耗用的标准煤没变，报表上每千瓦时却少了 6 克。
 
-| 能力 | 用在哪儿 |
-| --- | --- |
-| `val(-1)`、`yoyVal()` | 取上期值、去年同期值 |
-| `qoq()`、`yoy()` | 看环比和同比变化 |
-| `sumPeriod()` | 按月汇总日发电量 |
-| `avgPeriod(weightId)` | 用每日供电量加权计算月度供电煤耗 |
-| `diffPeriod()` | 用累计表底的期末值减期初值，算当期用量 |
+到了月报，供电量还有第二个用途。每天供出的电量不同，算月供电煤耗时，需要对日供电煤耗 `DAY_RATE` 按日供电量加权。下面这条配置同时引用了两个指标。
 
-扩展函数时，可以用策略模式把同比、汇总、加权等算法各自封装，再用工厂按名称找到实现。业务人员用现有函数拼出新规则，保存配置即可生效。新增一种底层函数才需要开发发版。公式交给更多用户配置时，可以用白名单限制可调用的函数和属性，把完整的 SpEL 执行能力留在受控入口。至于规则生效当天要不要回刷去年的报表，得先由业务确定生效日期和历史重算范围。 [Spring SpEL 求值上下文](https://docs.spring.io/spring-framework/reference/core/expressions/evaluation.html)
+```text
+${DAY_RATE}.avgPeriod(
+  ${DAY_POWER}.toString()
+)
+```
 
-## 2. 两级分片，先缩小查哪些表，再优化表里怎么查
+![日供电量既是计算日供电煤耗的分母，也是计算月供电煤耗的权重](/blogs/energy-data-platform-architecture/assets/indicator-dependencies.svg)
 
-历史数据一多，年度趋势和同环比查询很容易把大表打热。库分片键要结合常见查询范围和各组织的数据分布选，厂站维度是一个可能的选择。表层用 ShardingSphere 的自定义 `StandardShardingAlgorithm` 做日期路由。查 5 月就去 5 月表，跨 12 月和次年 1 月就访问两张月份表。范围路由要处理跨年边界，最后由 SQL 的实际日期范围筛掉各月份表里其他年份的数据。 [ShardingSphere 分片算法](https://shardingsphere.apache.org/document/current/en/user-manual/common-config/builtin-algorithm/sharding/)
+如果月煤耗公式先拿到了新的 1,020 MWh，却仍用旧的 306 g/kWh 加权，反推出来的当天耗煤量就成了 312.12 吨，凭空多出 6.12 吨。
 
-![按库分片和日期区间路由查询](/blogs/energy-data-platform-architecture/assets/shard-routing.svg)
+Java 复算服务从变更指标出发构建依赖树，做深度优先遍历，合并重复的计算路径。这里要保留的顺序是**先算日供电量，再算日供电煤耗，最后算月供电煤耗**。核对时，我会用全月供电消耗的标准煤总量除以总供电量，统一单位后与加权结果对照。
 
-[Mermaid 源文件](/blogs/energy-data-platform-architecture/assets/shard-routing.mmd)
+## RocketMQ 如何触发复算
 
-年度查询时，如果应用已经知道目标分片，SQL 又无法带出库分片条件，可以在对应的 Hint 分片策略下用 `HintManager` 注入分片值。拿只涉及一个库分片的年度查询举例，**候选表范围可以从 8 × 12 张收敛到 1 × 12 张**。再往下看，能否走复合索引、扫描多少行，是数据库执行计划的事。固定 12 张月份表也意味着每年的 5 月数据都会继续进 5 月表。单表行数是容量管理目标，需要随数据增长持续观察。 [ShardingSphere Hint 路由](https://shardingsphere.apache.org/document/5.5.3/en/user-manual/shardingsphere-jdbc/special-api/sharding/hint/)
+一笔读数就会影响两天的日报、两个月的月报。要是把公式求值都放在保存接口里，一次导入整月的读数，录入人员就得等所有受影响的指标算完。
 
-## 3. 看板读从库，补数写主库，慢在不同地方就分别优化
+在数据库队列版里，调度任务取出待算记录，按统计日期分组处理。下图是采用 RocketMQ 的生产版。写入服务保存基础数据后发出指标变更消息，复算服务消费消息，沿依赖关系计算并写回派生指标。**录入成功时，月报可能还没更新。**
 
-指标录入和复算结果写主库，经营看板和趋势图在回源时通常读从库。刚保存就要核对基础数据，查询应绕过缓存并读主库，避免遇到复制延迟。利润、成本类查询曾超过 **200 ms**。这类查询常按指标编码定位，再按日期范围取数。可以以 `(index_code, date)` 为例讲复合索引，再用 `EXPLAIN` 检查索引选择和预计扫描行数。 [ShardingSphere 主库路由](https://shardingsphere.apache.org/document/5.5.3/en/user-manual/shardingsphere-jdbc/special-api/readwrite-splitting/hint/) · [MySQL 复合索引](https://dev.mysql.com/doc/refman/8.0/en/multiple-column-indexes.html)
+![生产版的基础数据写入、RocketMQ 复算、分片存储和看板回源路径](/blogs/energy-data-platform-architecture/assets/architecture.svg)
 
-![批量导入事务与看板查询的主从库路由](/blogs/energy-data-platform-architecture/assets/batch-write.svg)
+**指标编码和统计日期能定位一条结果，却不能唯一标识一次更正。** 如果消费端写完结果，在确认消息前发生故障，同一条消息可能再次送达。每收到一次就给 5 月电量加 20，会多算一次。如果直接按指标编码和日期去重，下一次合法更正又会被挡住。
 
-[Mermaid 源文件](/blogs/energy-data-platform-architecture/assets/batch-write.mmd)
+我会把重复投递和连续更正分开验证。
 
-批量写入优化的是**每批要与数据库交互几次、提交几次**。在事务里用预编译的参数化 SQL 批量插入，能减少往返和提交开销。批次太大，锁持有时间和失败重试成本也会增加。仓库里的保存逻辑对新增记录使用批量插入，对已有记录逐条更新，项目材料里的倍数对应批量插入。 [MySQL InnoDB 批量装载](https://dev.mysql.com/doc/refman/8.0/en/optimizing-innodb-bulk-data-loading.html)
+- **同一条消息送达两次。** 按有效读数重新计算并覆盖目标值，两次算出的 5 月 31 日供电量都应是 1,020 MWh。
+- **同一天又发生一次更正。** 假设把 11,020 再改到 11,025，即使第一笔任务更晚结束，最终也应保留 1,025 MWh。
 
-## 4. 补录成功以后，RocketMQ 接手复算
+按指标和日期加 Redis 锁可以让并发任务串行执行，但旧任务也可能最后拿到锁。为了避免它把旧值写回去，可以在拿锁后读取最新的基础值，或在提交时校验输入版本。
 
-补录接口先负责保存基础值，RocketMQ 消费者负责后面的派生指标。按批接收变更时，消费者可以把同一个指标、同一个周期的任务适当合并。比如一批补录改了 5 月的多条日数据，月度煤耗可以按最新基础值重算一次。用户能先看到保存成功，复算进度再单独跟踪。
+## 两天电量，三个零点读数
 
-![RocketMQ 派生指标复算、加锁与重试时序](/blogs/energy-data-platform-architecture/assets/recalculation.svg)
+回到最初的例子。复算 5 月 31 日和 6 月 1 日的供电量，至少要读到 6 月 2 日零点。如果查询范围直接沿用报表日期，第二天就缺了期末读数。
 
-[Mermaid 源文件](/blogs/energy-data-platform-architecture/assets/recalculation.mmd)
+生产版用 ShardingSphere 做分库分表。先根据分片键确定要访问的库。如果 SQL 缺少分片条件，但应用已经知道目标库分片，就可以在配置了 Hint 策略的前提下，通过 `HintManager` 传入分片值。
 
-面试时我会拆开讲**投递、并发和重试**。主库提交后服务突然退出，变更事件就可能没有送出去，可以用事务消息或本地事件表补上这个窗口。两台机器同时算 5 月煤耗，用 Redis 锁按业务粒度协调。结果已经提交但 ACK 丢了，消息还会回来，因此要靠幂等处理识别已经完成的事件。迟到的旧任务则可以用数据版本校验拦在结果提交之前。 [RocketMQ 事务消息](https://rocketmq.apache.org/docs/featureBehavior/04transactionmessage/) · [RocketMQ 消费重试](https://rocketmq.apache.org/docs/featureBehavior/10consumerretrypolicy/) · [Redis 分布式锁](https://redis.io/docs/latest/manual/patterns/distributed-locks/)
+表路由用自定义的 `StandardShardingAlgorithm`，按取数区间覆盖的月份选择物理表。这次在每个目标库只需要查 5 月表和 6 月表。每个库固定使用 12 张月份表，不同年份的 5 月数据存在一起，所以 SQL 仍要带上指标编码和完整日期范围。
 
-## 5. 两级缓存解决查得快，Binlog 处理算完后多久看得见
+我还会把这个例子移到元旦验证一次。更正 1 月 1 日的读数，取数区间横跨 12 月和次年 1 月。如果只比较起止月份的数字，就会遇到从 12 到 1 的倒序。按实际年月向后逐月推进，才能选中这两张表。
 
-经营看板上，很多人在同一时间查的是同一组指标。先用 Caffeine 在 JVM 内挡住本实例的热点请求，再用 Redis 在不同实例之间共享结果。Caffeine 的配置口径是上限 **10,000 条**、TTL **5 分钟**。命中率能说明有多少请求留在短链路，P99 还要看尾部请求遇到的分片查询、回源和聚合耗时。 [Caffeine 缓存淘汰](https://github.com/ben-manes/caffeine/wiki/Eviction)
+## 看板为什么还显示旧值
 
-![Caffeine 和 Redis 的查询与回填流程](/blogs/energy-data-platform-architecture/assets/cache-read.svg)
+看板先查本机的 Caffeine，再查共享的 Redis，两级都没命中才去查 MySQL 从库。假如只在录入时清一次缓存，复算期间恰好有人打开月报，查询就可能把旧结果重新写进缓存。等复算结束，数据库里的数字对了，页面上却还是旧的。
 
-[Mermaid 源文件](/blogs/energy-data-platform-architecture/assets/cache-read.mmd)
+所以生产版在两个时间点用到 RocketMQ。**基础值变更后，写入服务发消息触发复算。派生结果提交后，复算服务再发消息通知缓存失效。**
 
-看板缓存里可能已经存了整个月的趋势。5 月某天的指标变了，Canal 从 MySQL Binlog 拿到变更，失效服务按指标与日期找到受影响的键，清理 Redis 并通知各节点清理 Caffeine。这里还要把依赖该指标的聚合结果算进失效范围。 [Canal Binlog 增量订阅](https://github.com/alibaba/canal)
+![复算结果提交后经 RocketMQ 通知清理 Redis 和各实例的 Caffeine 缓存](/blogs/energy-data-platform-architecture/assets/cache-invalidation.svg)
 
-![Canal 订阅 Binlog 后清理两级缓存的时序](/blogs/energy-data-platform-architecture/assets/cache-invalidation.svg)
+失效范围要覆盖两天的明细、5 月和 6 月的月报，以及包含这些月份的趋势查询。Redis 是共享的，Caffeine 却是每个实例各有一份。一个实例收到通知并清掉本地缓存，其他实例仍可能命中旧值。核对时要确认每个持有副本的实例都处理了失效通知。
 
-[Mermaid 源文件](/blogs/energy-data-platform-architecture/assets/cache-invalidation.mmd)
+还有一种情况更隐蔽。两级缓存都清掉了，从库却还没同步完。这时第一个查询又会把旧值写回缓存。
 
-最容易出问题的是**删完缓存的一瞬间**。如果从库还没有追上主库，或者旧查询仍在执行，旧数据可能再次被写回缓存。新鲜度要求高的场景，可以在失效后的回填窗口读主库，或把版本检查加到回填时。MySQL 已提交到看板读到新结果之间有一段传播时间，这就是最终一致性的窗口。
+碰到看板数字不对，我会先绕过缓存查主库的[指标明细（页面已脱敏）](/blogs/energy-data-platform-architecture/assets/indicator-data-redacted.png)。如果只有 6 月更新了，就回到差值公式查复算日期。如果主库里两天的电量已经是 1,020 和 1,180 MWh，月报也正确，再沿看板的读取路径核对本地缓存、Redis 和从库。
 
-## 6. 全厂煤耗并行算，先汇总分子分母再出结果
-
-全厂煤耗依赖各台机组的数据，机组之间的取数可以并行。串行时，请求要等各台机组依次返回。用 `CompletableFuture` 扇出后，等待主要受最慢的机组和任务排队影响。SIS 拉取走 I/O 线程池，煤耗计算走独立计算线程池，把外部接口的波动隔离开。并行度还要受 SIS 的承载能力约束。 [Java 8 CompletableFuture](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html)
-
-![按机组并行计算与汇总全厂煤耗](/blogs/energy-data-platform-architecture/assets/coal-consumption.svg)
-
-[Mermaid 源文件](/blogs/energy-data-platform-architecture/assets/coal-consumption.mmd)
-
-汇总时，先分别加总各机组的标煤耗量和供电量，再做除法并统一折算单位。等价写法是按供电量对机组煤耗加权。举个简化例子，机组 A 的煤耗是 300，供电量是 1 份，机组 B 的煤耗是 340，供电量是 3 份。两台机组汇总以后是 **330**，直接平均会得到 320。如果有机组缺数、超时，或当期总供电量为零，结果需要带状态。发电煤耗采用同样的汇总方式，分母用发电量。 [能源统计报表制度](https://www.pudong.gov.cn/zwgk/qtzcxwj-tjjzcwj/2023/53/307219.html)
+最后再看一次月报。**5 月增加 20 MWh，6 月减少 20 MWh，两个月合计不变。** 三个条件同时成立，才能确认这 20 MWh 归到了正确的月份。

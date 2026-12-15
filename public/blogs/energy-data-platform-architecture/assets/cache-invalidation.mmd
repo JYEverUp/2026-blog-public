@@ -1,12 +1,30 @@
-sequenceDiagram
-    participant P as MySQL 主库
-    participant C as Canal
-    participant I as 缓存失效服务
-    participant R as Redis
-    participant A as 应用实例 A 和 B
-    P-->>C: 复算结果提交后产生 Binlog 事件
-    C->>I: 投递指标变更
-    Note over I: 找到单指标键和受影响的聚合键
-    I->>R: 删除共享缓存
-    I-->>A: 广播本地缓存失效
-    Note over A: 各实例按键清理 Caffeine
+---
+config:
+  theme: base
+  fontFamily: "Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"
+  themeCSS: ".edgeLabel rect { opacity: 1 !important }"
+  themeVariables:
+    fontSize: 17px
+    primaryColor: "#f8fafc"
+    primaryTextColor: "#1e344c"
+    primaryBorderColor: "#8ea6bd"
+    lineColor: "#566e84"
+    edgeLabelBackground: "#ffffff"
+  flowchart:
+    htmlLabels: false
+    curve: monotoneY
+    nodeSpacing: 24
+    rankSpacing: 28
+    padding: 11
+    diagramPadding: 20
+---
+flowchart TB
+    accTitle: 复算结果提交后通过 RocketMQ 通知两级缓存失效
+    Commit("复算结果提交<br/>5 月和 6 月的指标更新") --> MQ("RocketMQ · 结果变更")
+    MQ --> Scope("定位受影响的查询<br/>日明细 · 月报 · 趋势")
+    Scope --> Shared("Redis<br/>清理共享缓存")
+    Scope --> Local("Caffeine<br/>各实例清理本地缓存")
+    classDef event fill:#e5f4f0,stroke:#318471,color:#125247
+    classDef cache fill:#ecf3ff,stroke:#638abd,color:#204a78
+    class MQ event
+    class Shared,Local cache

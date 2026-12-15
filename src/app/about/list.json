@@ -1,5 +1,5 @@
 {
 	"title": "关于我",
 	"description": "全栈与分布式 · AI Agent 工程实践",
-	"content": "我是 **JYEverUp**，专注复杂业务系统的全栈与分布式架构演进及企业级 AI Agent 工程化落地。\n\n习惯从真实生产问题出发，把指标规则引擎、分库分表、异步复算、两级缓存，以及 Agent 工具审核、并发网关与内网离线部署沉淀为可验证的架构方案与源码级笔记。\n\n## 核心技术栈\n\n- **全栈与分布式**：Java、Spring Boot、MyBatis、SpEL、ShardingSphere、RocketMQ、Canal、MySQL、Redis、React / Next.js、TypeScript\n- **AI Agent 与大模型工程**：LangGraph、DeepAgents、Dify、MCP、ACP、RAG、LangChain4j、Spring AI、Python、asyncio\n- **工程化与内网交付**：Docker、Nginx、Linux、离线插件打包、可观测性与故障排查"
+	"content": "我是 **JYEverUp**，专注复杂业务系统的全栈与分布式架构演进及企业级 AI Agent 工程化落地。\n\n习惯从真实生产问题出发，把指标规则引擎、分库分表、异步复算、两级缓存，以及 Agent 工具审核、并发网关与内网离线部署沉淀为可验证的架构方案与源码级笔记。\n\n## 核心技术栈\n\n- **全栈与分布式**：Java、Spring Boot、MyBatis、SpEL、ShardingSphere、RocketMQ、MySQL、Redis、Caffeine、React / Next.js、TypeScript\n- **AI Agent 与大模型工程**：LangGraph、DeepAgents、Dify、MCP、ACP、RAG、LangChain4j、Spring AI、Python、asyncio\n- **工程化与内网交付**：Docker、Nginx、Linux、离线插件打包、可观测性与故障排查"
 }

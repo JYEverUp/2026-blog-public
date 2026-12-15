@@ -18,7 +18,7 @@ const SKILL_GROUPS = [
 		title: '全栈与分布式',
 		icon: Layers,
 		summary: '覆盖前后端一体化研发、核心业务建模、分库分表、异步解耦与缓存一致性',
-		items: ['Java', 'Spring Boot', 'MyBatis', 'SpEL 规则引擎', 'ShardingSphere', 'RocketMQ', 'Canal Binlog', 'MySQL', 'Redis', 'React / Next.js', 'TypeScript']
+		items: ['Java', 'Spring Boot', 'MyBatis', 'SpEL 规则引擎', 'ShardingSphere', 'RocketMQ', 'MySQL', 'Redis', 'Caffeine', 'React / Next.js', 'TypeScript']
 	},
 	{
 		title: 'AI Agent 与大模型工程',
@@ -37,7 +37,7 @@ const SKILL_GROUPS = [
 const FEATURED_WORKS = [
 	{
 		title: '能源数据中台架构复盘',
-		desc: '从耗煤量补录讲透 SpEL 零发版规则引擎、ShardingSphere 两级分片、RocketMQ 复算与 Canal 双级缓存。',
+		desc: '以一笔跨月电量更正为例，讲解指标依赖、分库分表，以及 RocketMQ 如何触发复算和通知两级缓存失效。',
 		href: '/blog/energy-data-platform-architecture',
 		tag: '架构设计'
 	},

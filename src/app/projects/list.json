@@ -3,11 +3,11 @@
 		"name": "能源数据中台",
 		"year": 2026,
 		"role": "核心架构 · 全栈与分布式",
-		"description": "从一次耗煤量补录切入，完整拆解电厂日报到集团经营看板的指标规则、分库分表、异步复算、两级缓存与并行汇总链路。",
+		"description": "从月初电表读数的一次更正，追踪两个月的供电量、供电煤耗和经营看板如何更新。",
 		"highlights": [
-			"基于 SpEL 构建零发版指标规则引擎，支持依赖图构建与循环依赖校验",
-			"ShardingSphere 库表两级分片 + Hint 路由，大幅收敛跨期查询表范围",
-			"RocketMQ 异步复算配合 Canal Binlog，实现高吞吐两级缓存精准失效"
+			"用 SpEL 配置指标公式，结合依赖关系和取数周期确定复算范围",
+			"用 ShardingSphere 按库和月份路由，处理跨月、跨年的读数查询",
+			"通过 RocketMQ 触发异步复算，结果提交后再通知 Redis 和 Caffeine 缓存失效"
 		],
 		"image": "/blogs/energy-data-platform-architecture/assets/architecture.svg",
 		"imageLayout": "preview",
@@ -17,7 +17,8 @@
 			"SpEL",
 			"ShardingSphere",
 			"RocketMQ",
-			"Canal"
+			"Redis",
+			"Caffeine"
 		]
 	},
 	{
